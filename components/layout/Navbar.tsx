@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/config/site";
 import { Logo } from "@/components/ui/Logo";
+import { ScrollProgress } from "@/components/results/ScrollProgress";
 import { IconClose, IconMenu } from "@/components/ui/Icons";
 
 const INDICATOR_NAV = [
@@ -94,6 +95,7 @@ export function Navbar() {
           </Link>
         ))}
       </div>
+      <ScrollProgress />
     </header>
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 top-[108px] bottom-0 z-40 bg-bg lg:hidden">

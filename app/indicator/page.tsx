@@ -6,6 +6,8 @@ import { ChartPreview } from "@/components/indicator/ChartPreview";
 import { indicator, indicatorEnabled, indicatorPlanAvailable, indicatorPlanPrice } from "@/lib/config/pricing";
 import { indicatorContent as C } from "@/lib/config/indicator-content";
 import { site } from "@/lib/config/site";
+import { ResultsSection } from "@/components/results/ResultsSection";
+import { indicatorResults } from "@/lib/config/results";
 
 const TITLE = "3 MIN SCALP TradingView Indicator | Trading Signals & Scalping Tool";
 const DESC = "Trade smarter with the 3 MIN SCALP TradingView Indicator. Analyze market conditions, identify trading opportunities, and customize your TradingView setup.";
@@ -81,6 +83,8 @@ export default function Page() {
         </ol>
         <Link href="/indicator/setup" className="btn btn-ghost mt-8">Open the setup guide</Link>
       </div></section>
+
+      <ResultsSection data={indicatorResults} />
 
       {C.features.length > 0 && (
         <section id="features" className="section scroll-mt-32"><div className="container-x">
