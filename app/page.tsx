@@ -5,6 +5,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Pricing } from "@/components/sections/Pricing";
 import { SocialProof, Testimonials, FollowSection } from "@/components/sections/Proof";
 import { CTA } from "@/components/sections/CTA";
+import { ResultsSection } from "@/components/results/ResultsSection";
+import { eaResults } from "@/lib/config/results";
 
 export default function Home() {
   return (
@@ -29,6 +31,7 @@ export default function Home() {
           <div className="mt-8"><Link href="/pricing" className="btn btn-primary">Get Started</Link></div>
         </div>
       </section>
+      <ResultsSection data={eaResults} />
       <section className="section border-y border-line bg-bg2/40">
         <div className="container-x">
           <SectionHeading eyebrow="Transparency" title="Trust is earned, not claimed" text="We do not publish unverified results. Verification and reviews will appear here when real data exists." />

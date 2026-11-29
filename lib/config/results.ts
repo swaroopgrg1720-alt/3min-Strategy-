@@ -15,3 +15,11 @@ export const indicatorResults: ResultsData = {
   /** Example: { title: "Trend first", text: "..." } */
   slides: [],
 };
+
+/** MT5 EA results shown on the home page. Same rules: empty lists stay hidden. */
+export const eaResults: ResultsData = {
+  heading: "Results",
+  method: "",
+  stats: [],
+  slides: [],
+};
