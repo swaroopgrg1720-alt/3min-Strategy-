@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Pricing } from "@/components/sections/Pricing";
 import { SocialProof, Testimonials, FollowSection } from "@/components/sections/Proof";
 import { CTA } from "@/components/sections/CTA";
+import { WhyUs } from "@/components/sections/WhyUs";
 import { ResultsSection } from "@/components/results/ResultsSection";
 import { eaResults } from "@/lib/config/results";
 
@@ -16,6 +17,12 @@ export default function Home() {
         <div className="container-x">
           <SectionHeading eyebrow="Overview" title="One EA. Multiple Markets." text="3MIN SCALP is an automated trading solution designed for MetaTrader 5 users who want to explore systematic trading across multiple instruments from one Expert Advisor." />
           <CardGrid items={overviewCards} />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container-x">
+          <SectionHeading eyebrow="Why 3MIN SCALP" title="Built for a clear, simple experience" />
+          <div className="mt-10"><WhyUs /></div>
         </div>
       </section>
       <section className="section border-y border-line bg-bg2/40">

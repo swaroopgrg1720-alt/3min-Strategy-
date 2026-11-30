@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { site } from "@/lib/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBuyBar } from "@/components/layout/MobileBuyBar";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteChrome header={<Navbar />} footer={<Footer />}>{children}</SiteChrome>
+        <MobileBuyBar />
         <ChatWidget />
         <CookieConsent />
       </body>
