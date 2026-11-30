@@ -238,3 +238,27 @@ export async function deleteIndicatorAction(f: FormData) {
     if (error) throw new Error(error.message);
   });
 }
+
+/** Edit a TradingView request: username, status and expiry (monthly only). */
+export async function updateIndicatorAction(f: FormData) {
+  await run(f, "Request updated.", async () => {
+    const { isTvUsername } = await import("@/lib/config/pricing");
+    const db = supabaseAdmin();
+    const id = str(f, "id", 40);
+    const tv = str(f, "tv_username", 40).trim().replace(/^@/, "");
+    const status = str(f, "status", 20);
+    const expiry = str(f, "expires_on", 10);
+    if (!isTvUsername(tv)) throw new Error("TradingView username must be 3 to 30 letters, numbers or underscores.");
+    if (!["pending", "active", "revoked"].includes(status)) throw new Error("Invalid status.");
+    const { data: a } = await db.from("indicator_access").select("plan").eq("id", id).maybeSingle();
+    if (!a) throw new Error("Request not found.");
+    const patch: Record<string, unknown> = { tv_username: tv, status };
+    if (a.plan === "monthly") {
+      if (expiry && !/^\d{4}-\d{2}-\d{2}$/.test(expiry)) throw new Error("Expiry must be a date.");
+      patch.expires_at = expiry ? new Date(`${expiry}T23:59:59Z`).toISOString() : null;
+    }
+    if (status === "active") patch.granted_at = new Date().toISOString();
+    const { error } = await db.from("indicator_access").update(patch).eq("id", id);
+    if (error) throw new Error(error.message);
+  });
+}

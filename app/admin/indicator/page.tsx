@@ -3,7 +3,9 @@ import { requireAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SubmitButton } from "@/components/admin/SubmitButton";
 import { Badge, Chips, EmptyState, FlashBanner, PageHead, backTo, fmtDate, fmtDateTime, smallBtn, smallPrimary, type AdminSearch, type Tone } from "@/components/admin/ui";
-import { deleteIndicatorAction, extendIndicatorAction, grantIndicatorAction, setIndicatorStatusAction } from "../actions";
+import { deleteIndicatorAction, extendIndicatorAction, grantIndicatorAction, setIndicatorStatusAction, updateIndicatorAction } from "../actions";
+import { requestNo } from "@/components/dashboard/RequestStatus";
+import { field } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Indicator | Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -38,6 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
             <li key={a.id} className="rounded-3xl border border-line bg-bg2 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
+                  <p className="font-mono text-xs text-muted">Request {requestNo(a.id)}</p>
                   <p className="break-all font-mono text-lg text-accent">@{a.tv_username}</p>
                   <p className="break-all text-sm text-muted">{a.customer_email}</p>
                 </div>
@@ -52,6 +55,23 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
                 {a.state === "revoked" ? btn(setIndicatorStatusAction, a.id, "Reactivate", { status: "active" }) : btn(setIndicatorStatusAction, a.id, "Revoke", { status: "revoked" }, false, "Revoke this access?")}
                 {btn(deleteIndicatorAction, a.id, "Delete", {}, false, "Delete this record permanently?")}
               </div>
+              <details className="mt-4 rounded-2xl border border-line bg-bg p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-accent">Edit request</summary>
+                <form action={updateIndicatorAction} className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <input type="hidden" name="id" value={a.id} /><input type="hidden" name="back" value={back} />
+                  <label className="text-sm text-muted">TradingView username
+                    <input name="tv_username" required defaultValue={a.tv_username} maxLength={40} className={`${field} mt-1 font-mono`} /></label>
+                  <label className="text-sm text-muted">Status
+                    <select name="status" defaultValue={a.status} className={`${field} mt-1`}>
+                      <option value="pending">Pending</option><option value="active">Approved (active)</option><option value="revoked">Rejected (removed)</option>
+                    </select></label>
+                  {a.plan === "monthly" ? (
+                    <label className="text-sm text-muted">Expires on
+                      <input type="date" name="expires_on" defaultValue={a.expires_at ? a.expires_at.slice(0, 10) : ""} className={`${field} mt-1`} /></label>
+                  ) : <p className="text-sm text-muted sm:self-end">Lifetime access has no expiry date.</p>}
+                  <div className="sm:col-span-2"><SubmitButton className={smallPrimary}>Save changes</SubmitButton></div>
+                </form>
+              </details>
             </li>
           ))}
         </ul>
