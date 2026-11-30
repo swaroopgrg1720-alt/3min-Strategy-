@@ -33,7 +33,6 @@ export const dashNav = [
   { href: "/dashboard/renew", label: "Renew / Buy", icon: "renew" },
   { href: "/dashboard/downloads", label: "Download", icon: "download" },
   { href: "/dashboard/indicator", label: "Indicator", icon: "indicator" },
-  { href: "/dashboard/requests", label: "TV Requests", icon: "indicator" },
   { href: "/dashboard/journal", label: "Trading Journal", icon: "journal" },
   { href: "/dashboard/tools", label: "Trading Tools", icon: "tools" },
   { href: "/dashboard/documentation", label: "Documentation", icon: "docs" },
@@ -43,8 +42,8 @@ export const dashNav = [
 
 const GROUPS: { title: string; items: { href: string; label: string; icon: string }[] }[] = [
   { title: "Overview", items: dashNav.slice(0, 3) },
-  { title: "Tools", items: dashNav.slice(3, 9) },
-  { title: "Help", items: dashNav.slice(9) },
+  { title: "Tools", items: dashNav.slice(3, 8) },
+  { title: "Help", items: dashNav.slice(8) },
 ];
 
 export function DashboardShell({ children, email, isAdmin = false }: { children: React.ReactNode; email?: string; isAdmin?: boolean }) {

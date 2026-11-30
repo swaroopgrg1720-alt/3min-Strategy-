@@ -59,7 +59,7 @@ export default async function Page() {
 
         <Card label="Quick links" title="Where to go next" text="Shortcuts to the things you use most.">
           <ul className="grid gap-2 sm:grid-cols-2">
-            {[["/dashboard/license", "My License"], ["/dashboard/indicator", "Indicator"], ["/dashboard/requests", "TV requests"], ["/dashboard/support", "Support"]].map(([h, l]) => (
+            {[["/dashboard/license", "My License"], ["/dashboard/indicator", "Indicator"], ["/dashboard/support", "Support"]].map(([h, l]) => (
               <li key={h}><Link href={h} className="flex min-h-[46px] items-center justify-between rounded-xl border border-line px-4 text-sm font-medium transition hover:border-accent/40 active:bg-forest/40">{l}<span className="text-accent" aria-hidden="true">›</span></Link></li>
             ))}
           </ul>
