@@ -126,12 +126,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <Card label="Password" title="Change password" text="Use a long, unique password you do not use anywhere else.">
             <ChangePassword />
           </Card>
-          <Card label="Two-step sign-in" title="Two-factor authentication (2FA)" text="Not switched on yet.">
-            <div className="rounded-xl bg-bg2 p-4 text-sm text-muted">
-              <p>Your account is protected by your password. A 6-digit code emailed to you is used when you reset a forgotten password or confirm a new account.</p>
-              <p className="mt-3">Two-step sign-in with an authenticator app is planned and will appear here when it is ready.</p>
-            </div>
-          </Card>
           <div className="lg:col-span-2">
             <Card label="Sessions" title="Signed-in devices" text="Lost a phone or used a shared computer? Sign out everywhere, then sign in again.">
               <form action={signOutEverywhere}>
