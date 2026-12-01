@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { signOutEverywhere } from "@/app/dashboard/account/actions";
 
 const ICONS: Record<string, string[]> = {
   dashboard: ["M4 4h7v7H4z", "M13 4h7v4h-7z", "M13 10h7v10h-7z", "M4 13h7v7H4z"],
@@ -90,15 +91,6 @@ export function DashboardShell({ children, email, isAdmin = false }: { children:
           </div>
         )}
       </div>
-      <div className="border-t border-line p-3">
-        <div className="mb-2 flex items-center gap-3 px-2 py-1" title={email}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-bg" aria-hidden="true">{initial}</span>
-          <div className="min-w-0"><p className="truncate text-sm font-semibold">{name}</p><p className="truncate text-xs text-muted">{email}</p></div>
-        </div>
-        <form action="/auth/signout" method="post">
-          <button className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-[15px] font-medium text-muted active:bg-forest/50 lg:hover:bg-forest/30 lg:hover:text-ink"><Icon name="logout" />Logout</button>
-        </form>
-      </div>
     </nav>
   );
 
@@ -113,10 +105,7 @@ export function DashboardShell({ children, email, isAdmin = false }: { children:
             </button>
             <Link href="/dashboard" aria-label="3MIN SCALP dashboard"><Logo /></Link>
           </div>
-          <div className="flex items-center gap-2.5 rounded-full border border-line bg-bg2 py-1 pl-1 pr-4" title={email}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-bg" aria-hidden="true">{initial}</span>
-            <span className="hidden max-w-[160px] truncate text-sm font-medium sm:block">{name}</span>
-          </div>
+          <AccountMenu email={email ?? ""} initial={initial} name={name} />
         </div>
       </header>
 
@@ -150,6 +139,53 @@ export function Empty({ title, text }: { title: string; text: string }) {
     <div className="rounded-2xl border border-dashed border-line p-8 text-center">
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">{text}</p>
+    </div>
+  );
+}
+
+function AccountMenu({ email, initial, name }: { email: string; initial: string; name: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onDown = (e: PointerEvent) => {
+      const el = document.getElementById("account-menu");
+      if (el && !el.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [menuOpen]);
+  const item = "flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-left text-[15px] font-medium text-ink active:bg-forest/50 lg:hover:bg-forest/30";
+  return (
+    <div id="account-menu" className="relative">
+      <button type="button" aria-label={`Account menu for ${email}`} aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen((v) => !v)}
+        className="flex items-center gap-2.5 rounded-full border border-line bg-bg2 py-1 pl-1 pr-3 active:bg-forest/40">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-bg" aria-hidden="true">{initial}</span>
+        <span className="hidden max-w-[160px] truncate text-sm font-medium sm:block">{name}</span>
+      </button>
+      {menuOpen && (
+        <div role="menu" className="absolute right-0 top-[calc(100%+8px)] z-50 w-72 overflow-hidden rounded-2xl border border-line bg-bg2 p-2 shadow-glow">
+          <div className="border-b border-line px-4 py-3">
+            <p className="text-xs text-muted">Signed in as</p>
+            <p className="mt-0.5 break-all text-sm font-medium">{email}</p>
+          </div>
+          <div className="py-1">
+            <Link role="menuitem" href="/dashboard/settings" onClick={() => setMenuOpen(false)} className={item}><Icon name="account" />Settings</Link>
+          </div>
+          <div className="border-t border-line py-1">
+            <form action="/auth/signout" method="post">
+              <button role="menuitem" className={item}><Icon name="logout" />Sign out</button>
+            </form>
+            <form action={signOutEverywhere}>
+              <button role="menuitem" className={`${item} text-muted`}><Icon name="logout" />Sign out everywhere</button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireUser, isAdminEmail } from "@/lib/auth";
 import { Ico, dmy, type IconName } from "@/components/dashboard/ui";
 import { ChangePassword } from "@/components/dashboard/ChangePassword";
-import { signOutEverywhere } from "../account/actions";
+import { saveProfile } from "./actions";
 import { myPayments, myLicenses, myIndicatorAccess } from "@/lib/db/customer";
 
 export const dynamic = "force-dynamic";
@@ -27,9 +27,9 @@ const PRODUCT = (p: string) => (p === "TV_INDICATOR" ? "TradingView Indicator" :
 const money = (v: number | string) => `$${Number(v).toFixed(2)}`;
 const when = (iso: string | null) => (iso ? `${dmy(iso)} · ${iso.slice(11, 16)}` : "—");
 
-function Panel({ label, icon, title, text, children, className = "" }: { label: string; icon: IconName; title: string; text?: string; children: React.ReactNode; className?: string }) {
+function Panel({ label, icon, title, text, children }: { label: string; icon: IconName; title: string; text?: string; children: React.ReactNode }) {
   return (
-    <section aria-label={label} className={`rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-5 sm:p-7 ${className}`}>
+    <section aria-label={label} className="rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-5 sm:p-7">
       <div className="mb-5 flex items-start gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-forest/50 text-accent"><Ico name={icon} size={20} /></span>
         <div className="min-w-0">
@@ -42,26 +42,19 @@ function Panel({ label, icon, title, text, children, className = "" }: { label: 
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-line/80 bg-bg/60 px-4 py-3 backdrop-blur">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 font-display text-lg font-semibold">{value}</p>
-    </div>
-  );
-}
-
-export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const { tab } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; saved?: string; err?: string }> }) {
+  const { tab, saved, err } = await searchParams;
   const active: TabId = (TABS.find((t) => t.id === tab)?.id ?? "account") as TabId;
   const user = await requireUser();
   const email = user.email ?? "";
   const initial = (email.charAt(0) || "A").toUpperCase();
+  // Load only what the open tab shows, so switching tabs stays fast.
   const [payments, licenses, access] = await Promise.all([
     active === "payments" ? myPayments(email) : Promise.resolve([]),
-    myLicenses(),
-    myIndicatorAccess(),
+    active === "account" ? myLicenses() : Promise.resolve([]),
+    active === "account" ? myIndicatorAccess() : Promise.resolve([]),
   ]);
+  const meta = (user.user_metadata ?? {}) as { full_name?: string; phone?: string; country?: string };
 
   return (
     <>
@@ -71,59 +64,54 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-sun font-display text-3xl font-bold text-bg shadow-glow" aria-hidden="true">{initial}</span>
           <div className="min-w-0 flex-1">
             <p className="text-xs uppercase tracking-[0.2em] text-accent">Settings</p>
-            <h1 className="mt-1 truncate font-display text-2xl font-bold sm:text-3xl">{email.split("@")[0]}</h1>
+            <h1 className="mt-1 truncate font-display text-2xl font-bold sm:text-3xl">{meta.full_name || email.split("@")[0]}</h1>
             <p className="truncate text-sm text-muted">{email}</p>
           </div>
           {isAdminEmail(email) && <Link href="/admin" className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-accent/40 px-5 text-sm font-semibold text-accent active:bg-forest/40"><Ico name="user" size={18} />Admin panel</Link>}
         </div>
-        <dl className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <Stat label="Member since" value={dmy(user.created_at)} />
-          <Stat label="EA licenses" value={String(licenses.length)} />
-          <Stat label="Indicator requests" value={String(access.length)} />
-        </dl>
       </div>
 
-      <nav aria-label="Settings sections" className="mb-6 -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-        <ul className="inline-flex min-w-full gap-1 rounded-2xl border border-line bg-bg2/70 p-1.5 sm:min-w-0">
-          {TABS.map((t) => {
-            const on = t.id === active;
-            return (
-              <li key={t.id} className="flex-1">
-                <Link href={`/dashboard/settings?tab=${t.id}`} aria-current={on ? "page" : undefined}
-                  className={`flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition ${on ? "bg-accent text-bg shadow-glow" : "text-muted hover:bg-forest/30 hover:text-ink"}`}>
-                  <Ico name={t.icon} size={17} />{t.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <nav aria-label="Settings sections" className="mb-6 flex gap-2 overflow-x-auto rounded-2xl border border-line bg-bg2/60 p-1.5">
+        {TABS.map((t) => {
+          const on = t.id === active;
+          return (
+            <Link key={t.id} href={`/dashboard/settings?tab=${t.id}`} aria-current={on ? "page" : undefined} className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition ${on ? "bg-accent text-bg" : "text-muted hover:text-ink"}`}>
+              <Ico name={t.icon} size={16} />{t.label}
+            </Link>
+          );
+        })}
       </nav>
 
       {active === "account" && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <Panel label="Profile" icon="user" title="Sign-in details" text="Licenses, requests and payments are linked to this email.">
-            <dl className="divide-y divide-line rounded-2xl border border-line bg-bg text-sm">
-              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Email</dt><dd className="truncate font-medium">{email}</dd></div>
-              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Member since</dt><dd className="font-medium">{dmy(user.created_at)}</dd></div>
-              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Sign-in method</dt><dd className="font-medium">Email and password</dd></div>
-            </dl>
+          {saved === "1" && <p role="status" className="lg:col-span-2 rounded-2xl border border-accent/30 bg-accent/10 px-5 py-3 text-sm text-accent">Your details are saved.</p>}
+          {err && <p role="alert" className="lg:col-span-2 rounded-2xl border border-red-400/30 bg-red-400/10 px-5 py-3 text-sm text-red-300">{err === "name" ? "Please enter at least 2 letters for your name." : err === "phone" ? "That phone number does not look right. Use digits, spaces, + or brackets." : "Could not save. Please try again."}</p>}
+
+          <Panel label="Personal details" icon="user" title="Your details" text="Shown on your account. Your email is your sign-in and cannot be changed here.">
+            <form action={saveProfile} className="grid gap-4">
+              <label className="grid gap-1.5 text-sm text-muted">Full name
+                <input name="full_name" defaultValue={meta.full_name ?? ""} maxLength={60} autoComplete="name" className="rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink" />
+              </label>
+              <label className="grid gap-1.5 text-sm text-muted">Phone (optional)
+                <input name="phone" defaultValue={meta.phone ?? ""} maxLength={20} inputMode="tel" autoComplete="tel" placeholder="+977 98…" className="rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink" />
+              </label>
+              <label className="grid gap-1.5 text-sm text-muted">Country (optional)
+                <input name="country" defaultValue={meta.country ?? ""} maxLength={60} autoComplete="country-name" className="rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink" />
+              </label>
+              <label className="grid gap-1.5 text-sm text-muted">Email
+                <input value={email} readOnly className="rounded-xl border border-line bg-bg2/60 px-4 py-3 text-base text-muted" />
+              </label>
+              <button className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold text-bg active:scale-[0.99]">Save details</button>
+            </form>
           </Panel>
 
-          <Panel label="Sessions" icon="key" title="Sign out" text="Sign out of this device, or of every device if you lost one.">
-            <div className="grid gap-3">
-              <form action="/auth/signout" method="post">
-                <button className="group flex min-h-[60px] w-full items-center justify-between rounded-2xl border border-red-400/40 bg-gradient-to-r from-red-500/15 to-transparent px-5 text-left transition hover:border-red-400/70 active:scale-[0.99]">
-                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-400/15 text-red-300"><Ico name="arrow" size={18} /></span><span><span className="block font-semibold text-red-200">Sign out</span><span className="block text-xs text-muted">This device only</span></span></span>
-                  <span aria-hidden="true" className="text-red-300 transition group-hover:translate-x-0.5">→</span>
-                </button>
-              </form>
-              <form action={signOutEverywhere}>
-                <button className="flex min-h-[60px] w-full items-center justify-between rounded-2xl border border-line px-5 text-left transition hover:border-red-400/40 active:scale-[0.99]">
-                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-bg2 text-muted"><Ico name="box" size={18} /></span><span><span className="block font-semibold">Sign out everywhere</span><span className="block text-xs text-muted">Ends every signed-in device</span></span></span>
-                  <span aria-hidden="true" className="text-muted">›</span>
-                </button>
-              </form>
-            </div>
+          <Panel label="Account" icon="box" title="Account overview" text="Your membership at a glance.">
+            <dl className="divide-y divide-line rounded-2xl border border-line bg-bg text-sm">
+              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Member since</dt><dd className="font-medium">{dmy(user.created_at)}</dd></div>
+              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">EA licenses</dt><dd className="font-medium">{licenses.length}</dd></div>
+              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Indicator requests</dt><dd className="font-medium">{access.length}</dd></div>
+              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Sign-in method</dt><dd className="font-medium">Email and password</dd></div>
+            </dl>
           </Panel>
         </div>
       )}
@@ -190,11 +178,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
         <div className="grid gap-5 lg:grid-cols-2">
           <Panel label="Password" icon="key" title="Change password" text="Use a long, unique password you do not use anywhere else.">
             <ChangePassword />
-          </Panel>
-          <Panel label="Sessions" icon="alert" title="Signed-in devices" text="Lost a phone or used a shared computer? Sign out everywhere, then sign in again.">
-            <form action={signOutEverywhere}>
-              <button className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl border border-red-400/30 px-5 text-sm font-semibold text-red-300 transition hover:bg-red-400/10 active:scale-[0.99]">Sign out on all devices</button>
-            </form>
           </Panel>
         </div>
       )}
