@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Ico, PageHeader } from "@/components/dashboard/ui";
+import { Ico, PageHeader, type IconName } from "@/components/dashboard/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +31,7 @@ const TROUBLE = [
   ["My payment shows Waiting for payment", "Crypto payments can take time to confirm. Check Settings, then Payments. Contact support with the order number if it stays pending."],
 ];
 
-function Section({ id, icon, title, children }: { id: string; icon: string; title: string; children: React.ReactNode }) {
+function Section({ id, icon, title, children }: { id: string; icon: IconName; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-28 rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-5 sm:p-8">
       <div className="mb-5 flex items-center gap-4">

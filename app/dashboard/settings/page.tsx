@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser, isAdminEmail } from "@/lib/auth";
-import { Ico, dmy } from "@/components/dashboard/ui";
+import { Ico, dmy, type IconName } from "@/components/dashboard/ui";
 import { ChangePassword } from "@/components/dashboard/ChangePassword";
 import { signOutEverywhere } from "../account/actions";
 import { myPayments, myLicenses, myIndicatorAccess } from "@/lib/db/customer";
@@ -27,7 +27,7 @@ const PRODUCT = (p: string) => (p === "TV_INDICATOR" ? "TradingView Indicator" :
 const money = (v: number | string) => `$${Number(v).toFixed(2)}`;
 const when = (iso: string | null) => (iso ? `${dmy(iso)} · ${iso.slice(11, 16)}` : "—");
 
-function Panel({ label, icon, title, text, children, className = "" }: { label: string; icon: string; title: string; text?: string; children: React.ReactNode; className?: string }) {
+function Panel({ label, icon, title, text, children, className = "" }: { label: string; icon: IconName; title: string; text?: string; children: React.ReactNode; className?: string }) {
   return (
     <section aria-label={label} className={`rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-5 sm:p-7 ${className}`}>
       <div className="mb-5 flex items-start gap-4">
@@ -168,12 +168,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
 
       {active === "downloads" && (
         <div className="grid gap-4 sm:grid-cols-2">
-          {[
+          {([
             { href: "https://www.metatrader5.com/en/download", icon: "box", title: "MetaTrader 5", text: "Official download for Windows, Mac, iOS and Android.", ext: true },
             { href: "https://www.tradingview.com/", icon: "chip", title: "TradingView", text: "Open TradingView, then add your indicator from Invite-only scripts.", ext: true },
             { href: "/dashboard/license", icon: "key", title: "EA license and file", text: "Your license key, expiry and the 3MIN SCALP EA download.", ext: false },
             { href: "/dashboard/indicator", icon: "book", title: "Indicator setup", text: "Status of your TradingView access and the setup steps.", ext: false },
-          ].map((l) => (
+          ] as const).map((l) => (
             <a key={l.title} href={l.href} {...(l.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex min-h-[150px] flex-col justify-between rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-6 transition hover:-translate-y-0.5 hover:border-accent/40 active:scale-[0.99]">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent/25 bg-forest/50 text-accent"><Ico name={l.icon} size={20} /></span>
               <span className="mt-4">
