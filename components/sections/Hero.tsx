@@ -8,13 +8,13 @@ export function Hero() {
     <>
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,rgba(29,70,54,0.6),transparent)]" aria-hidden="true" />
-        <div className="container-x grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-2 lg:py-28">
+        <div className="container-x grid items-center gap-12 py-10 sm:py-16 lg:grid-cols-2 lg:py-24">
           <div data-reveal>
             <p className="eyebrow">MetaTrader 5 Expert Advisor</p>
-            <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 text-[2rem] font-bold leading-[1.12] sm:text-4xl lg:text-5xl">
               Automated trading with smarter execution.
             </h1>
-            <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               3MIN SCALP is a MetaTrader 5 Expert Advisor designed for automated trading across EURUSD, GBPUSD and XAUUSD.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
