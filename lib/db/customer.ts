@@ -73,3 +73,21 @@ export async function myIndicatorAccess(): Promise<IndicatorAccess[]> {
     state: a.status === "active" && a.expires_at && Date.parse(a.expires_at) < Date.now() ? "expired" : a.status,
   }));
 }
+
+export interface PaymentView {
+  order_id: string; product: string; plan: string; amount_usd: number | string; coin: string | null; network: string | null;
+  order_status: string; created_at: string; confirmed_at: string | null; tv_username: string | null; months: number | null;
+}
+
+/** The signed-in customer's own payments. The email comes from the verified session, never from the URL. */
+export async function myPayments(email: string): Promise<PaymentView[]> {
+  if (!email) return [];
+  try {
+    const { supabaseAdmin } = await import("@/lib/supabase/admin");
+    const { data } = await supabaseAdmin().from("orders")
+      .select("order_id,product,plan,amount_usd,coin,network,order_status,created_at,confirmed_at,tv_username,months")
+      .ilike("customer_email", email.replace(/[%_\\]/g, "\\$&"))
+      .order("created_at", { ascending: false }).limit(50);
+    return (data ?? []) as PaymentView[];
+  } catch { return []; }
+}

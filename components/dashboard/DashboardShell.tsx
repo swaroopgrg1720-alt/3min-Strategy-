@@ -37,7 +37,7 @@ export const dashNav = [
   { href: "/dashboard/tools", label: "Trading Tools", icon: "tools" },
   { href: "/dashboard/documentation", label: "Documentation", icon: "docs" },
   { href: "/dashboard/support", label: "Support", icon: "support" },
-  { href: "/dashboard/account", label: "Account", icon: "account" },
+  { href: "/dashboard/settings", label: "Settings", icon: "account" },
 ];
 
 const GROUPS: { title: string; items: { href: string; label: string; icon: string }[] }[] = [
