@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IndicatorPricing } from "@/components/sections/Pricing";
 import { ChartPreview } from "@/components/indicator/ChartPreview";
+import { StrategySteps } from "@/components/sections/StrategySteps";
 import { indicator, indicatorEnabled, indicatorPlanAvailable, indicatorPlanPrice } from "@/lib/config/pricing";
 import { indicatorContent as C } from "@/lib/config/indicator-content";
 import { site } from "@/lib/config/site";
@@ -26,6 +27,8 @@ const steps = [
 ];
 const faqs: [string, string][] = [
   ["What is the TradingView indicator?", `${indicator.name} is an invite-only TradingView script built for the ${C.primaryTimeframe} chart and the New York session. It combines trend analysis, technical analysis and breakout conditions to show potential buy and sell signals with entry, stop loss and take profit levels. It is an analysis tool and does not place trades for you.`],
+  ["How does the strategy behind the signals work?", "It combines three layers. The trend on a higher timeframe sets the direction, technical analysis confirms the setup, and the 3-minute system finds the entry. The indicator then shows the entry, exit, stop loss and take profit levels on your chart, plus its advanced features."],
+  ["What is the difference between the indicator and the EA?", "The indicator runs on TradingView and shows the setups and levels for you to trade yourself. The MT5 EA uses the same approach but places the trades automatically."],
   ["How do I get access after paying?", "Once your payment is confirmed we add the TradingView username you entered at checkout. This is done by hand. Your dashboard changes from Pending to Active when it is ready."],
   ["Do I need a TradingView account?", "Yes. Access is given to a TradingView username, so you need an account. Check TradingView's own plans for what your plan allows."],
   ["Does it place trades automatically?", "No. It is an indicator on a chart. You decide and place every trade yourself."],
@@ -82,6 +85,12 @@ export default function Page() {
           {steps.map(([t, d], i) => (<li key={t} className="card"><p className="text-sm font-semibold text-accent">Step {i + 1}</p><h3 className="mt-2 text-lg font-semibold">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></li>))}
         </ol>
         <Link href="/indicator/setup" className="btn btn-ghost mt-8">Open the setup guide</Link>
+      </div></section>
+
+      <section id="strategy" className="section scroll-mt-32 border-y border-line bg-bg2/40"><div className="container-x">
+        <SectionHeading title="How the strategy works" text="The same three layers sit behind every signal on your chart." />
+        <StrategySteps variant="indicator" />
+        <p className="mt-6 text-sm text-muted">Prefer automatic trading? The <Link className="text-accent underline" href="/how-it-works">MT5 EA</Link> uses the same approach and places the trades for you.</p>
       </div></section>
 
       <ResultsSection data={indicatorResults} />

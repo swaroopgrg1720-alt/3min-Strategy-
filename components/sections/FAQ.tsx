@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { strategyFaqs } from "@/lib/config/strategy";
 
 export const faqs: { q: string; a: ReactNode; plain: string }[] = [
   { q: "What is 3MIN SCALP?", plain: "3MIN SCALP is a MetaTrader 5 Expert Advisor designed for automated trading across EURUSD, GBPUSD and XAUUSD.", a: "3MIN SCALP is a MetaTrader 5 Expert Advisor designed for automated trading across EURUSD, GBPUSD and XAUUSD." },
+  ...strategyFaqs.map((f) => ({ q: f.q, a: f.a, plain: f.a })),
   { q: "Which platform does it support?", plain: "The EA is compatible with MetaTrader 5 (MT5).", a: "The EA is compatible with MetaTrader 5 (MT5)." },
   { q: "Which instruments are supported?", plain: "The EA currently supports EURUSD, GBPUSD, and XAUUSD (Gold).", a: "The EA currently supports EURUSD, GBPUSD, and XAUUSD (Gold)." },
   { q: "Does it guarantee profits?", plain: "No. The EA does not guarantee profits, as all trading involves risk and no trading system can guarantee consistent returns.", a: "No. The EA does not guarantee profits, as all trading involves risk and no trading system can guarantee consistent returns." },
