@@ -36,7 +36,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
     { ok: !dbError, label: "Database connected" },
     { ok: !!process.env.CRYPTO_PAYMENT_API_KEY, label: "CryptoPayr key set" },
     { ok: !/localhost|127\.0\.0\.1/.test(site.url), label: "Website address is not localhost" },
-    { ok: !!process.env.EA_SECRET_SALT, label: "EA key salt set" },
+    { ok: !!process.env.LICENSE_RESPONSE_SECRET && !!process.env.LICENSE_KEY_PEPPER && !!process.env.LICENSE_ENCRYPTION_KEY, label: "License secrets set" },
+    { ok: !!process.env.EMAIL_API_KEY && !!process.env.EMAIL_FROM, label: "Email provider set (alerts and customer emails)" },
     { ok: !!product.data, label: "EA file published for customers" },
   ];
 
