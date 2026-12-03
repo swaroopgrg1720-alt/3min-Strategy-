@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { lookupPayment, verifyWebhook } from "@/lib/payments/cryptopayr";
 import { settleOrder } from "@/lib/payments/settle";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { INDICATOR_PRODUCT } from "@/lib/config/pricing";
 
 /**
  * CryptoPayr webhook. Delivery is a SINGLE attempt (no automatic retries), so we always answer 200 for events
@@ -33,6 +34,11 @@ export async function POST(req: Request) {
       }
       case "REFUNDED":
         await db.from("orders").update({ order_status: "refunded" }).eq("order_id", order.order_id);
+        // A refunded NEW indicator purchase loses its access record (remove the username in TradingView too).
+        // Renewals are left for the owner to review in /admin/indicator, because time cannot be subtracted automatically.
+        if (order.product === INDICATOR_PRODUCT && !order.renew_access_id) {
+          await db.from("indicator_access").update({ status: "revoked" }).eq("order_id", order.order_id);
+        }
         if (order.license_id) await db.from("licenses").update({ status: "suspended" }).eq("id", order.license_id); // owner can review in /admin
         break;
       case "EXPIRED":

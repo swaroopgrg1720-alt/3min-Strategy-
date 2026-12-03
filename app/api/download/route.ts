@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   if (!rateLimit(`dl:${user.id}`, 10, 60_000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
 
   const db = supabaseAdmin();
-  const { data: lics } = await db.from("licenses").select("*").ilike("customer_email", user.email);
+  const { data: lics } = await db.from("licenses").select("*").eq("customer_email", user.email.toLowerCase()); // exact match: ilike would treat _ and % in an email as wildcards
   const usable = ((lics ?? []) as LicenseRow[]).find((l) => licenseState(l) === "active");
   if (!usable) return NextResponse.json({ error: "No active license." }, { status: 403 });
 

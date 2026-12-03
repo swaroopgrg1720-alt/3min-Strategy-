@@ -39,16 +39,16 @@ Run `supabase/migrations/002_journal.sql` in the SQL Editor (after 001). Custome
 - Downloads: login → active license check → 60-second signed URL from the private bucket → logged.
 - Admin: every page and action re-checks `ADMIN_EMAILS` on the server.
 
-## 5. EA keys (offline scheme from your `keygen.py`)
-The site generates keys in exactly the format of your `keygen.py`:
-`<YYYYMMDD expiry>-<first 20 hex of SHA256("SALT|mt5_account|expiry")>`; verified identical to the script.
+## 5. EA keys (online check)
+The EA checks its key against `https://YOUR-DOMAIN/api/license/validate` (POST `{key, account, nonce}`). The reply is signed, so the EA can tell it came from your server.
 
-1. In Vercel add `EA_SECRET_SALT` = the **same** salt compiled into your EA (the real one, not the placeholder in `keygen.py`). Never put it in GitHub or chat.
-2. After a license exists (paid order or admin-created), the customer opens **Dashboard → My License**, enters their MT5 account number once, and gets their key. The license then locks to that account.
-3. Lifetime = expiry `20991231`. Monthly = the license expiration date; each renewal (+30 days) changes the expiry, so the customer copies a new key from the dashboard.
-4. To move a customer to another account, press **Unbind account** in `/admin`.
+1. The customer opens **Dashboard → My License**, enters their MT5 account number once, and copies their `3MS-…` key. The license then locks to that account (the first valid check from the EA also locks it).
+2. The customer pastes the key into the EA's License input and allows `https://YOUR-DOMAIN` under Tools → Options → Expert Advisors → Allow WebRequest.
+3. In the EA source, set `RESPONSE_SECRET` to the same base64 value as Vercel's `LICENSE_RESPONSE_SECRET`. Never put it in GitHub or chat, and only sell the compiled `.ex5`.
+4. The EA re-checks every hour. Renewals, suspensions and revocations in `/admin` take effect at the next check; no new key is needed after a renewal.
+5. To move a customer to another account, press **Unbind account** in `/admin`.
 
-The old online check (`/api/license/validate`) is still there if you later want a server check in the EA; your offline scheme does not need it.
+Database hardening (grants, indexes, faster policies, one current product per name) is in `supabase/migrations/010_hardening.sql`.
 
 ## 6. Known limits / next steps
 - Rate limiting is in-memory (per server instance). For stronger protection use Upstash Redis/Vercel KV.

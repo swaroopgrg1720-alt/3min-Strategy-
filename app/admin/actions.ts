@@ -156,7 +156,7 @@ export async function publishProductAction(f: FormData) {
     const version = str(f, "version", 20);
     const path = str(f, "path", 200);
     if (!version || !path) throw new Error("Choose a file and enter a version.");
-    await db.from("products").update({ is_current: false }).eq("is_current", true);
+    // The products_single_current trigger (migration 010) un-currents the old version in the same transaction.
     const { error } = await db.from("products").insert({ version, storage_path: path, release_notes: str(f, "notes", 1000) || null, is_current: true });
     if (error) throw new Error(error.message);
   });
@@ -166,7 +166,7 @@ export async function setCurrentProductAction(f: FormData) {
   await run(f, "That version is now the one customers download.", async () => {
     const db = supabaseAdmin();
     const id = str(f, "id", 60);
-    await db.from("products").update({ is_current: false }).eq("is_current", true);
+    // The products_single_current trigger (migration 010) un-currents the old version in the same transaction.
     const { error } = await db.from("products").update({ is_current: true }).eq("id", id);
     if (error) throw new Error(error.message);
   });
