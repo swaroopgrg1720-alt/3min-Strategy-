@@ -45,6 +45,7 @@ export const site = {
   nav: [
     { href: "/", label: "Home" },
     { href: "/features", label: "Features" },
+    { href: "/how-it-works", label: "How it works" },
     { href: "/markets", label: "Markets" },
     { href: "/performance", label: "Performance" },
     { href: "/pricing", label: "Pricing" },
