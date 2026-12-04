@@ -91,3 +91,40 @@ export async function myPayments(email: string): Promise<PaymentView[]> {
     return (data ?? []) as PaymentView[];
   } catch { return []; }
 }
+
+export interface BotStatus {
+  license_id: string; license_ref: string; mt5_account: string | null; broker_server: string | null; company: string | null;
+  currency: string | null; balance: number | null; equity: number | null; symbol: string | null; timeframe: string | null;
+  open_positions: number; state: string; ea_version: string | null; last_seen: string | null;
+}
+export interface BotTrade {
+  position_id: number; symbol: string; side: "buy" | "sell"; volume: number; open_time: string; open_price: number;
+  sl: number | null; tp: number | null; close_time: string | null; close_price: number | null; profit: number | null; status: "open" | "closed";
+}
+
+/** Live EA status and recent trades for the signed-in customer's licenses. Ownership is proven through their own session first. */
+export async function myBot(): Promise<{ bots: (BotStatus & { trades: BotTrade[] })[]; licenses: number }> {
+  const owned = await myLicenses();
+  if (!owned.length) return { bots: [], licenses: 0 };
+  const ids = owned.map((l) => l.id);
+  const { supabaseAdmin } = await import("@/lib/supabase/admin");
+  const db = supabaseAdmin();
+  const [st, tr] = await Promise.all([
+    db.from("ea_status").select("*").in("license_id", ids),
+    db.from("ea_trades").select("license_id,position_id,symbol,side,volume,open_time,open_price,sl,tp,close_time,close_price,profit,status").in("license_id", ids).order("open_time", { ascending: false }).limit(300),
+  ]);
+  const n = (v: unknown) => (v === null || v === undefined ? null : Number(v));
+  const trades = (tr.data ?? []) as (BotTrade & { license_id: string })[];
+  const bots = (st.data ?? []).map((s) => {
+    const l = owned.find((x) => x.id === s.license_id)!;
+    return {
+      license_id: s.license_id, license_ref: l.license_ref, mt5_account: s.mt5_account, broker_server: s.broker_server, company: s.company,
+      currency: s.currency, balance: n(s.balance), equity: n(s.equity), symbol: s.symbol, timeframe: s.timeframe,
+      open_positions: s.open_positions, state: s.state, ea_version: s.ea_version, last_seen: s.last_seen,
+      trades: trades.filter((t) => t.license_id === s.license_id).slice(0, 100).map((t) => ({
+        ...t, volume: Number(t.volume), open_price: Number(t.open_price), sl: n(t.sl), tp: n(t.tp), close_price: n(t.close_price), profit: n(t.profit), position_id: Number(t.position_id),
+      })),
+    };
+  });
+  return { bots, licenses: owned.length };
+}
