@@ -8,6 +8,7 @@ import { signOutEverywhere } from "@/app/dashboard/account/actions";
 const ICONS: Record<string, string[]> = {
   dashboard: ["M4 4h7v7H4z", "M13 4h7v4h-7z", "M13 10h7v10h-7z", "M4 13h7v7H4z"],
   license: ["M15 7a4 4 0 1 1-3.9 4.9L4 19v-3h3v-2h2l2.1-2.1A4 4 0 0 1 15 7z", "M16.5 8.5h.01"],
+  bot: ["M3 12h4l2-6 4 12 2-6h6"],
   indicator: ["M3 17l5-6 4 3 5-8 4 5", "M3 21h18"],
   renew: ["M20 12a8 8 0 1 1-2.4-5.7", "M20 4v5h-5"],
   download: ["M12 4v11", "m7 11 5 5 5-5", "M5 20h14"],
@@ -31,6 +32,7 @@ function Icon({ name }: { name: string }) {
 export const dashNav = [
   { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
   { href: "/dashboard/license", label: "My License", icon: "license" },
+  { href: "/dashboard/bot", label: "Live Bot", icon: "bot" },
   { href: "/dashboard/renew", label: "Renew / Buy", icon: "renew" },
   { href: "/dashboard/downloads", label: "Download", icon: "download" },
   { href: "/dashboard/indicator", label: "Indicator", icon: "indicator" },
@@ -42,9 +44,9 @@ export const dashNav = [
 ];
 
 const GROUPS: { title: string; items: { href: string; label: string; icon: string }[] }[] = [
-  { title: "Overview", items: dashNav.slice(0, 3) },
-  { title: "Tools", items: dashNav.slice(3, 8) },
-  { title: "Help", items: dashNav.slice(8) },
+  { title: "Overview", items: dashNav.slice(0, 4) },
+  { title: "Tools", items: dashNav.slice(4, 9) },
+  { title: "Help", items: dashNav.slice(9) },
 ];
 
 export function DashboardShell({ children, email, isAdmin = false }: { children: React.ReactNode; email?: string; isAdmin?: boolean }) {
