@@ -97,20 +97,6 @@ export default function Page() {
       <section id="pricing" className="section scroll-mt-32"><div className="container-x">
         <SectionHeading title="Pricing" text="Pay in crypto. Nothing renews automatically." />
         <IndicatorPricing />
-        {indicatorEnabled && indicatorPlanAvailable("monthly") && indicatorPlanAvailable("lifetime") && (
-          <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[480px] text-left text-sm">
-              <thead><tr className="border-b border-line text-muted"><th className="py-3 pr-3 font-medium">&nbsp;</th><th className="py-3 pr-3 font-medium">Monthly</th><th className="py-3 font-medium">Lifetime</th></tr></thead>
-              <tbody className="[&_td]:border-b [&_td]:border-line/60 [&_td]:py-3 [&_td]:pr-3">
-                <tr><td className="text-muted">Price</td><td>${indicatorPlanPrice("monthly")} per month</td><td>${indicatorPlanPrice("lifetime")} one time</td></tr>
-                <tr><td className="text-muted">TradingView indicator</td><td className="text-accent">Included</td><td className="text-accent">Included</td></tr>
-                <tr><td className="text-muted">Access length</td><td>30 days per month bought</td><td>No expiry for the current indicator</td></tr>
-                <tr><td className="text-muted">Renewal</td><td>Manual, from your dashboard</td><td>Not needed</td></tr>
-                <tr><td className="text-muted">Setup guide and support</td><td className="text-accent">Included</td><td className="text-accent">Included</td></tr>
-              </tbody>
-            </table>
-          </div>
-        )}
         <p className="mt-6 text-sm text-muted">Read the <Link className="text-accent underline" href="/refund-policy">refund policy</Link> and <Link className="text-accent underline" href="/terms">terms</Link> before you buy.</p>
       </div></section>
 

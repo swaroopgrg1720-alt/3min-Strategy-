@@ -13,7 +13,7 @@ const products = [
     eyebrow: "MetaTrader 5",
     title: "Expert Advisor",
     text: "Places trades for you in MetaTrader 5, with stop loss and take profit attached.",
-    href: "/pricing",
+    href: "/ea",
     more: { label: "EA FAQ", href: "/ea/faq" },
     tone: "text-accent",
   },

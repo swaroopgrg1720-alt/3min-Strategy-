@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { plans, PRICING_NOTE, indicator, indicatorEnabled, indicatorPlanAvailable, indicatorPlanPrice, type Plan } from "@/lib/config/pricing";
 import { IconCheck } from "@/components/ui/Icons";
+import { PlanTable, Included } from "@/components/sections/PlanTable";
+import { MT5Mark, TradingViewMark } from "@/components/ui/BrandMarks";
 
 function PricingCard({ plan }: { plan: Plan }) {
   return (
@@ -32,6 +34,19 @@ export function Pricing() {
         <PricingCard plan={plans.monthly} />
         <PricingCard plan={plans.lifetime} />
       </div>
+      <PlanTable
+        mark={<MT5Mark />}
+        name="3MIN SCALP EA"
+        monthlyHref="/checkout?plan=monthly"
+        lifetimeHref="/checkout?plan=lifetime"
+        rows={[
+          { label: "Price", monthly: plans.monthly.priceLabel, lifetime: plans.lifetime.priceLabel },
+          { label: "Platform", monthly: "MetaTrader 5", lifetime: "MetaTrader 5" },
+          { label: "Instruments", monthly: "EURUSD, GBPUSD, XAUUSD", lifetime: "EURUSD, GBPUSD, XAUUSD" },
+          { label: "Licence", monthly: "Monthly access", lifetime: "Lifetime access" },
+          { label: "Payment", monthly: "Crypto only", lifetime: "Crypto only" },
+        ]}
+      />
       <p className="mt-6 text-center text-xs text-muted">{PRICING_NOTE} Payment accepted in cryptocurrency only.</p>
     </div>
   );
@@ -64,6 +79,20 @@ export function IndicatorPricing() {
           </article>
         ))}
       </div>
+      {list.length === 2 && <PlanTable
+        mark={<TradingViewMark />}
+        name={indicator.name}
+        monthlyHref="/checkout?product=indicator&plan=monthly"
+        lifetimeHref="/checkout?product=indicator&plan=lifetime"
+        rows={[
+          { label: "Price", monthly: `$${indicatorPlanPrice("monthly")}`, lifetime: `$${indicatorPlanPrice("lifetime")}` },
+          { label: "Platform", monthly: "TradingView", lifetime: "TradingView" },
+          { label: "Access", monthly: <Included />, lifetime: <Included /> },
+          { label: "Access length", monthly: "30 days per month bought", lifetime: "No expiry for the current indicator" },
+          { label: "Renewal", monthly: "Manual, from your dashboard", lifetime: "Not needed" },
+          { label: "Setup guide and support", monthly: <Included />, lifetime: <Included /> },
+        ]}
+      />}
       <p className="mt-6 text-center text-xs text-muted">Access is added by hand after the payment is confirmed. Payment accepted in cryptocurrency only.</p>
     </div>
   );
