@@ -1,0 +1,11 @@
+{
+  "appId": "com.three_min_scalp.admin",
+  "appName": "3MIN Chat",
+  "webDir": "www",
+  "server": {
+    "url": "https://3minscalp.com/admin/chat",
+    "cleartext": false
+  },
+  "backgroundColor": "#050B12",
+  "android": { "allowMixedContent": false }
+}

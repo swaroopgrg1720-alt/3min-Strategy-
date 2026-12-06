@@ -1,0 +1,11 @@
+{
+  "name": "3min-scalp-admin-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native Android/iOS wrapper for the 3MIN SCALP admin chat",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  }
+}
