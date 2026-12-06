@@ -35,6 +35,7 @@ export const ADMIN_NAV = [
   { href: "/admin/indicator", label: "Indicator", icon: "indicator" },
   { href: "/admin/chat", label: "Live chat", icon: "chat" },
   { href: "/admin/support", label: "Support", icon: "support" },
+  { href: "/admin/settings", label: "Settings", icon: "site" },
 ];
 
 export function AdminShell({ children, email }: { children: React.ReactNode; email?: string }) {

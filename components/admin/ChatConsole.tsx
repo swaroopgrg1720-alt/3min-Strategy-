@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CANNED } from "@/lib/chat/canned";
+import { fillMacro, type Macro } from "@/lib/chat/macros";
 
 type Assistant = "auto" | "human" | "sales" | "setup" | "accounts";
 type Thread = {
@@ -16,13 +16,6 @@ type Bucket = "open" | "snoozed" | "closed";
 const ASSIST: Record<Assistant, string> = { auto: "AI · Auto", sales: "AI · Sales", setup: "AI · Setup", accounts: "AI · Accounts", human: "Human only" };
 const ASSIST_NAME: Record<string, string> = { sales: "Sales assistant", setup: "Setup assistant", accounts: "Accounts assistant" };
 
-/** Quick replies for the team. Edit here; they appear above the reply box. */
-const TEMPLATES = [
-  ...CANNED,
-  { label: "Order email", text: "Could you send the email you used at checkout, so we can find your order?" },
-  { label: "Setup steps", text: "Here is the setup in short: copy the EA into your MetaTrader 5 Experts folder, restart MT5, then attach it to a chart. Tell us which step you are stuck on." },
-  { label: "Still looking", text: "Thanks for waiting. We are looking into this and will reply here as soon as we have an answer." },
-];
 
 const isSnoozed = (t: Thread) => t.status === "open" && !!t.snoozed_until && Date.parse(t.snoozed_until) > Date.now();
 const bucketOf = (t: Thread): Bucket => (t.status === "closed" ? "closed" : isSnoozed(t) ? "snoozed" : "open");
@@ -104,6 +97,18 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
   const searchRef = useRef<HTMLInputElement>(null);
   const replyRef = useRef<HTMLTextAreaElement>(null);
   const toastTimer = useRef<number | undefined>(undefined);
+  const [macros, setMacros] = useState<Macro[]>([]);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [macroQ, setMacroQ] = useState("");
+
+  const loadMacros = useCallback(async () => {
+    const r = await fetch("/api/admin/macros", { cache: "no-store" });
+    if (!r.ok) return;
+    const j = (await r.json()) as { macros?: Macro[] };
+    setMacros(j.macros ?? []);
+  }, []);
+  useEffect(() => { void loadMacros(); }, [loadMacros]);
+  useEffect(() => { if (pickerOpen) void loadMacros(); }, [pickerOpen, loadMacros]);
 
   const flash = useCallback((msg: string) => {
     setToast(msg);
@@ -218,6 +223,19 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
   }
 
   function select(id: string | null) { setActiveId(id); }
+
+  /** Puts a macro into the reply box, with the visitor's name and email filled in. */
+  function insertMacro(m: Macro) {
+    const filled = active ? fillMacro(m.body, active) : m.body;
+    setText((cur) => (cur.trim() ? `${cur}\n${filled}` : filled));
+    setPickerOpen(false); setMacroQ(""); setMode("reply");
+    replyRef.current?.focus();
+  }
+
+  const filteredMacros = useMemo(() => {
+    const n = macroQ.trim().toLowerCase();
+    return macros.filter((m) => !n || `${m.title} ${m.category} ${m.body}`.toLowerCase().includes(n));
+  }, [macros, macroQ]);
 
   // Keyboard: / search, j/k move, r reply, n note, e close or reopen, Esc back.
   const move = useCallback((dir: 1 | -1) => {
@@ -435,11 +453,40 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
                 <span className="ml-auto hidden text-[12px] text-muted md:inline">Ctrl or ⌘ + Enter to send</span>
               </div>
               {mode === "reply" && (
-                <div className="mb-2 flex gap-2 overflow-x-auto pb-1" aria-label="Quick replies">
-                  {TEMPLATES.map((c) => (
-                    <button key={c.label} type="button" title={c.text} onClick={() => { setText(c.text); replyRef.current?.focus(); }}
-                      className="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] text-muted transition-colors hover:border-accent/50 hover:text-ink">{c.label}</button>
-                  ))}
+                <div className="relative mb-2">
+                  <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Quick replies">
+                    <button type="button" onClick={() => setPickerOpen((v) => !v)} aria-expanded={pickerOpen}
+                      className="shrink-0 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-[12.5px] font-semibold text-accent">Macros</button>
+                    {macros.slice(0, 6).map((m) => (
+                      <button key={m.id} type="button" title={m.body} onClick={() => insertMacro(m)}
+                        className="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] text-muted transition-colors hover:border-accent/50 hover:text-ink">{m.title}</button>
+                    ))}
+                  </div>
+                  {pickerOpen && (
+                    <div className="absolute bottom-full left-0 z-30 mb-2 w-full max-w-md overflow-hidden rounded-2xl border border-line bg-bg2 shadow-soft">
+                      <div className="flex items-center gap-2 border-b border-line p-2">
+                        <input autoFocus value={macroQ} onChange={(e) => setMacroQ(e.target.value)} placeholder="Search macros" aria-label="Search macros"
+                          onKeyDown={(e) => { if (e.key === "Escape") setPickerOpen(false); }}
+                          className="min-h-[38px] min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 text-[14px] text-ink focus:border-accent focus:outline-none" />
+                        <a href="/admin/settings" className="shrink-0 px-2 text-[13px] font-semibold text-accent hover:underline">Manage</a>
+                      </div>
+                      <ul className="chat-scroll max-h-72 overflow-y-auto p-1.5">
+                        {filteredMacros.length === 0 && (
+                          <li className="p-4 text-center text-[13px] text-muted">
+                            {macros.length === 0 ? <>No macros yet. <a href="/admin/settings" className="font-semibold text-accent hover:underline">Add them in Settings</a>.</> : "No macros match your search."}
+                          </li>
+                        )}
+                        {filteredMacros.map((m) => (
+                          <li key={m.id}>
+                            <button type="button" onClick={() => insertMacro(m)} className="flex w-full flex-col rounded-xl px-3 py-2.5 text-left hover:bg-forest/40">
+                              <span className="flex items-center justify-between gap-2"><span className="text-[14px] font-semibold text-ink">{m.title}</span><span className="text-[11.5px] text-muted">{m.category}</span></span>
+                              <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted">{m.body}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
               <div className={`flex items-end gap-2 rounded-2xl border bg-bg p-2 transition-colors ${mode === "note" ? "border-dashed border-blue/50" : "border-line focus-within:border-accent/60"}`}>
