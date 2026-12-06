@@ -6,14 +6,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#0F1512",
-        bg2: "#161E19",
+        bg: "#050B12",
+        bg2: "#0B1521",
         accent: "#00E59B",
-        sun: "#F4C57A",
-        forest: "#1D4636",
-        ink: "#F7F3EA",
-        muted: "#AEB8B0",
-        line: "#2A352E",
+        blue: "#3DA5FF",
+        sun: "#3DA5FF", // secondary accent (blue); kept as "sun" so existing gradients turn green-to-blue
+        forest: "#0C3A3C",
+        ink: "#EEF5FA",
+        muted: "#9AAFC2",
+        line: "#1A2B3B",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

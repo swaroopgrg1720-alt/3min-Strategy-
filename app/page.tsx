@@ -9,6 +9,7 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { StrategySteps } from "@/components/sections/StrategySteps";
 import { ResultsSection } from "@/components/results/ResultsSection";
 import { eaResults } from "@/lib/config/results";
+import { sortedPosts } from "@/lib/config/blog";
 
 export default function Home() {
   return (
@@ -52,6 +53,24 @@ export default function Home() {
           <SectionHeading eyebrow="Transparency" title="Trust is earned, not claimed" text="We do not publish unverified results. Verification and reviews will appear here when real data exists." />
           <SocialProof />
           <Testimonials />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Learn" title="Read before you trade" text="Short, plain guides on risk, costs and setup." />
+            <Link href="/blog" className="text-sm font-semibold text-blue">All articles →</Link>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {sortedPosts().slice(0, 3).map((p) => (
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="card card-hover flex flex-col" data-reveal>
+                <span className="text-xs font-semibold text-accent">{p.tag}</span>
+                <h3 className="mt-3 text-lg font-bold leading-snug">{p.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.excerpt}</p>
+                <p className="mt-5 text-xs text-muted">{p.minutes} min read</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section">

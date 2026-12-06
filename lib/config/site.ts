@@ -50,6 +50,7 @@ export const site = {
     { href: "/performance", label: "Performance" },
     { href: "/pricing", label: "Pricing" },
     { href: "/documentation", label: "Documentation" },
+    { href: "/blog", label: "Learn" },
     { href: "/faq", label: "FAQ" },
   ],
   instruments: ["EURUSD", "GBPUSD", "XAUUSD"] as const,

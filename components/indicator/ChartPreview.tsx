@@ -9,8 +9,8 @@ export function ChartPreview() {
           const x = 14 + i * 22, up = c < o;
           return (
             <g key={i} className="candle" style={{ animationDelay: `${i * 70}ms` }}>
-              <line x1={x} x2={x} y1={h} y2={l} stroke={up ? "#00E59B" : "#F4C57A"} strokeWidth="1" />
-              <rect x={x - 5} y={Math.min(o, c)} width="10" height={Math.max(3, Math.abs(o - c))} rx="1" fill={up ? "#00E59B" : "#F4C57A"} opacity="0.9" />
+              <line x1={x} x2={x} y1={h} y2={l} stroke={up ? "#00E59B" : "#F87171"} strokeWidth="1" />
+              <rect x={x - 5} y={Math.min(o, c)} width="10" height={Math.max(3, Math.abs(o - c))} rx="1" fill={up ? "#00E59B" : "#F87171"} opacity="0.9" />
             </g>
           );
         })}

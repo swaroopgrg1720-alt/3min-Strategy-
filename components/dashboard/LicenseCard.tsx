@@ -10,8 +10,8 @@ const TONES: Record<Tone, { bg: string; edge: string; accent: string; dot: strin
     edge: "rgba(0,229,155,.28)", accent: "#00E59B", dot: "#00E59B",
   },
   gold: {
-    bg: "radial-gradient(120% 90% at 0% 0%, rgba(244,197,122,.26) 0%, transparent 55%), linear-gradient(135deg, #4A3714 0%, #251B0A 48%, #120D05 100%)",
-    edge: "rgba(244,197,122,.35)", accent: "#F4C57A", dot: "#F4C57A",
+    bg: "radial-gradient(120% 90% at 0% 0%, rgba(61,165,255,.26) 0%, transparent 55%), linear-gradient(135deg, #0E2F52 0%, #0A1F38 48%, #050F1E 100%)",
+    edge: "rgba(61,165,255,.35)", accent: "#3DA5FF", dot: "#3DA5FF",
   },
   grey: {
     bg: "radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.08) 0%, transparent 55%), linear-gradient(135deg, #2B312E 0%, #1A1F1D 48%, #0F1311 100%)",

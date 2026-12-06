@@ -13,10 +13,10 @@ button, .btn { -webkit-user-select: none; user-select: none; }
 nav, [id="mobile-menu"], [id="app-menu"] { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 body {
-  background: #0f1512;
-  background-image: radial-gradient(90% 40% at 50% -5%, rgba(244,197,122,0.07), transparent 70%);
+  background: #050b12;
+  background-image: radial-gradient(90% 40% at 50% -5%, rgba(61,165,255,0.09), transparent 70%), radial-gradient(60% 30% at 100% 20%, rgba(0,229,155,0.05), transparent 70%);
   background-repeat: no-repeat;
-  color: #f7f3ea;
+  color: #eef5fa;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -48,7 +48,7 @@ p { text-wrap: pretty; }
   .section { @apply py-10 sm:py-20; }
   .card {
     @apply rounded-3xl border border-line bg-bg2 p-5 transition-colors duration-150 sm:p-7;
-    background-image: linear-gradient(180deg, rgba(244,197,122,0.05), transparent 55%);
+    background-image: linear-gradient(180deg, rgba(61,165,255,0.06), transparent 55%);
   }
   .card-hover:hover { @apply border-accent/40; }
   .btn {
@@ -61,7 +61,7 @@ p { text-wrap: pretty; }
   .prose-legal p, .prose-legal li { @apply mt-3 text-[17px] leading-[1.75] text-muted; }
   .prose-legal ul { @apply list-disc pl-6; }
   .gradient-text {
-    background: linear-gradient(90deg, #f7f3ea, #00e59b, #f7f3ea);
+    background: linear-gradient(90deg, #eef5fa, #00e59b, #3da5ff);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -97,7 +97,7 @@ p { text-wrap: pretty; }
 @media (min-width: 640px) { .chat-panel { animation: chat-pop 240ms cubic-bezier(.2,.8,.2,1); } }
 .chat-msg { animation: chat-in 220ms ease-out both; }
 .chat-dot { animation: chat-dot 1.2s infinite ease-in-out; }
-.chat-scroll { scrollbar-width: thin; scrollbar-color: #2A352E transparent; overscroll-behavior: contain; }
+.chat-scroll { scrollbar-width: thin; scrollbar-color: #1A2B3B transparent; overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) { .chat-panel, .chat-msg, .chat-dot { animation: none; } }
 
 /* License card: one slow light sweep when the card first appears. */
