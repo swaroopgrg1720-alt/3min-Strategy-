@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const json = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const db = supabaseAdmin();
   if (Array.isArray(json.bulk)) {
-    const rows = (json.bulk as unknown[]).slice(0, 50).map((r) => clean(r)).filter(Boolean);
+    const rows = (json.bulk as unknown[]).slice(0, 50).map((r) => clean(r)).filter((r): r is NonNullable<ReturnType<typeof clean>> => r !== null);
     if (!rows.length) return NextResponse.json({ error: "Nothing to add." }, { status: 400 });
     const { error } = await db.from("chat_macros").insert(rows);
     return error ? NextResponse.json({ error: error.message }, { status: 500 }) : NextResponse.json({ added: rows.length });
