@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
         <svg className="pointer-events-none absolute -bottom-40 -left-32 h-[560px] w-[560px] opacity-[.08]" viewBox="0 0 200 200" fill="none" stroke="#00E59B" strokeWidth=".5" aria-hidden="true">{[95, 80, 65, 50, 35, 20].map((r) => <circle key={r} cx="100" cy="100" r={r} />)}</svg>
         <Link href="/" aria-label="3MIN SCALP home" className="relative"><Logo /></Link>
         <div className="relative max-w-[480px]">
-          <h2 className="font-display text-4xl font-bold leading-[1.1] tracking-tight">Your EA, licenses and tools in one secure place.</h2>
+          <h2 className="font-display text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl">Your EA, licenses and tools in one secure place.</h2>
           <div className="mt-9 -rotate-2"><LicenseCard l={sample} size="lg" /></div>
           <p className="mt-3 text-xs text-ink/50">Sample card. Yours shows your own license, MT5 account and expiry.</p>
           <ul className="mt-9 space-y-4">

@@ -79,7 +79,7 @@ export function HeroResult({ label, value, sub, tone = "good", copy }: { label: 
         <p className="text-sm font-medium text-muted">{label}</p>
         {copy && value !== "—" && <CopyButton text={copy} />}
       </div>
-      <p className={`mt-2 font-display text-[2.6rem] font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${toneText[tone]}`}>{value}</p>
+      <p className={`mt-2 font-display text-[2rem] font-bold leading-none tracking-tight tabular-nums sm:text-4xl ${toneText[tone]}`}>{value}</p>
       {sub && <p className="mt-3 text-sm text-muted">{sub}</p>}
     </div>
   );

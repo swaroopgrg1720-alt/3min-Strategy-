@@ -14,7 +14,7 @@ export function ResultsSection({ data, id = "results", preview = false }: { data
         <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {data.stats.map((s) => (
             <div key={s.label} className="card transition hover:-translate-y-0.5 hover:border-accent/40">
-              <dd className="font-display text-3xl font-bold text-accent sm:text-4xl"><CountUp value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} /></dd>
+              <dd className="font-display text-2xl font-bold text-accent sm:text-3xl"><CountUp value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} /></dd>
               <dt className="mt-1 text-sm text-ink">{s.label}</dt>
               {s.hint && <p className="mt-1 text-xs text-muted">{s.hint}</p>}
             </div>

@@ -85,7 +85,7 @@ export function Journal() {
       <section aria-label="Performance summary" className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
         <div className="rounded-3xl border border-accent/25 bg-gradient-to-br from-forest/60 via-forest/20 to-bg2 p-6">
           <p className="text-sm font-medium text-muted">Net profit / loss</p>
-          <p className={`mt-2 font-display text-5xl font-bold leading-none tracking-tight tabular-nums ${netTone}`}>{stats.count ? signed(stats.net) : "—"}</p>
+          <p className={`mt-2 font-display text-3xl font-bold leading-none sm:text-4xl tracking-tight tabular-nums ${netTone}`}>{stats.count ? signed(stats.net) : "—"}</p>
           <p className="mt-3 text-sm text-muted">{stats.count} trade{stats.count === 1 ? "" : "s"}{stats.winRate == null ? "" : ` · ${(stats.winRate * 100).toFixed(1)}% win rate`}</p>
           <div className="mt-5">
             <ChipGroup label="Show" value={symbolFilter} onChange={setSymbolFilter} options={[{ value: "all", label: "All" }, ...symbols.map((s) => ({ value: s.symbol, label: s.symbol }))]} />

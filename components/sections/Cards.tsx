@@ -78,7 +78,7 @@ export function HowItWorks() {
     <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s) => (
         <li key={s.n} className="card relative" data-reveal>
-          <span className="text-3xl font-bold text-accent/60">{s.n}</span>
+          <span className="text-2xl font-bold text-accent/60">{s.n}</span>
           <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
         </li>

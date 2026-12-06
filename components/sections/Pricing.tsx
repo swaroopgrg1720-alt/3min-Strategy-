@@ -7,7 +7,7 @@ function PricingCard({ plan }: { plan: Plan }) {
     <article className={`card flex flex-col ${plan.highlight ? "border-accent/50 shadow-glow" : ""}`} data-reveal>
       <p className="eyebrow">{plan.name}</p>
       <p className="mt-4 flex items-baseline gap-2">
-        <span className="text-5xl font-bold">{plan.priceLabel}</span>
+        <span className="text-4xl font-bold sm:text-5xl">{plan.priceLabel}</span>
         <span className="text-sm text-muted">{plan.cadence}</span>
       </p>
       <ul className="mt-6 flex-1 space-y-3 text-sm">
@@ -56,7 +56,7 @@ export function IndicatorPricing() {
         {list.map((id) => (
           <article key={id} className={`card flex flex-col ${id === "lifetime" ? "border-accent/50 shadow-glow" : ""}`}>
             <p className="eyebrow">{id === "monthly" ? "Monthly" : "Lifetime"}</p>
-            <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-bold">${indicatorPlanPrice(id)}</span><span className="text-sm text-muted">{id === "monthly" ? "per month" : "one time"}</span></p>
+            <p className="mt-4 flex items-baseline gap-2"><span className="text-4xl font-bold sm:text-5xl">${indicatorPlanPrice(id)}</span><span className="text-sm text-muted">{id === "monthly" ? "per month" : "one time"}</span></p>
             <ul className="mt-6 flex-1 space-y-3 text-sm">
               {features.map((f) => (<li key={f} className="flex items-start gap-2.5 text-ink/90"><IconCheck className="mt-0.5 shrink-0 text-accent" width={16} height={16} />{f}</li>))}
             </ul>

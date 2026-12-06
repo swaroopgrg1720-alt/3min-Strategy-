@@ -8,7 +8,7 @@ export function StrategySteps({ variant }: { variant: "ea" | "indicator" }) {
       <ol className="mt-10 grid gap-5 md:grid-cols-3">
         {strategyLayers.map((s) => (
           <li key={s.n} className="card relative" data-reveal>
-            <span className="text-3xl font-bold text-accent/60">{s.n}</span>
+            <span className="text-2xl font-bold text-accent/60">{s.n}</span>
             <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
           </li>

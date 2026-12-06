@@ -58,7 +58,7 @@ export default function Page() {
         <div className="container-x grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-28">
           <div data-reveal>
             <p className="eyebrow">Trend. Analysis. Breakout. Execution.</p>
-            <h1 className="mt-5 text-[2.4rem] font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{indicator.name}</h1>
+            <h1 className="mt-5 text-[2rem] font-bold leading-[1.12] sm:text-4xl lg:text-5xl">{indicator.name}</h1>
             <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted sm:text-lg">The 3 MIN SCALP TradingView indicator combines trend analysis, technical analysis and breakout conditions to identify potential trading opportunities directly on your chart.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="#pricing" className="btn btn-primary">Get the indicator</Link>
@@ -105,7 +105,7 @@ export default function Page() {
       <section id="timeframe" className="section scroll-mt-32"><div className="container-x">
         <SectionHeading title="Timeframe and markets" />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <article className="card"><p className="text-sm text-muted">Primary timeframe</p><p className="mt-2 text-3xl font-bold text-accent">{C.primaryTimeframe}</p><p className="mt-2 text-sm text-muted">The indicator is built around this chart, with the New York session in mind.</p></article>
+          <article className="card"><p className="text-sm text-muted">Primary timeframe</p><p className="mt-2 text-2xl font-bold text-accent sm:text-3xl">{C.primaryTimeframe}</p><p className="mt-2 text-sm text-muted">The indicator is built around this chart, with the New York session in mind.</p></article>
           <article className="card"><p className="text-sm text-muted">Supported markets</p>
             {C.markets.length > 0 ? <><ul className="mt-3 flex flex-wrap gap-2">{C.markets.map((m) => <li key={m} className="rounded-full border border-line px-3 py-1 text-sm">{m}</li>)}</ul><p className="mt-3 text-sm text-muted">Works across many instruments and asset classes. Check the indicator and TradingView compatibility for your symbol before you buy.</p></> : <p className="mt-2 text-sm text-muted">Works across many instruments and asset classes. Check the indicator and TradingView compatibility for your symbol before you buy.</p>}
           </article>
