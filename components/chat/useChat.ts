@@ -72,13 +72,13 @@ export function useChat(active: boolean, enabled: boolean) {
     return () => window.clearInterval(id);
   }, [active, enabled, poll]);
 
-  async function send(e?: React.FormEvent) {
-    e?.preventDefault();
-    const body = text.trim();
+  /** Sends a message body. On failure the text is put back so nothing is lost. */
+  async function sendBody(raw: string) {
+    const body = raw.trim();
     if (!body || sending) return;
     setSending(true); setError("");
     const temp: Msg = { id: `tmp-${Date.now()}`, sender: "visitor", body, created_at: new Date().toISOString(), pending: true };
-    setMsgs((c) => [...c, temp]); setText("");
+    setMsgs((c) => [...c, temp]);
     try {
       const res = await fetch("/api/chat/message", {
         method: "POST", headers: { "Content-Type": "application/json", ...headers() },
@@ -100,14 +100,26 @@ export function useChat(active: boolean, enabled: boolean) {
       }
     } catch (err) {
       setMsgs((c) => c.filter((m) => m.id !== temp.id));
-      setText(body);
+      setText((cur) => cur || body);
       setError(err instanceof Error ? err.message : "Message not sent.");
     } finally { setSending(false); }
   }
 
+  /** Sends whatever is in the box. */
+  async function send(e?: React.FormEvent) {
+    e?.preventDefault();
+    const body = text.trim();
+    if (!body || sending) return;
+    setText("");
+    await sendBody(body);
+  }
+
+  /** One-tap quick question. */
+  const ask = (q: string) => { void sendBody(q); };
+
   return {
     available, msgs, unread, signedIn, hasThread, text, setText, name, setName, email, setEmail,
-    sending, typing, error, send, last: msgs[msgs.length - 1], needsContact: !hasThread && !signedIn,
+    sending, typing, error, send, ask, last: msgs[msgs.length - 1], needsContact: !hasThread && !signedIn,
   };
 }
 

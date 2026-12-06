@@ -45,6 +45,7 @@ export function Footer() {
               <li><Link className="hover:text-ink" href="/indicator">TradingView Indicator</Link></li>
               <li><Link className="hover:text-ink" href="/contact">Contact</Link></li>
               <li><Link className="hover:text-ink" href="/blog">Learn (blog)</Link></li>
+              <li><Link className="hover:text-ink" href="/chat">Messages</Link></li>
               <li><Link className="hover:text-ink" href="/changelog">Changelog</Link></li>
             </ul>
           </nav>

@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useChat } from "@/components/chat/useChat";
 import { ChatMessages } from "@/components/chat/ChatMessages";
 import { Avatar, Svg, I, timeOf } from "@/components/chat/chatUi";
+import { HelpCenter } from "@/components/help/HelpCenter";
 
-const HIDDEN_ON = ["/admin"];
+const HIDDEN_ON = ["/admin", "/chat"];
 
 export function ChatWidget() {
   const path = usePathname() ?? "/";
@@ -16,6 +18,10 @@ export function ChatWidget() {
   const [tab, setTab] = useState<"home" | "messages">("home");
   const [vh, setVh] = useState<number | null>(null);
   const chat = useChat(open, !hidden);
+  const { setText: setChatText } = chat;
+
+  /** Help articles hand their question to the box: open the messages tab with it written in. */
+  const openWith = (prefill?: string) => { setTab("messages"); if (prefill) setChatText(prefill); };
 
   // Phones: size the chat to the visible area so the keyboard never covers the message box, and stop the page behind from scrolling.
   useEffect(() => {
@@ -30,10 +36,14 @@ export function ChatWidget() {
   }, [open]);
 
   useEffect(() => {
-    const openChat = () => { setOpen(true); setTab("messages"); };
+    const openChat = (e: Event) => {
+      const prefill = (e as CustomEvent<{ prefill?: string }>).detail?.prefill;
+      setOpen(true); setTab("messages");
+      if (prefill) setChatText(prefill);
+    };
     window.addEventListener("3ms:open-chat", openChat);
     return () => window.removeEventListener("3ms:open-chat", openChat);
-  }, []);
+  }, [setChatText]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -81,6 +91,14 @@ export function ChatWidget() {
                     <span className="text-muted"><Svg d={I.arrow} size={18} /></span>
                   </button>
                 )}
+                <div className="flex gap-2">
+                  <Link href="/chat" className="flex-1 rounded-xl border border-line bg-bg2 px-3 py-2.5 text-center text-[13px] font-semibold text-ink active:bg-forest/40">Full conversation</Link>
+                  <Link href="/help" className="flex-1 rounded-xl border border-line bg-bg2 px-3 py-2.5 text-center text-[13px] font-semibold text-ink active:bg-forest/40">Help centre</Link>
+                </div>
+                <div className="pt-3">
+                  <p className="px-1 pb-3 text-[13px] font-semibold text-muted">Quick help</p>
+                  <HelpCenter compact onChat={openWith} />
+                </div>
                 <p className="px-2 pt-3 text-center text-[12px] leading-relaxed text-muted">Never share your password, seed phrase or private keys in chat.</p>
               </div>
             </div>

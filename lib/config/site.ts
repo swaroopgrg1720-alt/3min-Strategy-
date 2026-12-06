@@ -47,7 +47,7 @@ export const site = {
     { href: "/compare", label: "Compare" },
     { href: "/pricing", label: "Pricing" },
     { href: "/blog", label: "Learn" },
-    { href: "/ea/faq", label: "FAQ" },
+    { href: "/help", label: "Help" },
   ],
   instruments: ["EURUSD", "GBPUSD", "XAUUSD"] as const,
 };
