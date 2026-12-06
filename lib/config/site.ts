@@ -44,14 +44,10 @@ export const site = {
   ],
   nav: [
     { href: "/", label: "Home" },
-    { href: "/features", label: "Features" },
-    { href: "/how-it-works", label: "How it works" },
-    { href: "/markets", label: "Markets" },
-    { href: "/performance", label: "Performance" },
+    { href: "/compare", label: "Compare" },
     { href: "/pricing", label: "Pricing" },
-    { href: "/documentation", label: "Documentation" },
     { href: "/blog", label: "Learn" },
-    { href: "/faq", label: "FAQ" },
+    { href: "/ea/faq", label: "FAQ" },
   ],
   instruments: ["EURUSD", "GBPUSD", "XAUUSD"] as const,
 };

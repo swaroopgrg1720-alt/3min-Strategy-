@@ -12,7 +12,7 @@ const INDICATOR_NAV = [
   { href: "/indicator", label: "Overview" },
   { href: "/indicator#how", label: "How it works" },
   { href: "/indicator#pricing", label: "Pricing" },
-  { href: "/indicator#faq", label: "FAQ" },
+  { href: "/indicator/faq", label: "FAQ" },
   { href: "/contact", label: "Support" },
 ];
 

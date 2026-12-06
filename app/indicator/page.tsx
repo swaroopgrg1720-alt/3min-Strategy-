@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IndicatorPricing } from "@/components/sections/Pricing";
 import { ChartPreview } from "@/components/indicator/ChartPreview";
-import { StrategySteps } from "@/components/sections/StrategySteps";
 import { indicator, indicatorEnabled, indicatorPlanAvailable, indicatorPlanPrice } from "@/lib/config/pricing";
 import { indicatorContent as C } from "@/lib/config/indicator-content";
 import { site } from "@/lib/config/site";
@@ -24,25 +23,6 @@ const steps = [
   ["Open TradingView", "Sign in to TradingView and open a chart."],
   ["Add the indicator", "Click Indicators, choose Invite-only scripts and add it. The setup guide shows each tap."],
   ["You make the decisions", "You are responsible for your entries, exits, position size and risk."],
-];
-const faqs: [string, string][] = [
-  ["What is the TradingView indicator?", `${indicator.name} is an invite-only TradingView script built for the ${C.primaryTimeframe} chart and the New York session. It combines trend analysis, technical analysis and breakout conditions to show potential buy and sell signals with entry, stop loss and take profit levels. It is an analysis tool and does not place trades for you.`],
-  ["How does the strategy behind the signals work?", "It combines three layers. The trend on a higher timeframe sets the direction, technical analysis confirms the setup, and the 3-minute system finds the entry. The indicator then shows the entry, exit, stop loss and take profit levels on your chart, plus its advanced features."],
-  ["What is the difference between the indicator and the EA?", "The indicator runs on TradingView and shows the setups and levels for you to trade yourself. The MT5 EA uses the same approach but places the trades automatically."],
-  ["How do I get access after paying?", "Once your payment is confirmed we add the TradingView username you entered at checkout. This is done by hand. Your dashboard changes from Pending to Active when it is ready."],
-  ["Do I need a TradingView account?", "Yes. Access is given to a TradingView username, so you need an account. Check TradingView's own plans for what your plan allows."],
-  ["Does it place trades automatically?", "No. It is an indicator on a chart. You decide and place every trade yourself."],
-  ["Does it show buy and sell signals?", "Yes. It shows directional buy and sell signals on the chart, and supported setups can display entry, stop loss and take profit levels. Signals are potential setups, not guarantees."],
-  ["Which markets does it support?", "It can be used across many instruments and asset classes. It is primarily designed and developed with XAU/USD (Gold) in mind."],
-  ["Does it work on mobile?", "Yes. It works on the TradingView mobile app."],
-  ["Is there a monthly plan and a lifetime plan?", "Yes. Monthly access lasts 30 days per month bought. Lifetime is a one-time payment for the current indicator."],
-  ["Does my subscription renew by itself?", "No. Payments are made in crypto, so nothing is charged automatically. You renew from your dashboard when you want more time."],
-  ["What happens when my access expires?", "Your access is removed from the TradingView script. Renew from your dashboard and the time is added to the same username."],
-  ["Can I change my TradingView username?", "Contact support through the live chat with your order number."],
-  ["Can I share my access?", "No. Access belongs to one TradingView username."],
-  ["What is the refund policy?", "Please read the refund policy page before you buy."],
-  ["How do I contact support?", "Use the live chat on this site or the contact page."],
-  ["Is trading risky?", "Yes. Trading involves substantial risk, and this indicator does not guarantee profits."],
 ];
 
 export default function Page() {
@@ -87,11 +67,6 @@ export default function Page() {
         <Link href="/indicator/setup" className="btn btn-ghost mt-8">Open the setup guide</Link>
       </div></section>
 
-      <section id="strategy" className="section scroll-mt-32 border-y border-line bg-bg2/40"><div className="container-x">
-        <SectionHeading title="How the strategy works" text="The same three layers sit behind every signal on your chart." />
-        <StrategySteps variant="indicator" />
-        <p className="mt-6 text-sm text-muted">Prefer automatic trading? The <Link className="text-accent underline" href="/how-it-works">MT5 EA</Link> uses the same approach and places the trades for you.</p>
-      </div></section>
 
       <ResultsSection data={indicatorResults} />
 
@@ -139,12 +114,6 @@ export default function Page() {
         <p className="mt-6 text-sm text-muted">Read the <Link className="text-accent underline" href="/refund-policy">refund policy</Link> and <Link className="text-accent underline" href="/terms">terms</Link> before you buy.</p>
       </div></section>
 
-      <section id="reviews" className="section scroll-mt-32"><div className="container-x">
-        <SectionHeading title="Reviews" />
-        {C.reviews.length === 0 ? <p className="mt-6 text-muted">Be the first to review {indicator.name}.</p> : (
-          <ul className="mt-6 grid gap-4 md:grid-cols-2">{C.reviews.map((r) => (<li key={r.name + r.date} className="card"><p className="text-accent" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</p><p className="mt-2 text-sm">{r.text}</p><p className="mt-3 text-xs text-muted">{r.name} · {r.date}{r.verified ? " · Verified purchase" : ""}</p></li>))}</ul>
-        )}
-      </div></section>
 
       {C.changelog.length > 0 && (
         <section id="changelog" className="section scroll-mt-32"><div className="container-x max-w-3xl">
@@ -153,16 +122,18 @@ export default function Page() {
         </div></section>
       )}
 
-      <section id="faq" className="section scroll-mt-32"><div className="container-x max-w-3xl">
-        <SectionHeading title="Questions" />
-        <div className="mt-6 space-y-3">{faqs.map(([q, a]) => (<details key={q} className="card"><summary className="cursor-pointer font-medium">{q}</summary><p className="mt-3 text-sm text-muted">{a}</p></details>))}</div>
+      <section className="section scroll-mt-32"><div className="container-x max-w-3xl">
+        <div className="card flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+          <div><p className="font-semibold">Questions about the indicator?</p><p className="mt-1 text-sm text-muted">Access, setup, pricing and support, in one place.</p></div>
+          <Link href="/indicator/faq" className="btn btn-primary">Read the indicator FAQ</Link>
+        </div>
       </div></section>
 
       <section id="support" className="section scroll-mt-32"><div className="container-x">
         <div className="card text-center">
           <h2 className="text-2xl font-bold">Need help?</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted">For installation, billing, access or technical questions, contact support.</p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/contact" className="btn btn-primary">Contact support</Link><Link href="#faq" className="btn btn-ghost">View FAQ</Link><Link href="/indicator/setup" className="btn btn-ghost">Open setup guide</Link></div>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/contact" className="btn btn-primary">Contact support</Link><Link href="/indicator/faq" className="btn btn-ghost">View FAQ</Link><Link href="/indicator/setup" className="btn btn-ghost">Open setup guide</Link></div>
         </div>
         <aside className="mt-8 rounded-2xl border border-line bg-bg2/60 p-5 text-xs leading-relaxed text-muted">
           <p className="font-semibold text-ink">Risk disclosure</p>
