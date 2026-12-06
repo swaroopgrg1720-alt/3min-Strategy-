@@ -37,10 +37,13 @@ export async function POST(req: Request) {
     // Each browser may hold up to 30 open conversations; beyond that, ask them to reuse one.
     if (v.tokens.length >= 30) return NextResponse.json({ error: "You have many conversations open. Please reuse one of them." }, { status: 400 });
     token = newToken();
-    const ins = await db.from("chat_threads").insert({
-      token_hash: hashToken(token), user_id: v.userId, subject: sanitizeText(json.subject, 120) || null,
+    const row = {
+      token_hash: hashToken(token), subject: sanitizeText(json.subject, 120) || null,
       name: sanitizeText(json.name, 60) || null, email: v.userEmail?.toLowerCase() || email || null,
-    }).select("*").single();
+    };
+    // Until migration 013 runs, an account can own only one conversation: a second one is kept without the account link.
+    let ins = await db.from("chat_threads").insert({ ...row, user_id: v.userId }).select("*").single();
+    if ((ins.error || !ins.data) && v.userId) ins = await db.from("chat_threads").insert({ ...row, user_id: null }).select("*").single();
     if (ins.error || !ins.data) return NextResponse.json({ error: "Could not start the chat. Please try again." }, { status: 500 });
     thread = ins.data as ThreadRow;
   }

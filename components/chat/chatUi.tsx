@@ -19,6 +19,8 @@ export const I = {
   send: ["M12 19V5", "M6 11l6-6 6 6"],
   home: ["M4 11l8-7 8 7", "M6 10v10h12V10"],
   arrow: ["M9 6l6 6-6 6"],
+  help: ["M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7", "M12 17h.01"],
+  plus: ["M12 5v14", "M5 12h14"],
 };
 
 export const Avatar = ({ size = 32 }: { size?: number }) => (

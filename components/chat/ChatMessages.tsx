@@ -3,13 +3,12 @@
 import { useEffect, useRef } from "react";
 import { Avatar, Svg, I, timeOf, dayOf } from "@/components/chat/chatUi";
 import type { ChatState } from "@/components/chat/useChat";
-import { QUICK_QUESTIONS } from "@/lib/config/help";
 
 const field = "min-h-[44px] w-full rounded-xl border border-line bg-bg px-3.5 text-[15px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 /** Message list and composer. Used by the floating widget and the inline chat. */
-export function ChatMessages({ chat, emptyHint, quick = true }: { chat: ChatState; emptyHint?: string; quick?: boolean }) {
-  const { msgs, typing, text, setText, name, setName, email, setEmail, sending, error, send, ask, needsContact, signedIn } = chat;
+export function ChatMessages({ chat, emptyHint }: { chat: ChatState; emptyHint?: string }) {
+  const { msgs, typing, text, setText, name, setName, email, setEmail, sending, error, send, needsContact, signedIn } = chat;
   const scroller = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   const firstPaint = useRef(true);
@@ -36,7 +35,7 @@ export function ChatMessages({ chat, emptyHint, quick = true }: { chat: ChatStat
             <div className="mx-auto mb-3 flex justify-center"><Avatar size={52} /></div>
             <p className="font-display text-[17px] font-semibold text-ink">{emptyHint ?? "Ask us anything"}</p>
             <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
-              Questions about the EA, licences, payments or setup. Your conversation is kept {signedIn ? "on your account" : "on this device"}.
+              Your conversation is kept {signedIn ? "on your account" : "on this device"}.
             </p>
           </div>
         )}
@@ -78,14 +77,6 @@ export function ChatMessages({ chat, emptyHint, quick = true }: { chat: ChatStat
       </div>
 
       <form onSubmit={(e) => void send(e)} className="shrink-0 border-t border-line bg-bg2 px-3 pb-3 pt-2.5">
-        {quick && msgs.length < 4 && (
-          <div className="-mx-1 mb-2.5 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Quick questions">
-            {QUICK_QUESTIONS.map((q) => (
-              <button key={q} type="button" disabled={sending} onClick={() => ask(q)}
-                className="shrink-0 rounded-full border border-line bg-bg px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-accent/50 active:bg-forest/40 disabled:opacity-40">{q}</button>
-            ))}
-          </div>
-        )}
         {needsContact && (
           <div className="mb-2.5 grid grid-cols-2 gap-2">
             <input className={field} placeholder="Name (optional)" aria-label="Your name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} autoComplete="name" />
