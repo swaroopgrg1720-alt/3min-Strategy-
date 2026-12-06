@@ -1,6 +1,6 @@
 /**
  * Small product marks for comparison tables.
- * TradingView mark: Simple Icons (CC0), via react-icons. MT5 mark is a neutral text badge, not the official MetaTrader logo.
+ * TradingView mark: Simple Icons (CC0), via react-icons. MT5 mark: MetaTrader 5 logo supplied by the site owner.
  */
 export function TradingViewMark({ className = "" }: { className?: string }) {
   return (
@@ -12,8 +12,7 @@ export function TradingViewMark({ className = "" }: { className?: string }) {
 
 export function MT5Mark({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-blue font-display text-[11px] font-bold tracking-wide text-bg ${className}`} aria-hidden="true">
-      MT5
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/brand/mt5.webp" alt="" width={40} height={40} className={`h-10 w-10 shrink-0 rounded-xl ${className}`} />
   );
 }
