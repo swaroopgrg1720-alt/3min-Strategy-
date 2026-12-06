@@ -10,30 +10,47 @@ const NOTIFY_GAP_MS = 10 * 60_000;
 
 export const hashToken = (t: string) => createHash("sha256").update(t).digest("hex");
 export const newToken = () => randomBytes(32).toString("base64url");
-export const tokenFrom = (req: Request) => {
-  const t = req.headers.get("x-chat-token")?.trim() ?? "";
-  return /^[A-Za-z0-9_-]{20,80}$/.test(t) ? t : "";
-};
+const TOKEN_RE = /^[A-Za-z0-9_-]{20,80}$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Private tokens the browser holds, one per conversation it started. Sent as a comma-separated list. */
+export const tokensFrom = (req: Request): string[] =>
+  (req.headers.get("x-chat-token") ?? "").split(",").map((t) => t.trim()).filter((t) => TOKEN_RE.test(t)).slice(0, 30);
 
 export interface ThreadRow {
-  id: string; token_hash: string | null; user_id: string | null; name: string | null; email: string | null; status: "open" | "closed";
+  id: string; token_hash: string | null; user_id: string | null; name: string | null; email: string | null; subject: string | null; status: "open" | "closed";
   last_message_at: string; last_message_preview: string | null; unread_admin: number; unread_visitor: number;
   last_visitor_seen_at: string | null; last_admin_notified_at: string | null; last_visitor_notified_at: string | null; created_at: string;
 }
 
-/** Finds the visitor's thread: by account when signed in, otherwise by the private token kept in their browser. */
-export async function findThread(token: string): Promise<{ thread: ThreadRow | null; userId: string | null; userEmail: string | null }> {
-  const db = supabaseAdmin();
+export interface Visitor { userId: string | null; userEmail: string | null; tokens: string[] }
+
+/** Who is asking: the signed-in account (if any) and the conversation tokens the browser holds. */
+export async function visitorOf(req: Request): Promise<Visitor> {
   const user = await getUser().catch(() => null);
-  if (user) {
-    const byUser = await db.from("chat_threads").select("*").eq("user_id", user.id).maybeSingle();
-    if (byUser.data) return { thread: byUser.data as ThreadRow, userId: user.id, userEmail: user.email ?? null };
-  }
-  if (token) {
-    const byToken = await db.from("chat_threads").select("*").eq("token_hash", hashToken(token)).maybeSingle();
-    if (byToken.data) return { thread: byToken.data as ThreadRow, userId: user?.id ?? null, userEmail: user?.email ?? null };
-  }
-  return { thread: null, userId: user?.id ?? null, userEmail: user?.email ?? null };
+  return { userId: user?.id ?? null, userEmail: user?.email ?? null, tokens: tokensFrom(req) };
+}
+
+/** All conversations this visitor may see: their account's, plus those opened from a token in their browser. */
+export async function visitorThreads(v: Visitor): Promise<ThreadRow[]> {
+  const parts: string[] = [];
+  if (v.userId) parts.push(`user_id.eq.${v.userId}`);
+  const hashes = v.tokens.map(hashToken);
+  if (hashes.length) parts.push(`token_hash.in.(${hashes.join(",")})`);
+  if (!parts.length) return [];
+  const { data } = await supabaseAdmin().from("chat_threads").select("*").or(parts.join(",")).order("last_message_at", { ascending: false }).limit(50);
+  return (data ?? []) as ThreadRow[];
+}
+
+/** One conversation, only if this visitor owns it (same account, or holds its token). */
+export async function visitorThread(v: Visitor, id: string): Promise<ThreadRow | null> {
+  if (!UUID_RE.test(id)) return null;
+  const { data } = await supabaseAdmin().from("chat_threads").select("*").eq("id", id).maybeSingle();
+  const t = data as ThreadRow | null;
+  if (!t) return null;
+  if (v.userId && t.user_id === v.userId) return t;
+  if (t.token_hash && v.tokens.some((tk) => hashToken(tk) === t.token_hash)) return t;
+  return null;
 }
 
 /** True when the request comes from a signed-in admin. Use in /api/admin/* routes. */

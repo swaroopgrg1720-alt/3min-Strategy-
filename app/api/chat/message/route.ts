@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { MAX_BODY, findThread, newToken, hashToken, notifyAdmin, preview, tokenFrom, type ThreadRow } from "@/lib/chat/server";
+import { MAX_BODY, hashToken, newToken, notifyAdmin, preview, visitorOf, visitorThread, type ThreadRow } from "@/lib/chat/server";
 import { ACK, faqAnswer } from "@/lib/chat/autoreply";
 import { aiReply, pickAssistant, type AssistantKey } from "@/lib/chat/assistants";
 import { clientKey, isValidEmail, rateLimit, sanitizeText } from "@/lib/security";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
 
-/** A visitor sends a message. The first message creates the conversation and returns the visitor's private token. */
+/**
+ * A visitor sends a message. With thread_id it goes into that conversation; without it, a new conversation is started
+ * (optional subject) and its private token is returned for the browser to keep.
+ */
 export async function POST(req: Request) {
   if (!isSupabaseConfigured()) return NextResponse.json({ error: "Chat is not available right now." }, { status: 503 });
   if (!rateLimit(`chat-post:${clientKey(req)}`, 12, 60_000)) return NextResponse.json({ error: "You are sending messages too fast. Please wait a moment." }, { status: 429 });
@@ -16,24 +19,30 @@ export async function POST(req: Request) {
   if (!body) return NextResponse.json({ error: "Write a message first." }, { status: 400 });
 
   const db = supabaseAdmin();
-  const found = await findThread(tokenFrom(req));
-  let thread = found.thread;
+  const v = await visitorOf(req);
+  const threadId = typeof json.thread_id === "string" ? json.thread_id : "";
+  let thread: ThreadRow | null = null;
   let token = "";
 
-  if (!thread) {
-    const email = sanitizeText(json.email, 254).toLowerCase();
-    if (email && !isValidEmail(email)) return NextResponse.json({ error: "That email address does not look right." }, { status: 400 });
-    token = newToken();
-    const ins = await db.from("chat_threads").insert({
-      token_hash: hashToken(token), user_id: found.userId, name: sanitizeText(json.name, 60) || null, email: found.userEmail?.toLowerCase() || email || null,
-    }).select("*").single();
-    if (ins.error || !ins.data) return NextResponse.json({ error: "Could not start the chat. Please try again." }, { status: 500 });
-    thread = ins.data as ThreadRow;
-  } else {
+  if (threadId) {
+    thread = await visitorThread(v, threadId);
+    if (!thread) return NextResponse.json({ error: "This conversation could not be found." }, { status: 404 });
     // Slow abuse guard: at most 40 visitor messages per conversation per hour.
     const since = new Date(Date.now() - 3_600_000).toISOString();
     const { count } = await db.from("chat_messages").select("id", { count: "exact", head: true }).eq("thread_id", thread.id).eq("sender", "visitor").gt("created_at", since);
     if ((count ?? 0) >= 40) return NextResponse.json({ error: "Message limit reached for now. Please try again later." }, { status: 429 });
+  } else {
+    const email = sanitizeText(json.email, 254).toLowerCase();
+    if (email && !isValidEmail(email)) return NextResponse.json({ error: "That email address does not look right." }, { status: 400 });
+    // Each browser may hold up to 30 open conversations; beyond that, ask them to reuse one.
+    if (v.tokens.length >= 30) return NextResponse.json({ error: "You have many conversations open. Please reuse one of them." }, { status: 400 });
+    token = newToken();
+    const ins = await db.from("chat_threads").insert({
+      token_hash: hashToken(token), user_id: v.userId, subject: sanitizeText(json.subject, 120) || null,
+      name: sanitizeText(json.name, 60) || null, email: v.userEmail?.toLowerCase() || email || null,
+    }).select("*").single();
+    if (ins.error || !ins.data) return NextResponse.json({ error: "Could not start the chat. Please try again." }, { status: 500 });
+    thread = ins.data as ThreadRow;
   }
 
   const msg = await db.from("chat_messages").insert({ thread_id: thread.id, sender: "visitor", body }).select("id,sender,body,created_at").single();
@@ -71,5 +80,5 @@ export async function POST(req: Request) {
   } catch (e) { console.error("autoreply", e); }
 
   await notifyAdmin(thread, body).catch((e) => console.error("notifyAdmin", e));
-  return NextResponse.json({ message: msg.data, auto, ...(token ? { token } : {}) });
+  return NextResponse.json({ message: msg.data, auto, thread: { id: thread.id, subject: thread.subject }, thread_id: thread.id, ...(token ? { token } : {}) });
 }

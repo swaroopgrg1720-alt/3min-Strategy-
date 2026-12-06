@@ -1,21 +1,22 @@
 import { NextResponse } from "next/server";
-import { findThread, tokenFrom } from "@/lib/chat/server";
+import { visitorOf, visitorThread } from "@/lib/chat/server";
 import { clientKey, rateLimit } from "@/lib/security";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
 /**
- * The visitor's own conversation. ?after=<iso time> returns only newer messages.
- * ?open=1 means the chat window is open (marks agent messages as read); without it the call only counts unread messages.
+ * One conversation's messages. ?id=<conversation> is required. ?after=<iso time> returns only newer messages.
+ * ?open=1 means the conversation is on screen (marks agent messages as read); without it the call returns no messages.
  */
 export async function GET(req: Request) {
   if (!isSupabaseConfigured()) return NextResponse.json({ available: false });
-  if (!rateLimit(`chat-get:${clientKey(req)}`, 90, 60_000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
+  if (!rateLimit(`chat-get:${clientKey(req)}`, 240, 60_000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   const url = new URL(req.url);
-  const { thread, userEmail } = await findThread(tokenFrom(req));
-  const base = { available: true, signedIn: !!userEmail, email: userEmail };
-  if (!thread) return NextResponse.json({ ...base, thread: null, messages: [], unread: 0 });
+  const v = await visitorOf(req);
+  const base = { available: true, signedIn: !!v.userEmail, email: v.userEmail };
+  const thread = await visitorThread(v, url.searchParams.get("id") ?? "");
+  if (!thread) return NextResponse.json({ ...base, thread: null, messages: [], unread: 0 }, { status: 404 });
 
   const db = supabaseAdmin();
   const open = url.searchParams.get("open") === "1";
@@ -29,5 +30,5 @@ export async function GET(req: Request) {
     await db.from("chat_threads").update({ unread_visitor: 0, last_visitor_seen_at: new Date().toISOString() }).eq("id", thread.id);
     unread = 0;
   }
-  return NextResponse.json({ ...base, thread: { status: thread.status }, messages: data ?? [], unread });
+  return NextResponse.json({ ...base, thread: { id: thread.id, subject: thread.subject, status: thread.status }, messages: data ?? [], unread });
 }
