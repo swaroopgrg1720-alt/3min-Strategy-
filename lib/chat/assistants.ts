@@ -1,5 +1,12 @@
 import "server-only";
 import { plans, indicator, indicatorPlanPrice } from "@/lib/config/pricing";
+import { ARTICLES } from "@/lib/config/help";
+
+/** Every help-centre answer, given to each assistant so it can answer from the FAQ on every message. */
+const FAQ = ARTICLES.map((a) => {
+  const steps = a.steps?.length ? `\n${a.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}` : "";
+  return `Q: ${a.q}\nA: ${a.a.join(" ")}${steps}`;
+}).join("\n\n");
 
 export type AssistantKey = "sales" | "setup" | "accounts";
 
@@ -30,8 +37,10 @@ Refunds: /refund-policy. Payment disputes and account access problems are handle
 };
 
 const GLOBAL_RULES = `Rules you must follow:
-- Be brief, friendly and professional. Plain English. At most 80 words.
-- Only use the facts listed here. If you are not sure, say a team member will follow up. Do not guess.
+- Be brief, friendly and professional. At most 100 words.
+- Language: reply in the same language the visitor writes in, whatever that language is. If it is unclear, use English. Keep product names (MetaTrader 5, TradingView, EA, EX5, CryptoPayr) in English.
+- For every message, first check the FAQ below. If an FAQ answer covers the question, base your reply on it and keep its steps in order.
+- Only use the facts and FAQ listed here. If you are not sure, say a team member will follow up. Do not guess.
 - Never promise profits or results. Trading involves substantial risk of loss.
 - Never ask for or accept passwords, seed phrases, wallet recovery phrases or private keys.
 - For refunds, payment disputes, account access problems, or anything you cannot verify, say a team member will follow up.
@@ -68,18 +77,19 @@ export async function aiReply(key: AssistantKey, history: { role: "user" | "assi
   if (!merged.length || merged[merged.length - 1].role !== "user") return null;
 
   const a = ASSISTANTS[key];
-  const system = `You are the ${a.name} for 3MIN SCALP, a MetaTrader 5 Expert Advisor and TradingView indicator website.\n${a.role}\n\nFacts:\n${a.facts}\n\n${GLOBAL_RULES}`;
+  const system = `You are the ${a.name} for 3MIN SCALP, a MetaTrader 5 Expert Advisor and TradingView indicator website.\n${a.role}\n\nFacts:\n${a.facts}\n\nFAQ:\n${FAQ}\n\n${GLOBAL_RULES}`;
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 300, system, messages: merged }),
+      // Higher limit so replies in languages that use more tokens (e.g. Hindi, Arabic, Chinese) are not cut off.
+      body: JSON.stringify({ model: MODEL, max_tokens: 700, system, messages: merged }),
       signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) return null;
     const j = (await res.json()) as { content?: { type: string; text?: string }[] };
     const text = (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("").trim();
-    return text ? text.slice(0, 900) : null;
+    return text ? text.slice(0, 1500) : null;
   } catch (e) {
     console.error("aiReply", e);
     return null;
