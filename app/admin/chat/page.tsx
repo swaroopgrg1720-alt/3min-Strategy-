@@ -13,6 +13,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   return (
     <>
       <PageHead title="Live chat" text="Conversations started from the chat widget on your website. Replies appear instantly for the visitor." />
+      <details className="mb-5 rounded-2xl border border-line bg-bg2 px-5 py-4 text-sm text-muted">
+        <summary className="cursor-pointer font-semibold text-ink">Use this chat as an app on your phone</summary>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 leading-relaxed">
+          <li>Open this page in Chrome on your Android phone.</li>
+          <li>Tap the menu (three dots) at the top right.</li>
+          <li>Tap "Install app" or "Add to Home screen".</li>
+        </ol>
+        <p className="mt-3 leading-relaxed">It opens full screen from your home screen. You still sign in with your admin account.</p>
+      </details>
       <ChatConsole initialId={id} />
     </>
   );
