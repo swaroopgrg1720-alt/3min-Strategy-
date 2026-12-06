@@ -4,11 +4,12 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
+const COLS = "id,name,email,user_id,status,snoozed_until,closed_at,assistant,last_message_at,last_message_preview,unread_admin,created_at";
+
 /** Admin: the list of conversations, newest first. */
 export async function GET() {
   if (!(await isAdminRequest())) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const { data, error } = await supabaseAdmin().from("chat_threads")
-    .select("id,name,email,user_id,status,last_message_at,last_message_preview,unread_admin,created_at").order("last_message_at", { ascending: false }).limit(200);
+  const { data, error } = await supabaseAdmin().from("chat_threads").select(COLS).order("last_message_at", { ascending: false }).limit(300);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ threads: data ?? [] });
 }
