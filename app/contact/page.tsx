@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/ui/ContactForm";
+import { InlineChat } from "@/components/chat/InlineChat";
 import { site } from "@/lib/config/site";
 
 export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" }, description: "Contact 3MIN SCALP support." };
@@ -11,7 +12,10 @@ export default function Page() {
       <PageHeader eyebrow="Support" title="Contact 3MIN SCALP" text="Questions about licensing, installation or your order? Send us a message." />
       <section className="section">
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <ContactForm />
+          <div className="space-y-8">
+            <InlineChat />
+            <ContactForm />
+          </div>
           <aside className="card h-fit">
             <h2 className="text-lg font-semibold">Email</h2>
             <p className="mt-2 font-mono text-sm text-muted">{site.email}</p>
