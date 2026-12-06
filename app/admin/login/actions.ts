@@ -1,7 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
-import { isAdminEmail } from "@/lib/auth";
+import { getUser, isAdminEmail } from "@/lib/auth";
+import { sendCode, setNewPassword, verifyCode } from "@/app/login/actions";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
 import { isValidEmail, rateLimit, sanitizeText } from "@/lib/security";
@@ -45,5 +46,33 @@ export async function adminSignIn(_: FormState, f: FormData): Promise<FormState>
     return { error: "Incorrect email or password." };
   }
   await clear(`ad:em:${email}`);
+  redirect("/admin");
+}
+
+export interface ResetState { ok: boolean; error?: string }
+
+/** Emails a reset code, for admin accounts only. Any other email gets the same answer and no email. */
+export async function adminSendReset(emailRaw: string): Promise<ResetState> {
+  const email = sanitizeText(emailRaw, 254).toLowerCase();
+  if (!isValidEmail(email)) return { ok: false, error: "Enter a valid email address." };
+  if (!isAdminEmail(email)) return { ok: true };
+  const r = await sendCode(email, "recovery");
+  return r.ok ? { ok: true } : { ok: false, error: r.error };
+}
+
+/** Checks the emailed code. Only admin emails can get a session from it. */
+export async function adminVerifyReset(emailRaw: string, code: string): Promise<ResetState> {
+  const email = sanitizeText(emailRaw, 254).toLowerCase();
+  if (!isAdminEmail(email)) return { ok: false, error: "That code is incorrect or has expired." };
+  const r = await verifyCode(email, code, "recovery");
+  return r.ok ? { ok: true } : { ok: false, error: r.error };
+}
+
+/** Saves the new admin password, then opens the admin panel. */
+export async function adminSetPassword(password: string): Promise<FormState> {
+  const user = await getUser();
+  if (!user?.email || !isAdminEmail(user.email)) return { error: "Your reset session expired. Start again with Forgot password." };
+  const r = await setNewPassword(password);
+  if (!r.ok) return { error: r.error };
   redirect("/admin");
 }
