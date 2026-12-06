@@ -6,7 +6,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 export const dynamic = "force-dynamic";
 type Ctx = { params: Promise<{ id: string }> };
 const okId = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
-const DETAIL = "id,name,email,user_id,status,snoozed_until,closed_at,assistant,created_at";
+const DETAIL = "id,name,email,user_id,subject,status,snoozed_until,closed_at,assistant,created_at,last_message_at,unread_admin";
 const ASSIST_KEYS = ["auto", "human", "sales", "setup", "accounts"] as const;
 
 async function guard(id: string) {
@@ -84,6 +84,11 @@ export async function PATCH(req: Request, { params }: Ctx) {
     if (!ASSIST_KEYS.includes(json.assistant as (typeof ASSIST_KEYS)[number])) return NextResponse.json({ error: "Invalid assistant" }, { status: 400 });
     patch.assistant = json.assistant;
   }
+  if ("subject" in json) {
+    const subject = typeof json.subject === "string" ? sanitizeText(json.subject, 120) : "";
+    patch.subject = subject || null;
+  }
+  if (json.mark_unread === true) patch.unread_admin = 1;
   if (Object.keys(patch).length === 0) return NextResponse.json({ error: "Nothing to change." }, { status: 400 });
 
   const { error } = await supabaseAdmin().from("chat_threads").update(patch).eq("id", id);

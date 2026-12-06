@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
-const COLS = "id,name,email,user_id,status,snoozed_until,closed_at,assistant,last_message_at,last_message_preview,unread_admin,created_at";
+const COLS = "id,name,email,user_id,subject,status,snoozed_until,closed_at,assistant,last_message_at,last_message_preview,unread_admin,created_at";
 
 /** Admin: the list of conversations, newest first. */
 export async function GET() {
