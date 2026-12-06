@@ -70,7 +70,7 @@ export async function POST(req: Request) {
       const { count: aiToday } = await db.from("chat_messages").select("id", { count: "exact", head: true }).eq("thread_id", thread.id).eq("is_auto", true).gt("created_at", dayAgo);
       const { data: recent } = await db.from("chat_messages").select("sender,body").eq("thread_id", thread.id).order("created_at", { ascending: false }).limit(12);
       const history = ((recent ?? []) as { sender: string; body: string }[]).reverse().map((m) => ({ role: m.sender === "visitor" ? "user" as const : "assistant" as const, content: m.body }));
-      const ai = (aiToday ?? 0) < 25 ? await aiReply(key, history) : null;
+      const ai = (aiToday ?? 0) < 200 ? await aiReply(key, history) : null;
       const answer = ai ?? (faqAnswer(body) || (list.length === 0 ? ACK : null));
       const reply = answer && (list.some((m) => m.body === answer) ? null : answer);
       if (reply) {
