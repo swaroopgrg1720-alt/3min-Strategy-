@@ -12,22 +12,22 @@ export function FeatureCard({ icon, title, text }: { icon: ReactNode; title: str
 }
 
 export const overviewCards = [
-  { icon: <IconChart />, title: "MetaTrader 5", text: "Built for the MT5 trading environment." },
+  { icon: <IconChart />, title: "MetaTrader 5", text: "Runs inside MetaTrader 5." },
   { icon: <IconLayers />, title: "Multi-Pair", text: "Supports EURUSD, GBPUSD and XAUUSD." },
-  { icon: <IconBolt />, title: "Automated", text: "Designed to automate trading according to its programmed logic." },
+  { icon: <IconBolt />, title: "Automated", text: "Places orders automatically while MetaTrader 5 is running." },
   { icon: <IconBox />, title: "EX5 Distribution", text: "Distributed as a compiled EX5 file." },
   { icon: <IconKey />, title: "Flexible Licensing", text: "Monthly and lifetime options." },
   { icon: <IconBook />, title: "Simple Setup", text: "Clear installation and setup instructions." },
 ];
 
 export const featureCards = [
-  { icon: <IconChart />, title: "MetaTrader 5", text: "Designed for MT5." },
+  { icon: <IconChart />, title: "MetaTrader 5", text: "Runs inside MetaTrader 5." },
   { icon: <IconLayers />, title: "Multi-Pair Support", text: "EURUSD, GBPUSD and XAUUSD." },
-  { icon: <IconBolt />, title: "Automated Execution", text: "Automates trading according to programmed EA logic." },
-  { icon: <IconBox />, title: "Compiled EX5", text: "Professional compiled distribution." },
+  { icon: <IconBolt />, title: "Automated Execution", text: "Places orders automatically while MetaTrader 5 is running." },
+  { icon: <IconBox />, title: "Compiled EX5", text: "Delivered as a compiled EX5 file, ready to load into MT5." },
   { icon: <IconKey />, title: "Flexible Licensing", text: "Monthly and lifetime options." },
   { icon: <IconBook />, title: "Documentation", text: "Installation and setup guidance." },
-  { icon: <IconSupport />, title: "Customer Support", text: "Dedicated support interface." },
+  { icon: <IconSupport />, title: "Customer Support", text: "Ask a question in the site chat, or contact the team." },
 ];
 
 export function CardGrid({ items }: { items: { icon: ReactNode; title: string; text: string }[] }) {
@@ -59,7 +59,7 @@ export function MarketCards() {
             <path d={`${m.path} L100 50 L0 50 Z`} fill="url(#mk)" opacity="0.25" />
             <defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00E59B" /><stop offset="1" stopColor="#00E59B" stopOpacity="0" /></linearGradient></defs>
           </svg>
-          <p className="mt-3 text-xs uppercase tracking-wider text-muted/80">Decorative graphic — not price data</p>
+          <p className="mt-3 text-xs uppercase tracking-wider text-muted/80">Decorative graphic, not price data</p>
         </article>
       ))}
     </div>

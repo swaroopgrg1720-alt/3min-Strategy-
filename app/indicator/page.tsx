@@ -9,8 +9,8 @@ import { site } from "@/lib/config/site";
 import { ResultsSection } from "@/components/results/ResultsSection";
 import { indicatorResults } from "@/lib/config/results";
 
-const TITLE = "3 MIN SCALP TradingView Indicator | Trading Signals & Scalping Tool";
-const DESC = "Trade smarter with the 3 MIN SCALP TradingView Indicator. Analyze market conditions, identify trading opportunities, and customize your TradingView setup.";
+const TITLE = "3 MIN SCALP TradingView Indicator";
+const DESC = "3 MIN SCALP is a TradingView indicator for the 3 minute chart. It shows potential entries, stop loss and take profit levels. You place the trades yourself.";
 export const metadata: Metadata = {
   title: { absolute: TITLE }, description: DESC, alternates: { canonical: "/indicator" },
   openGraph: { title: TITLE, description: DESC, url: "/indicator", type: "website" },
@@ -37,9 +37,9 @@ export default function Page() {
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_30%_0%,rgba(29,70,54,0.6),transparent)]" aria-hidden="true" />
         <div className="container-x grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-28">
           <div data-reveal>
-            <p className="eyebrow">Trend. Analysis. Breakout. Execution.</p>
+            <p className="eyebrow">TradingView indicator</p>
             <h1 className="mt-5 text-[2rem] font-bold leading-[1.12] sm:text-4xl lg:text-5xl">{indicator.name}</h1>
-            <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted sm:text-lg">The 3 MIN SCALP TradingView indicator combines trend analysis, technical analysis and breakout conditions to identify potential trading opportunities directly on your chart.</p>
+            <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted sm:text-lg">The 3 MIN SCALP indicator shows potential entries, exits and levels on your TradingView chart. It combines trend, technical analysis and breakout conditions. You place the trades yourself.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="#pricing" className="btn btn-primary">Get the indicator</Link>
               <Link href="#how" className="btn btn-ghost">View how it works</Link>
@@ -52,7 +52,7 @@ export default function Page() {
       </section>
       <section aria-label="Product facts" className="border-y border-line bg-bg2/50">
         <ul className="container-x flex flex-wrap items-center justify-center gap-2.5 py-6 text-sm text-ink">
-          {["TradingView", `${C.primaryTimeframe} chart`, "New York session", "Invite-only script", "Works on TradingView mobile", "Monthly or lifetime"].map((t) => (<li key={t} className="whitespace-nowrap rounded-full border border-line bg-bg px-4 py-1.5">{t}</li>))}
+          {["TradingView", `${C.primaryTimeframe} chart`, "New York session", "Invite-only script", "Monthly or lifetime"].map((t) => (<li key={t} className="whitespace-nowrap rounded-full border border-line bg-bg px-4 py-1.5">{t}</li>))}
         </ul>
       </section>
 
@@ -72,7 +72,7 @@ export default function Page() {
 
       {C.features.length > 0 && (
         <section id="features" className="section scroll-mt-32"><div className="container-x">
-          <SectionHeading title="Key features" text="Built for fast market analysis: the most important information in one view, so you can see potential direction, breakout opportunities and predefined trade levels without calculating every level by hand." />
+          <SectionHeading title="Key features" text="What the indicator shows on your chart: potential direction, breakout opportunities and the trade levels, so you do not calculate them by hand." />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{C.features.map((f) => (<article key={f.title} className="card transition hover:-translate-y-0.5 hover:border-accent/40"><h3 className="text-lg font-semibold">{f.title}</h3><p className="mt-2 text-sm text-muted">{f.text}</p></article>))}</div>
         </div></section>
       )}
@@ -82,7 +82,7 @@ export default function Page() {
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <article className="card"><p className="text-sm text-muted">Primary timeframe</p><p className="mt-2 text-2xl font-bold text-accent sm:text-3xl">{C.primaryTimeframe}</p><p className="mt-2 text-sm text-muted">The indicator is built around this chart, with the New York session in mind.</p></article>
           <article className="card"><p className="text-sm text-muted">Supported markets</p>
-            {C.markets.length > 0 ? <><ul className="mt-3 flex flex-wrap gap-2">{C.markets.map((m) => <li key={m} className="rounded-full border border-line px-3 py-1 text-sm">{m}</li>)}</ul><p className="mt-3 text-sm text-muted">Works across many instruments and asset classes. Check the indicator and TradingView compatibility for your symbol before you buy.</p></> : <p className="mt-2 text-sm text-muted">Works across many instruments and asset classes. Check the indicator and TradingView compatibility for your symbol before you buy.</p>}
+            {C.markets.length > 0 ? <><ul className="mt-3 flex flex-wrap gap-2">{C.markets.map((m) => <li key={m} className="rounded-full border border-line px-3 py-1 text-sm">{m}</li>)}</ul><p className="mt-3 text-sm text-muted">Designed mainly for XAU/USD (Gold). Check how it behaves on other symbols before you buy.</p></> : <p className="mt-2 text-sm text-muted">Designed mainly for XAU/USD (Gold). Check how it behaves on other symbols before you buy.</p>}
           </article>
         </div>
       </div></section>

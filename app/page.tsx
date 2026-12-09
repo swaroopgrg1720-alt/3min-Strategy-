@@ -73,7 +73,7 @@ export default function Home() {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Learn" title="Read before you trade" />
-            <Link href="/blog" className="text-sm font-semibold text-blue">All articles →</Link>
+            <Link href="/blog" className="text-sm font-semibold text-blue">All articles</Link>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {sortedPosts().slice(0, 3).map((p) => (

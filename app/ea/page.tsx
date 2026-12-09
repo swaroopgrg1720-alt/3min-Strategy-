@@ -32,9 +32,9 @@ export default function Page() {
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
-            <Link href="/ea/faq" className="font-semibold text-blue">EA FAQ →</Link>
-            <Link href="/documentation" className="font-semibold text-blue">Documentation →</Link>
-            <Link href="/compare" className="font-semibold text-blue">Compare with the indicator →</Link>
+            <Link href="/ea/faq" className="font-semibold text-blue">EA FAQ</Link>
+            <Link href="/documentation" className="font-semibold text-blue">Documentation</Link>
+            <Link href="/compare" className="font-semibold text-blue">Compare with the indicator</Link>
           </div>
         </div>
       </section>

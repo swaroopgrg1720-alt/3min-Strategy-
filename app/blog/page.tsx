@@ -28,7 +28,7 @@ export default function Page() {
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.excerpt}</p>
               <p className="mt-6 flex items-center justify-between text-sm">
                 <time dateTime={p.date} className="text-muted">{d(p.date)}</time>
-                <span className="font-semibold text-blue transition group-hover:translate-x-0.5">Read →</span>
+                <span className="font-semibold text-blue transition group-hover:translate-x-0.5">Read</span>
               </p>
               {i === 0 && <span className="sr-only">Latest article</span>}
             </Link>

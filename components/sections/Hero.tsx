@@ -12,10 +12,10 @@ export function Hero() {
           <div data-reveal>
             <p className="eyebrow">MetaTrader 5 Expert Advisor</p>
             <h1 className="mt-4 text-[2rem] font-bold leading-[1.12] sm:text-4xl lg:text-5xl">
-              Automated trading with smarter execution.
+              An MT5 Expert Advisor for EURUSD, GBPUSD and XAUUSD.
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              3MIN SCALP is a MetaTrader 5 Expert Advisor designed for automated trading across EURUSD, GBPUSD and XAUUSD.
+              3MIN SCALP places trades for you in MetaTrader 5 while the platform is running. Each order has a stop loss and take profit attached.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/pricing" className="btn btn-primary">Get 3MIN SCALP</Link>

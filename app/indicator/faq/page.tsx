@@ -8,14 +8,13 @@ export const metadata: Metadata = { title: "Indicator FAQ", alternates: { canoni
 
 const faqs: [string, string][] = [
   ["What is the TradingView indicator?", `${indicator.name} is an invite-only TradingView script built for the ${C.primaryTimeframe} chart and the New York session. It combines trend analysis, technical analysis and breakout conditions to show potential buy and sell signals with entry, stop loss and take profit levels. It is an analysis tool and does not place trades for you.`],
-  ["How does the strategy behind the signals work?", "It combines three layers. The trend on a higher timeframe sets the direction, technical analysis confirms the setup, and the 3-minute system finds the entry. The indicator then shows the entry, exit, stop loss and take profit levels on your chart, plus its advanced features."],
+  ["How does the strategy behind the signals work?", "It combines three layers. The trend on a higher timeframe sets the direction, technical analysis confirms the setup, and the 3-minute system finds the entry. The indicator then shows the entry, exit, stop loss and take profit levels on your chart,."],
   ["What is the difference between the indicator and the EA?", "The indicator runs on TradingView and shows the setups and levels for you to trade yourself. The MT5 EA uses the same approach but places the trades automatically."],
   ["How do I get access after paying?", "Once your payment is confirmed we add the TradingView username you entered at checkout. This is done by hand. Your dashboard changes from Pending to Active when it is ready."],
   ["Do I need a TradingView account?", "Yes. Access is given to a TradingView username, so you need an account. Check TradingView's own plans for what your plan allows."],
   ["Does it place trades automatically?", "No. It is an indicator on a chart. You decide and place every trade yourself."],
   ["Does it show buy and sell signals?", "Yes. It shows directional buy and sell signals on the chart, and supported setups can display entry, stop loss and take profit levels. Signals are potential setups, not guarantees."],
-  ["Which markets does it support?", "It can be used across many instruments and asset classes. It is primarily designed and developed with XAU/USD (Gold) in mind."],
-  ["Does it work on mobile?", "Yes. It works on the TradingView mobile app."],
+  ["Which markets does it support?", "It is designed mainly for XAU/USD (Gold). Check how it behaves on other symbols before you buy."],
   ["Is there a monthly plan and a lifetime plan?", "Yes. Monthly access lasts 30 days per month bought. Lifetime is a one-time payment for the current indicator."],
   ["Does my subscription renew by itself?", "No. Payments are made in crypto, so nothing is charged automatically. You renew from your dashboard when you want more time."],
   ["What happens when my access expires?", "Your access is removed from the TradingView script. Renew from your dashboard and the time is added to the same username."],

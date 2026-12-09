@@ -44,8 +44,8 @@ export default function Page() {
             </table>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <Link href="/ea/faq" className="card card-hover"><p className="font-display text-lg font-semibold text-accent">MT5 Expert Advisor</p><p className="mt-2 text-sm text-muted">Platform, setup, access and payments.</p><p className="mt-5 text-sm font-semibold">EA FAQ →</p></Link>
-            <Link href="/indicator/faq" className="card card-hover"><p className="font-display text-lg font-semibold text-blue">TradingView indicator</p><p className="mt-2 text-sm text-muted">Access, setup, pricing and support.</p><p className="mt-5 text-sm font-semibold">Indicator FAQ →</p></Link>
+            <Link href="/ea/faq" className="card card-hover"><p className="font-display text-lg font-semibold text-accent">MT5 Expert Advisor</p><p className="mt-2 text-sm text-muted">Platform, setup, access and payments.</p><p className="mt-5 text-sm font-semibold">EA FAQ</p></Link>
+            <Link href="/indicator/faq" className="card card-hover"><p className="font-display text-lg font-semibold text-blue">TradingView indicator</p><p className="mt-2 text-sm text-muted">Access, setup, pricing and support.</p><p className="mt-5 text-sm font-semibold">Indicator FAQ</p></Link>
           </div>
           <p className="mt-8 text-sm text-muted">Trading involves substantial risk of loss. No profits are guaranteed.</p>
         </div>

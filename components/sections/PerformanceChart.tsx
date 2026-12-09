@@ -44,7 +44,7 @@ export function PerformanceDashboard({ data }: { data: PerformanceData | null })
           <div key={k} className="card !p-5">
             <div className="flex items-start justify-between gap-2"><p className="text-xs text-muted">{k}</p><DemoBadge /></div>
             <p className="mt-2 text-2xl font-bold">{v}</p>
-            <p className="mt-2 text-[9px] font-semibold uppercase leading-tight tracking-wider text-muted/80">Illustrative data — not actual performance</p>
+            <p className="mt-2 text-[9px] font-semibold uppercase leading-tight tracking-wider text-muted/80">Illustrative data, not actual performance</p>
           </div>
         ))}
       </div>
@@ -54,7 +54,7 @@ export function PerformanceDashboard({ data }: { data: PerformanceData | null })
             <h3 className="font-semibold">Equity curve</h3><DemoBadge variant="demo" />
           </div>
           <EquityCurve data={data.equityCurve} />
-          <p className="mt-2 text-xs uppercase tracking-wider text-muted">Illustrative data — not actual performance</p>
+          <p className="mt-2 text-xs uppercase tracking-wider text-muted">Illustrative data, not actual performance</p>
         </div>
         <div className="card">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -72,7 +72,7 @@ export function PerformanceDashboard({ data }: { data: PerformanceData | null })
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-xs uppercase tracking-wider text-muted">Demo data — for preview only</p>
+          <p className="mt-3 text-xs uppercase tracking-wider text-muted">Demo data, for preview only</p>
         </div>
       </div>
     </div>

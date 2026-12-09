@@ -27,7 +27,7 @@ export const strategyOutcome = {
   },
   indicator: {
     title: "Then you see it on your chart",
-    text: "On TradingView the indicator draws the entry, exit, stop loss and take profit on your chart, together with its advanced features. You decide whether to take the trade and place it yourself.",
+    text: "On TradingView the indicator draws the entry, exit, stop loss and take profit on your chart, on your chart. You decide whether to take the trade and place it yourself.",
   },
 };
 
@@ -45,7 +45,7 @@ export const strategyFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What does the TradingView indicator do?",
-    a: "It uses the same approach to show you setups on your chart: entry, exit, stop loss and take profit levels, plus advanced features. It does not place trades. You decide and place them yourself.",
+    a: "It uses the same approach to show setups on your chart: entry, exit, stop loss and take profit levels. It does not place trades. You decide and place them yourself.",
   },
   {
     q: "What is the difference between the EA and the indicator?",

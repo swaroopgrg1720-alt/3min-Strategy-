@@ -12,9 +12,8 @@ export const indicatorContent = {
     { title: "Breakout detection", text: "Designed to identify potential breakout opportunities and generate signals when the required conditions are met." },
     { title: "Buy and sell signals", text: "Clear directional signals displayed directly on the TradingView chart." },
     { title: "Entry, stop loss and take profit", text: "Every supported setup can display the key trade levels together: entry, stop loss and take profit." },
-    { title: "Multi-asset support", text: "The indicator can be used across a wide range of trading instruments and asset classes." },
-    { title: "Built for XAU/USD", text: "Compatible with multiple assets, but primarily designed and developed with XAU/USD (Gold) in mind." },
-    { title: "TradingView ready", text: "Access your indicator directly through TradingView and analyze your preferred charts from one platform." },
+    { title: "Built for XAU/USD", text: "Designed mainly for XAU/USD (Gold)." },
+    { title: "TradingView ready", text: "Runs on TradingView. Access is given to your TradingView username." },
   ] as Feature[],
   /** Example: ["Gold (XAUUSD)", "EURUSD", "Nasdaq 100"] */
   markets: ["XAU/USD (Gold), the main design focus"] as string[],

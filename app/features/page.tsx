@@ -8,7 +8,7 @@ import Link from "next/link";
 const delivered = [
   { t: "Compiled EX5 file", x: "The EA ships as a compiled file that loads straight into MetaTrader 5." },
   { t: "Licence key", x: "Each licence is tied to your account and shown in your dashboard, with its expiry date." },
-  { t: "Step-by-step setup", x: "Installation and testing guidance, written for MetaTrader 5 beginners." },
+  { t: "Step-by-step setup", x: "Step-by-step installation and testing guidance for MetaTrader 5." },
   { t: "Renewals in one step", x: "Monthly or lifetime options, with renewal from the dashboard when you need it." },
 ];
 
@@ -17,9 +17,9 @@ export const metadata: Metadata = { title: "Features", alternates: { canonical: 
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="Features" title="Built for MetaTrader 5" text="What 3MIN SCALP is, without the hype." />
+      <PageHeader eyebrow="Features" title="Built for MetaTrader 5" text="What you get with 3MIN SCALP." />
       <section className="section"><div className="container-x"><CardGrid items={featureCards} />
-        <p className="mt-8 text-sm text-muted">Features are described only as far as they are confirmed. Capabilities are added to this page when they are verified.</p>
+        <p className="mt-8 text-sm text-muted">Every feature listed here is part of the current 1.0.0 release.</p>
       </div></section>
       <section className="section border-t border-line bg-bg2/40">
         <div className="container-x">
