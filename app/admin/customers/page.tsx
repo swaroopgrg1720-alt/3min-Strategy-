@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { licenseState } from "@/lib/licensing/service";
-import { Actions, Badge, EmptyState, FlashBanner, Initials, Meta, PageHead, SearchBox, fmtDate, itemCls, licenseTone, smallBtn, type AdminSearch } from "@/components/admin/ui";
+import { Actions, Badge, DataTable, EmptyState, FlashBanner, Initials, Meta, PageHead, SearchBox, fmtDate, itemCls, licenseTone, smallBtn, td, type AdminSearch } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Customers | Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -30,7 +30,39 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
       <FlashBanner ok={sp.ok} info={sp.info} error={sp.error} />
       <SearchBox action="/admin/customers" q={sp.q} placeholder="Search by email" />
       {list.length === 0 ? <EmptyState title="No customers yet" text="They appear here after their first checkout." /> : (
-        <ul className="grid gap-4 lg:grid-cols-2">
+        <>
+          <DataTable label="Customers" head={["Customer", "Licenses", "Orders", "Paid", "Last order", "Actions"]}>
+            {list.map((c) => {
+              const paid = c.orders.filter((o) => o.order_status === "confirmed");
+              const total = paid.reduce((s, o) => s + Number(o.amount_usd || 0), 0);
+              const best = c.licenses.map((l) => licenseState(l)).sort((a, b) => (a === "active" ? -1 : b === "active" ? 1 : 0))[0];
+              return (
+                <tr key={c.email} className="hover:bg-forest/10">
+                  <td className={td}>
+                    <div className="flex items-center gap-3">
+                      <Initials text={c.email} />
+                      <div className="flex min-w-0 flex-col items-start gap-1">
+                        <p className="max-w-[260px] truncate font-medium">{c.email}</p>
+                        {best ? <Badge tone={licenseTone(best)}>{best[0].toUpperCase() + best.slice(1)}</Badge> : <Badge>No license</Badge>}
+                      </div>
+                    </div>
+                  </td>
+                  <td className={td}>{c.licenses.length}</td>
+                  <td className={td}>{c.orders.length}</td>
+                  <td className={`${td} font-semibold text-accent`}>${total.toFixed(2)}</td>
+                  <td className={`${td} whitespace-nowrap text-muted`}>{fmtDate(c.orders[0]?.created_at)}</td>
+                  <td className={td}>
+                    <div className="flex flex-wrap gap-2">
+                      <Link className={smallBtn} href={`/admin/licenses?q=${encodeURIComponent(c.email)}`}>Licenses</Link>
+                      <Link className={smallBtn} href={`/admin/orders?q=${encodeURIComponent(c.email)}`}>Orders</Link>
+                      <a className={smallBtn} href={`mailto:${c.email}`}>Email</a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </DataTable>
+          <ul className="grid gap-4 md:hidden">
           {list.map((c) => {
             const paid = c.orders.filter((o) => o.order_status === "confirmed");
             const total = paid.reduce((s, o) => s + Number(o.amount_usd || 0), 0);
@@ -58,7 +90,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
               </li>
             );
           })}
-        </ul>
+          </ul>
+        </>
       )}
     </>
   );

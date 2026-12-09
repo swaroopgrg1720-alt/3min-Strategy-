@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { licenseState, type LicenseRow } from "@/lib/licensing/service";
 import { SubmitButton } from "@/components/admin/SubmitButton";
 import { LicenseActions } from "@/components/admin/LicenseActions";
-import { Badge, Chips, EmptyState, FlashBanner, Meta, PageHead, SearchBox, backTo, field, fmtDate, itemCls, licenseTone, panelCls, relDays, summaryCls, type AdminSearch } from "@/components/admin/ui";
+import { Badge, Chips, DataTable, EmptyState, FlashBanner, Meta, PageHead, SearchBox, backTo, field, fmtDate, itemCls, licenseTone, panelCls, relDays, summaryCls, td, type AdminSearch } from "@/components/admin/ui";
 import { createLicenseAction } from "../actions";
 
 export const metadata: Metadata = { title: "Licenses | Admin", robots: { index: false, follow: false } };
@@ -52,8 +52,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
       ]} />
 
       {rows.length === 0 ? <EmptyState title="No licenses here" text="Paid orders create licenses automatically. You can also create one by hand above." /> : (
-        <ul className="space-y-4">
-          {rows.map((l) => {
+        <>
+          <DataTable label="Licenses" head={["License", "Customer", "Plan", "Status", "Expires", "MT5 account", "Actions"]}>
+            {rows.map((l) => {
+              const s = licenseState(l);
+              return (
+                <tr key={l.id} className="hover:bg-forest/10">
+                  <td className={`${td} font-mono font-semibold`}>{l.license_ref}</td>
+                  <td className={`${td} max-w-[240px] truncate text-muted`}>{l.customer_email}</td>
+                  <td className={`${td} capitalize whitespace-nowrap`}>{l.plan}</td>
+                  <td className={td}><Badge tone={licenseTone(s)}>{s[0].toUpperCase() + s.slice(1)}</Badge></td>
+                  <td className={`${td} whitespace-nowrap`}>{l.plan === "lifetime" ? "Never" : <>{fmtDate(l.expiration_date)} <span className="text-xs text-muted">{relDays(l.expiration_date)}</span></>}</td>
+                  <td className={`${td} whitespace-nowrap font-mono`}>{l.mt5_account ?? <span className="text-muted">Not activated</span>}</td>
+                  <td className={td}>
+                    <LicenseActions back={back} resetKey={sp.t}
+                      license={{ id: l.id, ref: l.license_ref, email: l.customer_email, plan: l.plan, status: l.status, mt5: l.mt5_account, expires: l.expiration_date }} />
+                  </td>
+                </tr>
+              );
+            })}
+          </DataTable>
+          <ul className="space-y-4 md:hidden">
+            {rows.map((l) => {
             const s = licenseState(l);
             return (
               <li key={l.id} className={itemCls}>
@@ -77,7 +97,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
               </li>
             );
           })}
-        </ul>
+          </ul>
+        </>
       )}
       <p className="mt-6 text-xs text-muted">Keys are stored hashed and encrypted. Customers see their own key in their dashboard.</p>
     </>

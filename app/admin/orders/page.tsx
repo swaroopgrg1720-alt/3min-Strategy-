@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SubmitButton } from "@/components/admin/SubmitButton";
-import { Actions, Chips, EmptyState, FlashBanner, Initials, Meta, OrderBadge, PageHead, SearchBox, backTo, fmtDateTime, itemCls, smallBtn, smallPrimary, type AdminSearch } from "@/components/admin/ui";
+import { Actions, Chips, DataTable, EmptyState, FlashBanner, Initials, Meta, OrderBadge, PageHead, SearchBox, backTo, dangerBtn, fmtDateTime, itemCls, smallBtn, smallPrimary, td, type AdminSearch } from "@/components/admin/ui";
 import { confirmOrderAction, deleteOrderAction, syncOrderAction } from "../actions";
 
 export const metadata: Metadata = { title: "Orders | Admin", robots: { index: false, follow: false } };
@@ -27,6 +27,26 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
   const count = (k: string) => all.filter((o) => GROUPS[k](o.order_status)).length;
   const back = backTo("/admin/orders", { status: status === "all" ? undefined : status, q: q || undefined });
 
+  // The action buttons, shared by the table row and the phone card.
+  const actions = (o: (typeof rows)[number]) => {
+    const open = o.order_status !== "confirmed" && o.order_status !== "refunded";
+    if (!open) return null;
+    return (
+      <>
+        {o.provider_ref && (
+          <form action={syncOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
+            <SubmitButton className={smallPrimary}>Check with CryptoPayr</SubmitButton></form>
+        )}
+        <form action={confirmOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
+          <SubmitButton className={smallBtn} confirm="Mark this order as paid and issue the license? Only do this after you have seen the payment arrive.">Confirm paid</SubmitButton></form>
+        {["pending", "failed", "expired"].includes(o.order_status) && (
+          <form action={deleteOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
+            <SubmitButton className={dangerBtn} confirm="Delete this unpaid order?">Delete</SubmitButton></form>
+        )}
+      </>
+    );
+  };
+
   return (
     <>
       <PageHead eyebrow="Sales" title="Orders" text="Payments start here. A paid order creates the customer's license automatically." />
@@ -37,10 +57,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
         { value: "paid", label: "Paid", count: count("paid") }, { value: "closed", label: "Closed", count: count("closed") },
       ]} />
       {rows.length === 0 ? <EmptyState title="No orders here" text="Try another filter, or wait for the first checkout." /> : (
-        <ul className="space-y-4">
-          {rows.map((o) => {
-            const open = o.order_status !== "confirmed" && o.order_status !== "refunded";
-            return (
+        <>
+          <DataTable label="Orders" head={["Customer", "Plan", "Amount", "Status", "Created", "Paid", "Actions"]}>
+            {rows.map((o) => (
+              <tr key={o.order_id} className="hover:bg-forest/10">
+                <td className={td}>
+                  <div className="flex items-center gap-3">
+                    <Initials text={o.customer_email} />
+                    <div className="min-w-0"><p className="max-w-[220px] truncate font-medium">{o.customer_email}</p><p className="truncate font-mono text-xs text-muted">{o.order_id}</p></div>
+                  </div>
+                </td>
+                <td className={`${td} whitespace-nowrap`}>{o.plan}{o.months > 1 ? ` × ${o.months}` : ""}</td>
+                <td className={`${td} whitespace-nowrap font-semibold text-accent`}>${o.amount_usd}</td>
+                <td className={td}><OrderBadge status={o.order_status} /></td>
+                <td className={`${td} whitespace-nowrap text-muted`}>{fmtDateTime(o.created_at)}</td>
+                <td className={`${td} whitespace-nowrap text-muted`}>{fmtDateTime(o.confirmed_at)}</td>
+                <td className={td}><div className="flex flex-wrap gap-2">{actions(o)}</div></td>
+              </tr>
+            ))}
+          </DataTable>
+
+          <ul className="space-y-4 md:hidden">
+            {rows.map((o) => (
               <li key={o.order_id} className={itemCls}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -58,24 +96,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
                   { label: "Created", value: fmtDateTime(o.created_at) },
                   { label: "Paid", value: fmtDateTime(o.confirmed_at) },
                 ]} />
-                {open && (
-                  <Actions>
-                    {o.provider_ref && (
-                      <form action={syncOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
-                        <SubmitButton className={smallPrimary}>Check with CryptoPayr</SubmitButton></form>
-                    )}
-                    <form action={confirmOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
-                      <SubmitButton className={smallBtn} confirm="Mark this order as paid and issue the license? Only do this after you have seen the payment arrive.">Confirm paid</SubmitButton></form>
-                    {["pending", "failed", "expired"].includes(o.order_status) && (
-                      <form action={deleteOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
-                        <SubmitButton className={`${smallBtn} !text-red-300`} confirm="Delete this unpaid order?">Delete</SubmitButton></form>
-                    )}
-                  </Actions>
-                )}
+                {actions(o) && <Actions>{actions(o)}</Actions>}
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );

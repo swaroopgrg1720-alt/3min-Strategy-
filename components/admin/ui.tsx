@@ -21,9 +21,12 @@ export function backTo(path: string, params: Record<string, string | undefined>)
   return u.pathname + u.search;
 }
 
-export const field = "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20";
-export const smallBtn = "btn btn-ghost !min-h-[40px] !px-4 !py-2 !text-sm";
-export const smallPrimary = "btn btn-primary !min-h-[40px] !px-4 !py-2 !text-sm";
+export const field = "w-full min-h-[48px] rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20";
+/* Button system: every admin button is at least 44px tall for touch, with one hover and press style. */
+const BTN = "inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+export const smallBtn = `${BTN} border-line bg-bg text-ink hover:border-accent/50 hover:bg-forest/30`;
+export const smallPrimary = `${BTN} border-accent bg-accent text-bg hover:brightness-110`;
+export const dangerBtn = `${BTN} border-red-400/40 bg-red-400/10 text-red-300 hover:bg-red-400/20`;
 
 const TONES = {
   good: "border-accent/40 bg-accent/10 text-accent",
@@ -152,7 +155,7 @@ export function Chips({ base, param, active, options, keep = {} }: { base: strin
         const on = (active || options[0].value) === o.value;
         return (
           <Link key={o.value} role="tab" aria-selected={on} href={backTo(base, { ...keep, [param]: o.value === options[0].value ? undefined : o.value })}
-            className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm transition ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line text-muted hover:border-accent/40 hover:text-ink"}`}>
+            className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border px-4 py-2 text-sm transition touch-manipulation ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line text-muted hover:border-accent/40 hover:text-ink"}`}>
             {o.label}{typeof o.count === "number" ? <span className="ml-1.5 opacity-70">{o.count}</span> : null}
           </Link>
         );
@@ -193,4 +196,23 @@ export function Meta({ items, cols = "sm:grid-cols-4" }: { items: { label: strin
 /** Action buttons row, separated from the content above. */
 export function Actions({ children }: { children: React.ReactNode }) {
   return <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">{children}</div>;
+}
+
+/* Responsive table: a real table from md up, cards below (use the cards for phones). */
+export const td = "px-4 py-3.5 align-middle";
+export const th = "whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-muted";
+export function DataTable({ label, head, children }: { label: string; head: string[]; children: React.ReactNode }) {
+  return (
+    <div className="hidden overflow-hidden rounded-2xl border border-line bg-bg2 md:block">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-sm">
+          <caption className="sr-only">{label}</caption>
+          <thead className="border-b border-line bg-bg/60">
+            <tr>{head.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+          </thead>
+          <tbody className="divide-y divide-line">{children}</tbody>
+        </table>
+      </div>
+    </div>
+  );
 }
