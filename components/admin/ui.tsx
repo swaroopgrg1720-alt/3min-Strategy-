@@ -170,3 +170,27 @@ export function SearchBox({ action, q, placeholder, keep = {} }: { action: strin
     </form>
   );
 }
+
+/** Shared surfaces for list rows and cards on admin pages. */
+export const itemCls = "rounded-2xl border border-line bg-bg2 p-5 transition hover:border-accent/25";
+export const panelCls = "rounded-2xl border border-line bg-bg2 p-5 sm:p-6";
+export const summaryCls = "cursor-pointer list-none font-semibold text-accent outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded-lg";
+
+/** Label and value pairs under a list row. */
+export function Meta({ items, cols = "sm:grid-cols-4" }: { items: { label: string; value: React.ReactNode }[]; cols?: string }) {
+  return (
+    <dl className={`mt-5 grid grid-cols-2 gap-2.5 ${cols}`}>
+      {items.map((i) => (
+        <div key={i.label} className="rounded-xl border border-line bg-bg px-3.5 py-3">
+          <dt className="text-xs font-medium text-muted">{i.label}</dt>
+          <dd className="mt-0.5 text-sm font-medium">{i.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Action buttons row, separated from the content above. */
+export function Actions({ children }: { children: React.ReactNode }) {
+  return <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">{children}</div>;
+}

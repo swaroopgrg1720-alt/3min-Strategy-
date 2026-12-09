@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { licenseState, type LicenseRow } from "@/lib/licensing/service";
 import { SubmitButton } from "@/components/admin/SubmitButton";
 import { LicenseActions } from "@/components/admin/LicenseActions";
-import { Badge, Chips, EmptyState, FlashBanner, PageHead, SearchBox, backTo, field, fmtDate, licenseTone, relDays, type AdminSearch } from "@/components/admin/ui";
+import { Badge, Chips, EmptyState, FlashBanner, Meta, PageHead, SearchBox, backTo, field, fmtDate, itemCls, licenseTone, panelCls, relDays, summaryCls, type AdminSearch } from "@/components/admin/ui";
 import { createLicenseAction } from "../actions";
 
 export const metadata: Metadata = { title: "Licenses | Admin", robots: { index: false, follow: false } };
@@ -30,19 +30,19 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
 
   return (
     <>
-      <PageHead title="Licenses" text="Tap ⋮ on a license to add days, change the expiry, suspend, unbind or delete it." />
+      <PageHead eyebrow="Access" title="Licenses" text="Use the menu on a license to add days, change the expiry, suspend, unbind or delete it." />
       <FlashBanner ok={sp.ok} info={sp.info} error={sp.error ?? error?.message} />
 
-      <details className="mb-4 rounded-3xl border border-line bg-bg2 p-4 sm:p-5">
-        <summary className="cursor-pointer list-none font-semibold text-accent">+ Create a license by hand</summary>
-        <form action={createLicenseAction} className="mt-4 grid gap-3 sm:grid-cols-[1.4fr_1fr_0.7fr_auto] sm:items-end">
+      <details className={`mb-5 ${panelCls}`}>
+        <summary className={summaryCls}>Create a license by hand</summary>
+        <form action={createLicenseAction} className="mt-5 grid gap-4 sm:grid-cols-[1.4fr_1fr_0.7fr_auto] sm:items-end">
           <input type="hidden" name="back" value={back} />
-          <label className="text-sm text-muted">Customer email<input name="email" type="email" required className={`${field} mt-1`} /></label>
-          <label className="text-sm text-muted">Plan<select name="plan" className={`${field} mt-1`}><option value="monthly">Monthly</option><option value="lifetime">Lifetime</option></select></label>
-          <label className="text-sm text-muted">Days (monthly)<input name="days" inputMode="numeric" defaultValue="30" className={`${field} mt-1`} /></label>
-          <SubmitButton className="btn btn-primary">Create</SubmitButton>
+          <label className="text-sm font-medium text-muted">Customer email<input name="email" type="email" required className={`${field} mt-1.5`} /></label>
+          <label className="text-sm font-medium text-muted">Plan<select name="plan" className={`${field} mt-1.5`}><option value="monthly">Monthly</option><option value="lifetime">Lifetime</option></select></label>
+          <label className="text-sm font-medium text-muted">Days (monthly)<input name="days" inputMode="numeric" defaultValue="30" className={`${field} mt-1.5`} /></label>
+          <SubmitButton className="btn btn-primary">Create license</SubmitButton>
         </form>
-        <p className="mt-3 text-xs text-muted">For gifts, support or a payment you confirmed yourself. The customer sees the key after signing in with that email.</p>
+        <p className="mt-4 text-xs leading-relaxed text-muted">For gifts, support or a payment you confirmed yourself. The customer sees the key after signing in with that email.</p>
       </details>
 
       <SearchBox action="/admin/licenses" q={sp.q} placeholder="Search email, license or MT5 account" keep={{ state: state === "all" ? undefined : state }} />
@@ -52,25 +52,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
       ]} />
 
       {rows.length === 0 ? <EmptyState title="No licenses here" text="Paid orders create licenses automatically. You can also create one by hand above." /> : (
-        <ul className="space-y-3">
+        <ul className="space-y-4">
           {rows.map((l) => {
             const s = licenseState(l);
             return (
-              <li key={l.id} className="rounded-3xl border border-line bg-bg2 p-4 sm:p-5">
+              <li key={l.id} className={itemCls}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2"><p className="font-mono text-sm">{l.license_ref}</p><Badge tone={licenseTone(s)}>{s[0].toUpperCase() + s.slice(1)}</Badge></div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-mono text-sm font-semibold">{l.license_ref}</p>
+                      <Badge tone={licenseTone(s)}>{s[0].toUpperCase() + s.slice(1)}</Badge>
+                    </div>
                     <p className="mt-1 truncate text-sm text-muted">{l.customer_email}</p>
                   </div>
                   <LicenseActions back={back} resetKey={sp.t}
                     license={{ id: l.id, ref: l.license_ref, email: l.customer_email, plan: l.plan, status: l.status, mt5: l.mt5_account, expires: l.expiration_date }} />
                 </div>
-                <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                  <div><dt className="text-muted">Plan</dt><dd className="capitalize">{l.plan}</dd></div>
-                  <div><dt className="text-muted">Expires</dt><dd>{l.plan === "lifetime" ? "Never" : <>{fmtDate(l.expiration_date)}<span className="block text-xs text-muted">{relDays(l.expiration_date)}</span></>}</dd></div>
-                  <div><dt className="text-muted">MT5 account</dt><dd className="font-mono">{l.mt5_account ?? "Not activated"}</dd></div>
-                  <div><dt className="text-muted">Created</dt><dd>{fmtDate(l.start_date)}</dd></div>
-                </dl>
+                <Meta items={[
+                  { label: "Plan", value: <span className="capitalize">{l.plan}</span> },
+                  { label: "Expires", value: l.plan === "lifetime" ? "Never" : <>{fmtDate(l.expiration_date)} <span className="text-xs font-normal text-muted">{relDays(l.expiration_date)}</span></> },
+                  { label: "MT5 account", value: <span className="font-mono">{l.mt5_account ?? "Not activated"}</span> },
+                  { label: "Created", value: fmtDate(l.start_date) },
+                ]} />
               </li>
             );
           })}

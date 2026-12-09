@@ -266,7 +266,7 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
   }, [move, activeId, active]);
 
   return (
-    <div className="relative grid overflow-hidden rounded-[28px] border border-line bg-bg2 shadow-soft lg:h-[calc(100dvh-12rem)] lg:min-h-[600px] lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_300px]">
+    <div className="relative grid overflow-hidden rounded-2xl border border-line bg-bg2 shadow-lg shadow-black/20 lg:h-[calc(100dvh-12rem)] lg:min-h-[600px] lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_300px]">
 
       {/* Inbox */}
       <aside className={`${activeId ? "hidden lg:flex" : "flex"} min-h-0 flex-col border-line lg:border-r`}>
@@ -377,7 +377,7 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
                 <div className="hidden flex-wrap items-center justify-end gap-2 sm:flex">
                   <details className="relative">
                     <summary className={`${btn} cursor-pointer list-none`}>{isSnoozed(active) ? `Snoozed · ${clock(active.snoozed_until!)}` : "Snooze"}</summary>
-                    <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-line bg-bg2 p-1.5 shadow-soft">
+                    <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-line bg-bg2 p-1.5 shadow-lg shadow-black/20">
                       {snoozePresets().map((p) => (
                         <button key={p.label} type="button" onClick={(e) => { const d = e.currentTarget.closest("details"); if (d) d.open = false; void patch({ snoozed_until: p.iso }, `Snoozed ${p.label.toLowerCase()}`); }}
                           className="flex w-full rounded-xl px-3 py-2.5 text-left text-[14px] text-ink hover:bg-forest/40">{p.label}</button>
@@ -393,7 +393,7 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
                   </button>
                   <details className="relative">
                     <summary className={`${btn} cursor-pointer list-none`} aria-label="More actions">More</summary>
-                    <div className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-bg2 p-1.5 shadow-soft">
+                    <div className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-bg2 p-1.5 shadow-lg shadow-black/20">
                       <button type="button" onClick={(e) => { closeDetails(e); void patch({ mark_unread: true }, "Marked as unread"); }} className="flex w-full rounded-xl px-3 py-2.5 text-left text-[14px] text-ink hover:bg-forest/40">Mark as unread</button>
                       {active.email && <button type="button" onClick={(e) => { closeDetails(e); void navigator.clipboard?.writeText(active.email!); flash("Email copied"); }} className="flex w-full rounded-xl px-3 py-2.5 text-left text-[14px] text-ink hover:bg-forest/40">Copy visitor email</button>}
                       <button type="button" onClick={(e) => { closeDetails(e); void remove(); }} className="flex w-full rounded-xl px-3 py-2.5 text-left text-[14px] text-red-300 hover:bg-red-500/10">Delete conversation</button>
@@ -463,7 +463,7 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
                     ))}
                   </div>
                   {pickerOpen && (
-                    <div className="absolute bottom-full left-0 z-30 mb-2 w-full max-w-md overflow-hidden rounded-2xl border border-line bg-bg2 shadow-soft">
+                    <div className="absolute bottom-full left-0 z-30 mb-2 w-full max-w-md overflow-hidden rounded-2xl border border-line bg-bg2 shadow-lg shadow-black/20">
                       <div className="flex items-center gap-2 border-b border-line p-2">
                         <input autoFocus value={macroQ} onChange={(e) => setMacroQ(e.target.value)} placeholder="Search macros" aria-label="Search macros"
                           onKeyDown={(e) => { if (e.key === "Escape") setPickerOpen(false); }}
@@ -526,7 +526,7 @@ export function ChatConsole({ initialId }: { initialId?: string }) {
             <Row k="Messages" v={String(detail?.messages.length ?? 0)} />
           </dl>
 
-          <h3 className="mt-6 text-[12px] font-semibold uppercase tracking-wider text-muted">Other conversations</h3>
+          <h3 className="mt-6 text-[13px] font-semibold text-muted">Other conversations</h3>
           {others.length === 0 ? (
             <p className="mt-2 text-[13px] text-muted">No other conversations from this visitor.</p>
           ) : (
@@ -565,7 +565,7 @@ function MessageRow({ m }: { m: Msg }) {
     <div className={`my-1.5 flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
       {!mine && <Avatar seed="visitor" size={28} />}
       <div className={`flex max-w-[78%] flex-col ${mine ? "items-end" : "items-start"}`}>
-        <div className={`whitespace-pre-wrap break-words rounded-[18px] px-4 py-2.5 text-[15px] leading-[1.5] ${
+        <div className={`whitespace-pre-wrap break-words rounded-xl px-4 py-2.5 text-[15px] leading-[1.5] ${
           mine ? (ai ? "border border-blue/35 bg-blue/10 text-ink" : "bg-accent text-bg") : "border border-line bg-bg2 text-ink"}`}>
           {m.body}
         </div>

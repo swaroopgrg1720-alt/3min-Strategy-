@@ -132,7 +132,7 @@ export function MacroManager() {
 
       {groups.map(([category, items]) => (
         <section key={category} aria-label={category}>
-          <h3 className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-muted">{category}<span className="font-normal normal-case tracking-normal">· {items.length}</span></h3>
+          <h3 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-muted">{category}<span className="font-normal normal-case tracking-normal">· {items.length}</span></h3>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-bg">
             {items.map((m) => (
               <li key={m.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start">

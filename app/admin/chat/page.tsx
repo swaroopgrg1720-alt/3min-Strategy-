@@ -12,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const id = sp.thread && /^[0-9a-f-]{36}$/i.test(sp.thread) ? sp.thread : undefined;
   return (
     <>
-      <PageHead title="Live chat" text="Conversations started from the chat widget on your website. Replies appear instantly for the visitor." />
+      <PageHead eyebrow="Support" title="Live chat" text="Conversations started from the chat widget on your website. Replies appear instantly for the visitor." />
       <details className="mb-5 rounded-2xl border border-line bg-bg2 px-5 py-4 text-sm text-muted">
         <summary className="cursor-pointer font-semibold text-ink">Use this chat as an app on your phone</summary>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 leading-relaxed">

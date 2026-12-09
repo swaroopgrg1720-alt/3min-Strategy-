@@ -47,7 +47,7 @@ export function LicenseActions({ license, back, resetKey }: { license: LicenseLi
       {open && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
           <button aria-label="Close" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <div role="dialog" aria-label={`Actions for ${license.ref}`} className="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-line bg-bg2 p-5 sm:rounded-3xl">
+          <div role="dialog" aria-label={`Actions for ${license.ref}`} className="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-line bg-bg2 p-5 sm:rounded-2xl">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="truncate font-mono text-sm text-accent">{license.ref}</p>

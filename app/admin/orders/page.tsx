@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SubmitButton } from "@/components/admin/SubmitButton";
-import { Chips, EmptyState, FlashBanner, OrderBadge, PageHead, SearchBox, backTo, fmtDateTime, smallBtn, smallPrimary, type AdminSearch } from "@/components/admin/ui";
+import { Actions, Chips, EmptyState, FlashBanner, Initials, Meta, OrderBadge, PageHead, SearchBox, backTo, fmtDateTime, itemCls, smallBtn, smallPrimary, type AdminSearch } from "@/components/admin/ui";
 import { confirmOrderAction, deleteOrderAction, syncOrderAction } from "../actions";
 
 export const metadata: Metadata = { title: "Orders | Admin", robots: { index: false, follow: false } };
@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
 
   return (
     <>
-      <PageHead title="Orders" text="Payments start here. A paid order creates the customer's license automatically." />
+      <PageHead eyebrow="Sales" title="Orders" text="Payments start here. A paid order creates the customer's license automatically." />
       <FlashBanner ok={sp.ok} info={sp.info} error={sp.error ?? error?.message} />
       <SearchBox action="/admin/orders" q={sp.q} placeholder="Search email or order ID" keep={{ status: status === "all" ? undefined : status }} />
       <Chips base="/admin/orders" param="status" active={status} keep={{ q: q || undefined }} options={[
@@ -37,23 +37,29 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
         { value: "paid", label: "Paid", count: count("paid") }, { value: "closed", label: "Closed", count: count("closed") },
       ]} />
       {rows.length === 0 ? <EmptyState title="No orders here" text="Try another filter, or wait for the first checkout." /> : (
-        <ul className="space-y-3">
+        <ul className="space-y-4">
           {rows.map((o) => {
             const open = o.order_status !== "confirmed" && o.order_status !== "refunded";
             return (
-              <li key={o.order_id} className="rounded-3xl border border-line bg-bg2 p-4 sm:p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0"><p className="truncate font-medium">{o.customer_email}</p><p className="font-mono text-xs text-muted">{o.order_id}</p></div>
+              <li key={o.order_id} className={itemCls}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Initials text={o.customer_email} />
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{o.customer_email}</p>
+                      <p className="truncate font-mono text-xs text-muted">{o.order_id}</p>
+                    </div>
+                  </div>
                   <OrderBadge status={o.order_status} />
                 </div>
-                <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                  <div><dt className="text-muted">Plan</dt><dd>{o.plan}{o.months > 1 ? ` × ${o.months} months` : ""}</dd></div>
-                  <div><dt className="text-muted">Amount</dt><dd className="font-semibold">${o.amount_usd}</dd></div>
-                  <div><dt className="text-muted">Created</dt><dd>{fmtDateTime(o.created_at)}</dd></div>
-                  <div><dt className="text-muted">Paid</dt><dd>{fmtDateTime(o.confirmed_at)}</dd></div>
-                </dl>
+                <Meta items={[
+                  { label: "Plan", value: `${o.plan}${o.months > 1 ? ` × ${o.months} months` : ""}` },
+                  { label: "Amount", value: <span className="text-accent">${o.amount_usd}</span> },
+                  { label: "Created", value: fmtDateTime(o.created_at) },
+                  { label: "Paid", value: fmtDateTime(o.confirmed_at) },
+                ]} />
                 {open && (
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <Actions>
                     {o.provider_ref && (
                       <form action={syncOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
                         <SubmitButton className={smallPrimary}>Check with CryptoPayr</SubmitButton></form>
@@ -64,7 +70,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Adm
                       <form action={deleteOrderAction}><input type="hidden" name="orderId" value={o.order_id} /><input type="hidden" name="back" value={back} />
                         <SubmitButton className={`${smallBtn} !text-red-300`} confirm="Delete this unpaid order?">Delete</SubmitButton></form>
                     )}
-                  </div>
+                  </Actions>
                 )}
               </li>
             );
