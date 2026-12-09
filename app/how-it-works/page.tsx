@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, SectionHeading } from "@/components/ui/SectionHeading";
 import { StrategySteps } from "@/components/sections/StrategySteps";
+import { IllustrativeChart } from "@/components/sections/IllustrativeChart";
 import { CTA } from "@/components/sections/CTA";
 import { strategyFaqs } from "@/lib/config/strategy";
 
@@ -46,6 +47,12 @@ export default function Page() {
         <div className="container-x">
           <SectionHeading title="The three layers" text="Every setup has to pass all three before it becomes a trade or a signal." />
           <StrategySteps variant="ea" />
+        </div>
+      </section>
+
+      <section className="section pt-0">
+        <div className="container-x max-w-3xl">
+          <IllustrativeChart />
         </div>
       </section>
 

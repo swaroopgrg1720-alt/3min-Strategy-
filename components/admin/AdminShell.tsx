@@ -38,6 +38,13 @@ export const ADMIN_NAV = [
   { href: "/admin/settings", label: "Settings", icon: "site" },
 ];
 
+/** Menu sections. Each item keeps the same link and icon as before, only the grouping is new. */
+const GROUPS: { title: string; hrefs: string[] }[] = [
+  { title: "Business", hrefs: ["/admin", "/admin/orders", "/admin/licenses", "/admin/customers", "/admin/downloads", "/admin/indicator"] },
+  { title: "Support", hrefs: ["/admin/chat", "/admin/support"] },
+  { title: "Site", hrefs: ["/admin/settings"] },
+];
+
 export function AdminShell({ children, email }: { children: React.ReactNode; email?: string }) {
   const path = usePathname() ?? "";
   const [open, setOpen] = useState(false);
@@ -76,36 +83,46 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
 
   const isActive = (href: string) => (href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`));
   const initial = (email ?? "A").charAt(0).toUpperCase();
+  const itemFor = (href: string) => ADMIN_NAV.find((n) => n.href === href);
 
   const menu = (
     <nav aria-label="Admin menu" className="flex h-full flex-col">
-      <ul className="flex-1 space-y-1.5 overflow-y-auto p-3">
-        {ADMIN_NAV.map((n) => {
-          const on = isActive(n.href);
-          return (
-            <li key={n.href}>
-              <Link href={n.href} aria-current={on ? "page" : undefined}
-                className={`relative flex min-h-[52px] items-center gap-3 rounded-2xl border px-4 text-[15px] font-medium active:bg-forest/50 ${on ? "border-accent bg-forest/40 text-accent" : "border-transparent text-ink"}`}>
-                {on && <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r bg-accent" aria-hidden="true" />}
-                <Icon name={n.icon} />{n.label}
-                {n.icon === "chat" && chatUnread > 0 && <span className="ml-auto flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-bg">{chatUnread}</span>}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="space-y-1.5 border-t border-line p-3">
-        <Link href="/" className="flex min-h-[48px] items-center gap-3 rounded-2xl px-4 text-[15px] text-muted active:bg-forest/50"><Icon name="site" />View website</Link>
+      <div className="flex-1 space-y-4 overflow-y-auto p-3">
+        {GROUPS.map((g) => (
+          <div key={g.title}>
+            <p className="px-4 pb-1.5 pt-2 text-xs font-semibold text-muted">{g.title}</p>
+            <ul className="space-y-1">
+              {g.hrefs.map((href) => {
+                const n = itemFor(href);
+                if (!n) return null;
+                const on = isActive(n.href);
+                return (
+                  <li key={n.href}>
+                    <Link href={n.href} aria-current={on ? "page" : undefined}
+                      className={`relative flex min-h-[46px] items-center gap-3 rounded-xl border px-4 text-[15px] font-medium transition active:bg-forest/50 ${on ? "border-accent/50 bg-accent/10 text-accent" : "border-transparent text-ink hover:bg-forest/20"}`}>
+                      {on && <span className="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-r bg-accent" aria-hidden="true" />}
+                      <Icon name={n.icon} />{n.label}
+                      {n.icon === "chat" && chatUnread > 0 && <span className="ml-auto flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-bg">{chatUnread}</span>}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="space-y-1 border-t border-line p-3">
+        <Link href="/" className="flex min-h-[44px] items-center gap-3 rounded-xl px-4 text-[15px] text-muted hover:text-ink active:bg-forest/50"><Icon name="site" />View website</Link>
         <form action="/auth/signout" method="post">
-          <button className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl bg-red-400/10 px-4 text-[15px] font-medium text-red-300 active:bg-red-400/20"><Icon name="logout" />Sign out</button>
+          <button className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-4 text-[15px] font-medium text-red-300 hover:bg-red-400/10 active:bg-red-400/20"><Icon name="logout" />Sign out</button>
         </form>
       </div>
     </nav>
   );
 
   return (
-    <div className="min-h-screen bg-bg">
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+    <div className="min-h-screen bg-bg bg-[radial-gradient(70%_30%_at_85%_0%,rgba(29,70,54,0.35),transparent)]">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="admin-drawer" onClick={() => setOpen(true)}
@@ -113,10 +130,11 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
             </button>
             <Link href="/admin" aria-label="Admin overview"><Logo /></Link>
+            <span className="hidden rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-muted sm:inline">Admin</span>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-line bg-bg2 py-1 pl-1 pr-3" title={email}>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-bold text-bg" aria-hidden="true">{initial}</span>
-            <span className="text-sm font-semibold text-accent">Admin</span>
+          <div className="flex min-w-0 items-center gap-3 rounded-full border border-line bg-bg2 py-1 pl-1 pr-4" title={email}>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-bg" aria-hidden="true">{initial}</span>
+            <span className="max-w-[160px] truncate text-sm text-ink sm:max-w-[260px]">{email ?? "Admin"}</span>
           </div>
         </div>
       </header>
@@ -136,8 +154,8 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
         </div>
       )}
 
-      <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-5 sm:px-6 sm:py-6">
-        <aside className="sticky top-24 hidden h-[calc(100vh-8rem)] w-64 shrink-0 overflow-hidden rounded-3xl border border-line bg-bg2 lg:block">{menu}</aside>
+      <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-6 sm:px-6 sm:py-8">
+        <aside className="sticky top-24 hidden h-[calc(100vh-8rem)] w-64 shrink-0 overflow-hidden rounded-2xl border border-line bg-bg2/80 lg:block">{menu}</aside>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </div>

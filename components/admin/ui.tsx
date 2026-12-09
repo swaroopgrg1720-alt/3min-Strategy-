@@ -21,7 +21,7 @@ export function backTo(path: string, params: Record<string, string | undefined>)
   return u.pathname + u.search;
 }
 
-export const field = "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base";
+export const field = "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20";
 export const smallBtn = "btn btn-ghost !min-h-[40px] !px-4 !py-2 !text-sm";
 export const smallPrimary = "btn btn-primary !min-h-[40px] !px-4 !py-2 !text-sm";
 
@@ -64,26 +64,75 @@ export function FlashBanner({ ok, info, error }: Flash) {
   );
 }
 
-export function PageHead({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) {
+/** Page title block with an optional eyebrow line and actions on the right. */
+export function PageHead({ title, text, eyebrow, children }: { title: string; text?: string; eyebrow?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-        {text && <p className="mt-1 text-sm text-muted">{text}</p>}
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+      <div className="min-w-0">
+        {eyebrow && <p className="text-sm font-medium text-accent">{eyebrow}</p>}
+        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+        {text && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{text}</p>}
       </div>
       {children}
     </div>
   );
 }
 
-export function Stat({ label, value, hint, tone = "neutral" }: { label: string; value: React.ReactNode; hint?: string; tone?: Tone }) {
+/** Small line icons, drawn from the same 24px grid as the menu. */
+const ICON_PATHS = {
+  revenue: ["M4 19h16", "M7 15V11", "M12 15V6", "M17 15V9"],
+  key: ["M15 7a4 4 0 1 1-3.9 4.9L4 19v-3h3v-2h2l2.1-2.1A4 4 0 0 1 15 7z"],
+  people: ["M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", "M2.5 20a6.5 6.5 0 0 1 13 0", "M16 4.5a3.5 3.5 0 0 1 0 6.5", "M18 14a6 6 0 0 1 3.5 6"],
+  clock: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"],
+  orders: ["M6 3h12l1 4H5z", "M5 7v13h14V7", "M9 11h6"],
+  chat: ["M4 5h16v11H9l-5 4z"],
+  check: ["M5 12.5l4.5 4.5L19 7.5"],
+  alert: ["M12 4l9 16H3z", "M12 10v4", "M12 17.5v.5"],
+  download: ["M12 4v11", "m7 11 5 5 5-5", "M5 20h14"],
+} as const;
+export type IconName = keyof typeof ICON_PATHS;
+export function Ico({ name, size = 18 }: { name: IconName; size?: number }) {
   return (
-    <div className="rounded-2xl border border-line bg-bg2 p-4 sm:p-5">
-      <p className="text-sm text-muted">{label}</p>
-      <p className={`mt-1 font-display text-2xl font-bold sm:text-3xl ${tone === "good" ? "text-accent" : tone === "warn" ? "text-amber-300" : tone === "bad" ? "text-red-300" : ""}`}>{value}</p>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICON_PATHS[name].map((d) => <path key={d} d={d} />)}
+    </svg>
+  );
+}
+
+const VALUE_TONE: Record<Tone, string> = { good: "text-accent", warn: "text-amber-300", bad: "text-red-300", neutral: "" };
+const BAR_TONE: Record<Tone, string> = { good: "bg-accent", warn: "bg-amber-400", bad: "bg-red-400", neutral: "bg-line" };
+
+export function Stat({ label, value, hint, tone = "neutral", icon }: { label: string; value: React.ReactNode; hint?: string; tone?: Tone; icon?: IconName }) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-line bg-bg2 p-4 sm:p-5">
+      <span className={`absolute inset-x-0 top-0 h-0.5 ${BAR_TONE[tone]}`} aria-hidden="true" />
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm text-muted">{label}</p>
+        {icon && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-bg text-accent"><Ico name={icon} /></span>}
+      </div>
+      <p className={`mt-2 font-display text-2xl font-bold tabular-nums sm:text-3xl ${VALUE_TONE[tone]}`}>{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
+}
+
+/** A titled card used for each block on a page. */
+export function Panel({ title, action, children, className = "", ariaLabel }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string; ariaLabel?: string }) {
+  return (
+    <section aria-label={ariaLabel ?? title} className={`rounded-2xl border border-line bg-bg2 p-5 sm:p-6 ${className}`}>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** Round initials for list rows. */
+export function Initials({ text }: { text: string }) {
+  const letter = (text || "?").trim().charAt(0).toUpperCase();
+  return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-forest/40 text-sm font-semibold text-accent" aria-hidden="true">{letter}</span>;
 }
 
 export function EmptyState({ title, text }: { title: string; text?: string }) {
@@ -103,7 +152,7 @@ export function Chips({ base, param, active, options, keep = {} }: { base: strin
         const on = (active || options[0].value) === o.value;
         return (
           <Link key={o.value} role="tab" aria-selected={on} href={backTo(base, { ...keep, [param]: o.value === options[0].value ? undefined : o.value })}
-            className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line text-muted"}`}>
+            className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm transition ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line text-muted hover:border-accent/40 hover:text-ink"}`}>
             {o.label}{typeof o.count === "number" ? <span className="ml-1.5 opacity-70">{o.count}</span> : null}
           </Link>
         );

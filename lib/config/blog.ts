@@ -2,6 +2,7 @@
  * Educational articles. These describe general trading and platform concepts only.
  * They make no profit claims and do not describe any performance of 3MIN SCALP.
  */
+import { morePosts } from "./blog-more";
 export type Block = { h?: string; p?: string; ul?: string[] };
 export type Post = {
   slug: string;
@@ -13,7 +14,7 @@ export type Post = {
   body: Block[];
 };
 
-export const posts: Post[] = [
+const basePosts: Post[] = [
   {
     slug: "what-a-stop-loss-does",
     title: "What a stop loss actually does",
@@ -91,6 +92,8 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts: Post[] = [...basePosts, ...morePosts];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const sortedPosts = () => [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
