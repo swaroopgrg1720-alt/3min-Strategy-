@@ -6,12 +6,20 @@ import { MT5Mark, TradingViewMark } from "@/components/ui/BrandMarks";
 
 function PricingCard({ plan }: { plan: Plan }) {
   return (
-    <article className={`card flex flex-col ${plan.highlight ? "border-accent/50 shadow-glow" : ""}`} data-reveal>
-      <p className="eyebrow">{plan.name}</p>
-      <p className="mt-4 flex items-baseline gap-2">
+    <article className={`card relative flex flex-col ${plan.highlight ? "border-accent/50 shadow-glow" : ""}`} data-reveal>
+      <div className="flex items-center justify-between gap-3">
+        <p className="eyebrow">{plan.name}</p>
+        {plan.highlight && <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-bg">Best value</span>}
+      </div>
+      <p className="mt-5 flex items-baseline gap-2">
         <span className="text-4xl font-bold sm:text-5xl">{plan.priceLabel}</span>
         <span className="text-sm text-muted">{plan.cadence}</span>
       </p>
+      {plan.highlight && (
+        <p className="mt-2 text-sm text-muted">
+          Costs the same as {Math.round(plans.lifetime.priceUsd / plans.monthly.priceUsd)} months of monthly access.
+        </p>
+      )}
       <ul className="mt-6 flex-1 space-y-3 text-sm">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2.5 text-ink/90">

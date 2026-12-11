@@ -49,12 +49,13 @@ p { text-wrap: pretty; }
   .card {
     @apply rounded-3xl border border-line bg-bg2 p-5 transition-colors duration-150 sm:p-7;
     background-image: linear-gradient(180deg, rgba(61,165,255,0.06), transparent 55%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
   }
   .card-hover:hover { @apply border-accent/40; }
   .btn {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-[transform,background-color,border-color,filter] duration-150 ease-out active:scale-[0.97] active:brightness-95;
   }
-  .btn-primary { @apply bg-accent text-bg hover:brightness-110; }
+  .btn-primary { @apply bg-accent text-bg shadow-[0_10px_30px_-12px_rgba(0,229,155,0.7)] hover:brightness-110; }
   .btn-ghost { @apply border border-line text-ink hover:border-accent/50 hover:bg-forest/30; }
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-forest/50 px-3 py-1 text-[13px] font-medium text-accent; }
   .prose-legal h2 { @apply mt-10 text-2xl font-semibold text-ink; }
