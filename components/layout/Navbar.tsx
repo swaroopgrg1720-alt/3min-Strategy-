@@ -47,7 +47,7 @@ export function Navbar() {
         Skip to content
       </a>
       <div className="container-x flex h-16 items-center justify-between">
-        <Link href="/" aria-label="3MIN SCALP — home">
+        <Link href="/" aria-label="3MIN SCALP home">
           <Logo />
         </Link>
 
