@@ -6,15 +6,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#050B12",
-        bg2: "#0B1521",
+        bg: "#040A10",
+        bg2: "#0A1520",
         accent: "#00E59B",
         blue: "#3DA5FF",
         sun: "#3DA5FF", // secondary accent (blue); kept as "sun" so existing gradients turn green-to-blue
         forest: "#0C3A3C",
-        ink: "#EEF5FA",
-        muted: "#9AAFC2",
-        line: "#1A2B3B",
+        ink: "#F1F6FA",
+        muted: "#A6B9CA",
+        line: "#18293B",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -24,6 +24,7 @@ const config: Config = {
       boxShadow: {
         glow: "0 8px 40px -12px rgba(0,229,155,0.35)",
         soft: "0 10px 30px -18px rgba(0,0,0,0.6)",
+        panel: "0 1px 0 rgba(255,255,255,0.03) inset, 0 24px 48px -28px rgba(0,0,0,0.7)",
       },
       keyframes: {
         "fade-up": {

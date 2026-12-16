@@ -13,10 +13,10 @@ button, .btn { -webkit-user-select: none; user-select: none; }
 nav, [id="mobile-menu"], [id="app-menu"] { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 body {
-  background: #050b12;
-  background-image: radial-gradient(90% 40% at 50% -5%, rgba(61,165,255,0.09), transparent 70%), radial-gradient(60% 30% at 100% 20%, rgba(0,229,155,0.05), transparent 70%);
+  background: #040a10;
+  background-image: radial-gradient(90% 40% at 50% -5%, rgba(61,165,255,0.08), transparent 70%), radial-gradient(60% 30% at 100% 20%, rgba(0,229,155,0.045), transparent 70%);
   background-repeat: no-repeat;
-  color: #eef5fa;
+  color: #f1f6fa;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -43,20 +43,25 @@ p { text-wrap: pretty; }
   border-radius: 6px;
 }
 
+/* Hairline dividers and calmer text rhythm for a more controlled, productive feel. */
+h1 { letter-spacing: -0.03em; }
+p, li { font-feature-settings: "kern" 1, "liga" 1; }
+::selection { background: rgba(0, 229, 155, 0.25); color: #f1f6fa; }
+
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section { @apply py-10 sm:py-20; }
   .card {
     @apply rounded-3xl border border-line bg-bg2 p-5 transition-colors duration-150 sm:p-7;
-    background-image: linear-gradient(180deg, rgba(61,165,255,0.06), transparent 55%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+    background-image: linear-gradient(180deg, rgba(61,165,255,0.045), transparent 50%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 24px 48px -32px rgba(0,0,0,0.8);
   }
-  .card-hover:hover { @apply border-accent/40; }
+  .card-hover:hover { @apply border-accent/35; }
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-[transform,background-color,border-color,filter] duration-150 ease-out active:scale-[0.97] active:brightness-95;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold tracking-[-0.005em] transition-[transform,background-color,border-color,filter] duration-150 ease-out active:scale-[0.98] active:brightness-95;
   }
-  .btn-primary { @apply bg-accent text-bg shadow-[0_10px_30px_-12px_rgba(0,229,155,0.7)] hover:brightness-110; }
-  .btn-ghost { @apply border border-line text-ink hover:border-accent/50 hover:bg-forest/30; }
+  .btn-primary { @apply bg-accent text-bg shadow-[0_10px_28px_-14px_rgba(0,229,155,0.65)] hover:brightness-105; }
+  .btn-ghost { @apply border border-line bg-bg2/40 text-ink hover:border-accent/40 hover:bg-forest/25; }
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-forest/50 px-3 py-1 text-[13px] font-medium text-accent; }
   .prose-legal h2 { @apply mt-10 text-2xl font-semibold text-ink; }
   .prose-legal p, .prose-legal li { @apply mt-3 text-[17px] leading-[1.75] text-muted; }
