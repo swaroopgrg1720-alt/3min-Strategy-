@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/SectionHeading";
 import { Pricing } from "@/components/sections/Pricing";
 import { CTA } from "@/components/sections/CTA";
 import { strategyLayers } from "@/lib/config/strategy";
+import { ARTICLES } from "@/lib/config/help";
 
 export const metadata: Metadata = {
   title: "MT5 Expert Advisor",
@@ -35,6 +36,30 @@ export default function Page() {
             <Link href="/ea/faq" className="font-semibold text-blue">EA FAQ</Link>
             <Link href="/documentation" className="font-semibold text-blue">Documentation</Link>
             <Link href="/compare" className="font-semibold text-blue">Compare with the indicator</Link>
+          </div>
+        </div>
+      </section>
+      <section className="section border-t border-line">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="eyebrow">Before you start</p>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">What you need in place</h2>
+            <ul className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
+              <li><span className="font-semibold text-ink">MetaTrader 5 installed</span> with a broker account you control.</li>
+              <li><span className="font-semibold text-ink">Algo Trading switched on</span> so the EA is allowed to place orders.</li>
+              <li><span className="font-semibold text-ink">A VPS is recommended</span> so MetaTrader 5 keeps running. The EA only trades while the platform is open.</li>
+              <li><span className="font-semibold text-ink">A demo account first</span> is the safest way to see how the EA behaves on your broker before you use real funds.</li>
+            </ul>
+            <p className="mt-6 text-sm text-muted">Trading involves substantial risk. No profits are guaranteed.</p>
+          </div>
+          <div className="card">
+            <p className="font-semibold">Install the EA in MetaTrader 5</p>
+            <ol className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">
+              {(ARTICLES.find((a) => a.id === "ea-install")?.steps ?? []).map((step, i) => (
+                <li key={step} className="flex gap-3"><span className="w-6 shrink-0 font-mono text-xs text-blue">{i + 1}</span><span>{step}</span></li>
+              ))}
+            </ol>
+            <Link href="/help" className="mt-6 inline-block text-sm font-semibold text-blue">Full setup help</Link>
           </div>
         </div>
       </section>
