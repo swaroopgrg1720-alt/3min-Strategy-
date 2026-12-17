@@ -43,7 +43,7 @@ export default function Page() {
           <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Everything in one licence</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {delivered.map((d) => (
-              <li key={d.t} className="flex gap-4 rounded-3xl border border-line bg-bg2 p-5 sm:p-6">
+              <li key={d.t} data-reveal className="flex gap-4 rounded-3xl border border-line bg-bg2 p-5 sm:p-6">
                 <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">{d.t}</p>

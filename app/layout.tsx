@@ -8,6 +8,7 @@ import { MobileBuyBar } from "@/components/layout/MobileBuyBar";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteChrome header={<Navbar />} footer={<Footer />}>{children}</SiteChrome>
+        <ScrollReveal />
         <MobileBuyBar />
         <ChatWidget />
         <CookieConsent />

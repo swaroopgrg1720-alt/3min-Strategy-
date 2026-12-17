@@ -10,7 +10,7 @@ export function Hero() {
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,rgba(29,70,54,0.6),transparent)]" aria-hidden="true" />
         <div className="container-x grid items-center gap-12 py-10 sm:py-16 lg:grid-cols-2 lg:py-24">
           <div data-reveal>
-            <p className="eyebrow">MetaTrader 5 Expert Advisor</p>
+            <p className="eyebrow"><span className="live-dot" aria-hidden="true" />MetaTrader 5 Expert Advisor</p>
             <h1 className="mt-4 text-[2rem] font-bold leading-[1.12] sm:text-4xl lg:text-5xl">
               An MT5 Expert Advisor for EURUSD, GBPUSD and XAUUSD.
             </h1>
@@ -30,7 +30,7 @@ export function Hero() {
       </section>
       <section aria-label="Product facts" className="border-y border-line bg-bg2/50">
         <ul className="container-x flex flex-wrap items-center justify-center gap-2.5 py-6 text-sm text-ink">
-          {trust.map((t) => (<li key={t} className="whitespace-nowrap rounded-full border border-line bg-bg px-4 py-1.5">{t}</li>))}
+          {trust.map((t) => (<li key={t} data-reveal className="whitespace-nowrap rounded-full border border-line bg-bg px-4 py-1.5">{t}</li>))}
         </ul>
       </section>
     </>
