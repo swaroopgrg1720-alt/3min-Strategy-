@@ -3,11 +3,17 @@ import { plans, PRICING_NOTE, indicator, indicatorEnabled, indicatorPlanAvailabl
 import { IconCheck } from "@/components/ui/Icons";
 import { PlanTable, Included } from "@/components/sections/PlanTable";
 import { MT5Mark, TradingViewMark } from "@/components/ui/BrandMarks";
+import { LicensePreview } from "@/components/sections/LicensePreview";
 
 function PricingCard({ plan }: { plan: Plan }) {
   return (
     <article className={`card relative flex flex-col ${plan.highlight ? "border-accent/50 shadow-glow" : ""}`} data-reveal>
-      <div className="flex items-center justify-between gap-3">
+      <LicensePreview tone={plan.highlight ? "gold" : "green"} label={plan.name} access={plan.highlight ? "Lifetime" : "Monthly"} />
+      <Link href={`/checkout?plan=${plan.id}`} className={`btn mt-6 w-full ${plan.highlight ? "btn-primary" : "btn-ghost"}`}>
+        Get this
+      </Link>
+      <p className="mt-2 text-center text-xs text-muted">Pay with crypto</p>
+      <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
         <p className="eyebrow">{plan.name}</p>
         {plan.highlight && <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-bg">Best value</span>}
       </div>
@@ -28,9 +34,6 @@ function PricingCard({ plan }: { plan: Plan }) {
           </li>
         ))}
       </ul>
-      <Link href={`/checkout?plan=${plan.id}`} className={`btn mt-8 ${plan.highlight ? "btn-primary" : "btn-ghost"}`}>
-        Pay With Crypto
-      </Link>
     </article>
   );
 }
@@ -77,13 +80,17 @@ export function IndicatorPricing() {
       <p className="mt-10 text-center text-sm text-muted">{indicator.tagline}</p>
       <div className={`mt-6 grid gap-5 ${list.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-md"}`}>
         {list.map((id) => (
-          <article key={id} className={`card flex flex-col ${id === "lifetime" ? "border-accent/50 shadow-glow" : ""}`}>
-            <p className="eyebrow">{id === "monthly" ? "Monthly" : "Lifetime"}</p>
+          <article key={id} className={`card flex flex-col ${id === "lifetime" ? "border-accent/50 shadow-glow" : ""}`} data-reveal>
+            <LicensePreview tone={id === "lifetime" ? "gold" : "green"} label={id === "monthly" ? "Monthly" : "Lifetime"} access={id === "monthly" ? "30 days per month bought" : "No expiry"} />
+            <Link href={`/checkout?product=indicator&plan=${id}`} className={`btn mt-6 w-full ${id === "lifetime" ? "btn-primary" : "btn-ghost"}`}>Get this</Link>
+            <p className="mt-2 text-center text-xs text-muted">Pay with crypto</p>
+            <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
+              <p className="eyebrow">{id === "monthly" ? "Monthly" : "Lifetime"}</p>
+            </div>
             <p className="mt-4 flex items-baseline gap-2"><span className="text-4xl font-bold sm:text-5xl">${indicatorPlanPrice(id)}</span><span className="text-sm text-muted">{id === "monthly" ? "per month" : "one time"}</span></p>
             <ul className="mt-6 flex-1 space-y-3 text-sm">
               {features.map((f) => (<li key={f} className="flex items-start gap-2.5 text-ink/90"><IconCheck className="mt-0.5 shrink-0 text-accent" width={16} height={16} />{f}</li>))}
             </ul>
-            <Link href={`/checkout?product=indicator&plan=${id}`} className={`btn mt-8 ${id === "lifetime" ? "btn-primary" : "btn-ghost"}`}>Pay With Crypto</Link>
           </article>
         ))}
       </div>
