@@ -128,6 +128,13 @@ p, li { font-feature-settings: "kern" 1, "liga" 1; }
 .chat-scroll { scrollbar-width: thin; scrollbar-color: #1A2B3B transparent; overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) { .chat-panel, .chat-msg, .chat-dot { animation: none; } }
 
+/* Chat: a visitor's message pops in as it is sent, and the "Sent" tick draws itself. */
+@keyframes msg-out { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+.msg-out { animation: msg-out 240ms cubic-bezier(.2,.8,.2,1) both; transform-origin: bottom right; }
+.tick-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 320ms 60ms ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .msg-out { animation: none; } .tick-draw path { animation: none; stroke-dashoffset: 0; } }
+
 /* License card: one slow light sweep when the card first appears. */
 @keyframes card-sheen { 0% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 .card-sheen { background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.12) 50%, transparent 62%); animation: card-sheen 1.8s .3s ease-in-out 1 both; }

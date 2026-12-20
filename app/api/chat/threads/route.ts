@@ -3,6 +3,8 @@ import { visitorOf, visitorThreads } from "@/lib/chat/server";
 import { clientKey, rateLimit } from "@/lib/security";
 import { isSupabaseConfigured } from "@/lib/supabase/admin";
 
+// Same region as the Supabase database (Sydney), so the conversation list loads quickly.
+export const preferredRegion = "syd1";
 export const dynamic = "force-dynamic";
 
 /** Every conversation this visitor has, newest first. Used for the Messages list. */

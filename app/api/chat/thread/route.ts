@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { visitorOf, visitorThread } from "@/lib/chat/server";
 import { clientKey, rateLimit } from "@/lib/security";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
 
+// Same region as the Supabase database (Sydney), so each quick check is fast.
+export const preferredRegion = "syd1";
 export const dynamic = "force-dynamic";
 
 /**
@@ -27,8 +29,15 @@ export async function GET(req: Request) {
 
   let unread = thread.unread_visitor;
   if (open) {
-    await db.from("chat_threads").update({ unread_visitor: 0, last_visitor_seen_at: new Date().toISOString() }).eq("id", thread.id);
     unread = 0;
+    // Write only when something changed or the last write is old, so quick checks stay light on the database.
+    const seenAge = thread.last_visitor_seen_at ? Date.now() - Date.parse(thread.last_visitor_seen_at) : Infinity;
+    if (thread.unread_visitor > 0 || seenAge > 20_000) {
+      const seenAt = new Date().toISOString();
+      after(async () => {
+        await db.from("chat_threads").update({ unread_visitor: 0, last_visitor_seen_at: seenAt }).eq("id", thread.id);
+      });
+    }
   }
   return NextResponse.json({ ...base, thread: { id: thread.id, subject: thread.subject, status: thread.status }, messages: data ?? [], unread });
 }

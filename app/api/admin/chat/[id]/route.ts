@@ -16,6 +16,9 @@ async function guard(id: string) {
 }
 
 /** Admin: one conversation with its messages and internal notes. Opening it marks it as read. */
+// Same region as the Supabase database (Sydney): each query is a short hop, not a trip across the world.
+export const preferredRegion = "syd1";
+
 export async function GET(_req: Request, { params }: Ctx) {
   const { id } = await params;
   const denied = await guard(id); if (denied) return denied;

@@ -23,6 +23,13 @@ export const I = {
   plus: ["M12 5v14", "M5 12h14"],
 };
 
+/** A small tick that draws itself in once. Shown next to "Sent". */
+export const Tick = ({ size = 13 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" className="tick-draw shrink-0 text-accent">
+    <path d="M2.5 8.5l3.4 3.2L13.5 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+  </svg>
+);
+
 export const Avatar = ({ size = 32 }: { size?: number }) => (
   <span style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-bg ring-1 ring-accent/40" aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element */}
