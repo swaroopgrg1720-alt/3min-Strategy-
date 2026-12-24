@@ -9,7 +9,7 @@ export const PASSWORD_RULES: { id: string; label: string; test: (p: string) => b
   { id: "sym", label: "A symbol such as ! ? # $ %", test: (p) => /[^A-Za-z0-9]/.test(p) },
 ];
 
-const COMMON = ["password", "passw0rd", "qwerty", "letmein", "welcome", "admin", "iloveyou", "123456", "abcdef", "monkey", "dragon", "trading", "forex", "3minscalp", "scalp"];
+const COMMON = ["password", "passw0rd", "qwerty", "letmein", "welcome", "admin", "iloveyou", "123456", "abcdef", "monkey", "dragon", "trading", "forex", "3minscalp", "scalp", "veyra", "veyrafunding"];
 
 /** Returns a problem message, or "" when the password is acceptable. */
 export function passwordProblem(pw: string, email?: string): string {

@@ -10,7 +10,7 @@ export type EmailTemplateId =
 
 export const emailTemplates: Record<EmailTemplateId, { subject: string; body: string }> = {
   purchase_confirmation: {
-    subject: "Your 3MIN SCALP order {{orderId}}",
+    subject: "Your VEYRA FUNDING order {{orderId}}",
     body: "Thanks for your order {{orderId}}. We are waiting for your {{coin}} payment. Payment window ends {{expiresAt}}.",
   },
   payment_confirmation: {
@@ -18,19 +18,19 @@ export const emailTemplates: Record<EmailTemplateId, { subject: string; body: st
     body: "We have confirmed your payment for order {{orderId}}. Your license is being prepared.",
   },
   license_created: {
-    subject: "Your 3MIN SCALP license is ready",
+    subject: "Your VEYRA FUNDING license is ready",
     body: "Your {{plan}} license ({{licenseId}}) has been created. Sign in to your customer area to view it.",
   },
   download_available: {
-    subject: "Your 3MIN SCALP download is available",
-    body: "Sign in to your customer area to download 3MIN SCALP v{{version}}.",
+    subject: "Your VEYRA FUNDING download is available",
+    body: "Sign in to your customer area to download VEYRA FUNDING v{{version}}.",
   },
   subscription_expiring: {
-    subject: "Your 3MIN SCALP license expires on {{expirationDate}}",
+    subject: "Your VEYRA FUNDING license expires on {{expirationDate}}",
     body: "Your monthly license expires on {{expirationDate}}. Renew from your customer area to keep access.",
   },
   password_reset: {
-    subject: "Reset your 3MIN SCALP password",
+    subject: "Reset your VEYRA FUNDING password",
     body: "Use this link to reset your password: {{resetUrl}}. If you did not request it, ignore this email.",
   },
   support_ticket: {

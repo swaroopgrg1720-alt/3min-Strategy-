@@ -8,7 +8,7 @@ type Mode = "signin" | "signup" | "forgot" | "verify" | "newpw" | "done";
 type Kind = "signup" | "recovery";
 
 const field = "min-h-[54px] w-full rounded-2xl border border-line bg-bg pl-12 pr-4 text-[16px] text-ink placeholder:text-muted/60 transition-colors focus:border-accent/70 focus:outline-none focus:ring-2 focus:ring-accent/20";
-const primary = "inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-[15px] font-semibold text-bg shadow-[0_10px_28px_-10px_rgba(0,229,155,.55)] active:brightness-95 disabled:opacity-60 disabled:shadow-none";
+const primary = "inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-[15px] font-semibold text-bg shadow-[0_10px_28px_-10px_rgba(61,135,255,.55)] active:brightness-95 disabled:opacity-60 disabled:shadow-none";
 const linkBtn = "text-sm font-semibold text-accent active:opacity-70";
 
 const Svg = ({ d, size = 20 }: { d: string[]; size?: number }) => (
@@ -102,8 +102,8 @@ function Head({ title, text }: { title: string; text: string }) {
   return (<div className="mb-6"><h1 className="font-display text-[28px] font-bold leading-tight tracking-tight sm:text-3xl">{title}</h1><p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p></div>);
 }
 
-export function AuthForms({ next = "/dashboard", google = false }: { next?: string; google?: boolean }) {
-  const [mode, setMode] = useState<Mode>("signin");
+export function AuthForms({ next = "/dashboard", google = false, initialMode = "signin" }: { next?: string; google?: boolean; initialMode?: "signin" | "signup" }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [kind, setKind] = useState<Kind>("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -182,7 +182,7 @@ export function AuthForms({ next = "/dashboard", google = false }: { next?: stri
       <div key={mode} className="auth-step">
         {mode === "signin" && (
           <form onSubmit={onSignIn} className="space-y-4">
-            <Head title="Welcome back" text="Sign in to manage your licenses, downloads and trading tools." />
+            <Head title="Welcome back" text="Sign in to your VEYRA FUNDING account." />
             {emailField("em")}
             <Labeled id="pw" label="Password" icon={ICON.lock} right={<button type="button" className={linkBtn} onClick={() => go("forgot")}>Forgot password?</button>}>
               <PasswordInput id="pw" value={password} onChange={setPassword} autoComplete="current-password" />
@@ -196,7 +196,7 @@ export function AuthForms({ next = "/dashboard", google = false }: { next?: stri
 
         {mode === "signup" && (
           <form onSubmit={onSignUp} className="space-y-4">
-            <Head title="Create your account" text="Use the same email you bought with, so your licenses appear automatically." />
+            <Head title="Create your account" text="Use an email you can open. We send a code to it." />
             {emailField("em2")}
             <div>
               <Labeled id="pw2" label="Create a password" icon={ICON.lock}><PasswordInput id="pw2" value={password} onChange={setPassword} autoComplete="new-password" /></Labeled>

@@ -2,7 +2,7 @@
   "name": "3min-scalp-admin-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Native Android wrapper for the 3MIN SCALP admin chat",
+  "description": "Native Android wrapper for the VEYRA FUNDING admin chat",
   "scripts": {
     "sync": "cap sync",
     "android": "cap open android"

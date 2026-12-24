@@ -3,14 +3,13 @@ import { requireUser, isAdminEmail } from "@/lib/auth";
 import { Ico, dmy, type IconName } from "@/components/dashboard/ui";
 import { ChangePassword } from "@/components/dashboard/ChangePassword";
 import { saveProfile } from "./actions";
-import { myPayments, myLicenses, myIndicatorAccess } from "@/lib/db/customer";
+import { myPayments } from "@/lib/db/customer";
 
 export const dynamic = "force-dynamic";
 
 const TABS = [
   { id: "account", label: "Account", icon: "user" },
   { id: "payments", label: "Payments", icon: "tools" },
-  { id: "downloads", label: "Downloads", icon: "download" },
   { id: "security", label: "Security", icon: "key" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -23,7 +22,7 @@ const STATUS: Record<string, [string, string, string]> = {
   failed: ["Failed", "border-red-400/40 bg-red-400/10 text-red-300", "bg-red-400"],
   expired: ["Expired", "border-line bg-bg2 text-muted", "bg-muted"],
 };
-const PRODUCT = (p: string) => (p === "TV_INDICATOR" ? "TradingView Indicator" : "3MIN SCALP EA");
+const PRODUCT = (p: string) => (p === "TV_INDICATOR" ? "TradingView Indicator" : "Earlier product");
 const money = (v: number | string) => `$${Number(v).toFixed(2)}`;
 const when = (iso: string | null) => (iso ? `${dmy(iso)} · ${iso.slice(11, 16)}` : "—");
 
@@ -49,11 +48,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const email = user.email ?? "";
   const initial = (email.charAt(0) || "A").toUpperCase();
   // Load only what the open tab shows, so switching tabs stays fast.
-  const [payments, licenses, access] = await Promise.all([
-    active === "payments" ? myPayments(email) : Promise.resolve([]),
-    active === "account" ? myLicenses() : Promise.resolve([]),
-    active === "account" ? myIndicatorAccess() : Promise.resolve([]),
-  ]);
+  const payments = active === "payments" ? await myPayments(email) : [];
   const meta = (user.user_metadata ?? {}) as { full_name?: string; phone?: string; country?: string };
 
   return (
@@ -108,8 +103,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <Panel label="Account" icon="box" title="Account overview" text="Your membership at a glance.">
             <dl className="divide-y divide-line rounded-2xl border border-line bg-bg text-sm">
               <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Member since</dt><dd className="font-medium">{dmy(user.created_at)}</dd></div>
-              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">EA licenses</dt><dd className="font-medium">{licenses.length}</dd></div>
-              <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Indicator requests</dt><dd className="font-medium">{access.length}</dd></div>
               <div className="flex items-center justify-between gap-4 px-4 py-3"><dt className="text-muted">Sign-in method</dt><dd className="font-medium">Email and password</dd></div>
             </dl>
           </Panel>
@@ -152,26 +145,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             </ul>
           )}
         </Panel>
-      )}
-
-      {active === "downloads" && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {([
-            { href: "https://www.metatrader5.com/en/download", icon: "box", title: "MetaTrader 5", text: "Official download for Windows, Mac, iOS and Android.", ext: true },
-            { href: "https://www.tradingview.com/", icon: "chip", title: "TradingView", text: "Open TradingView, then add your indicator from Invite-only scripts.", ext: true },
-            { href: "/dashboard/license", icon: "key", title: "EA license and file", text: "Your license key, expiry and the 3MIN SCALP EA download.", ext: false },
-            { href: "/dashboard/indicator", icon: "book", title: "Indicator setup", text: "Status of your TradingView access and the setup steps.", ext: false },
-          ] as const).map((l) => (
-            <a key={l.title} href={l.href} {...(l.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex min-h-[150px] flex-col justify-between rounded-3xl border border-line bg-gradient-to-b from-bg2/70 to-bg p-6 transition hover:-translate-y-0.5 hover:border-accent/40 active:scale-[0.99]">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent/25 bg-forest/50 text-accent"><Ico name={l.icon} size={20} /></span>
-              <span className="mt-4">
-                <span className="block font-display text-lg font-semibold">{l.title}</span>
-                <span className="mt-1 block text-sm text-muted">{l.text}</span>
-              </span>
-              <span className="mt-4 text-sm font-semibold text-accent">{l.ext ? "Open official site ↗" : "Go →"}</span>
-            </a>
-          ))}
-        </div>
       )}
 
       {active === "security" && (

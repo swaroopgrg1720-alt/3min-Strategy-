@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Instrument_Sans, Sora } from "next/font/google";
 import { site } from "@/lib/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,12 +10,12 @@ import { ChatWidget } from "@/components/chat/ChatWidget";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s | 3MIN SCALP" },
+  title: { default: site.title, template: "%s | VEYRA FUNDING" },
   description: site.description,
   keywords: site.keywords,
   alternates: { canonical: "/" },
@@ -25,30 +25,18 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "3MIN SCALP" }],
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "VEYRA FUNDING" }],
   },
   twitter: { card: "summary", title: site.title, description: site.description, images: ["/logo.png"] },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#050B12", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#050B1A", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/logo.png` },
-    {
-      "@type": "SoftwareApplication",
-      name: site.name,
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Windows (MetaTrader 5)",
-      softwareVersion: site.version,
-      description: site.description,
-      offers: [
-        { "@type": "Offer", name: "Monthly", price: "50", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Lifetime", price: "250", priceCurrency: "USD" },
-      ],
-    },
+    { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/logo.png`, slogan: site.tagline },
   ],
 };
 

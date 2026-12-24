@@ -133,7 +133,7 @@ export function CryptoCheckout({ initialPlan, initialProduct = "ea", dashboard =
               )}
               {ind && (
                 <label className="mb-4 flex items-start gap-2.5 text-sm text-muted">
-                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-4 w-4 accent-[#00E59B]" />
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-4 w-4 accent-[#3D87FF]" />
                   <span>I accept the <a className="text-accent underline" href="/terms" target="_blank" rel="noopener noreferrer">terms</a> and the <a className="text-accent underline" href="/refund-policy" target="_blank" rel="noopener noreferrer">refund policy</a>. I understand trading is risky and the indicator does not guarantee profit.</span>
                 </label>
               )}

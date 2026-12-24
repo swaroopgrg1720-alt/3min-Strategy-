@@ -11,7 +11,7 @@ export function EquityCurve({ curve }: { curve: Stats["curve"] }) {
   const zero = y(0);
   const last = curve[curve.length - 1].equity;
   const up = last >= 0;
-  const color = up ? "#00E59B" : "#F87171";
+  const color = up ? "#3D87FF" : "#F87171";
   const lx = x(curve.length - 1), ly = y(last);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Equity curve of cumulative profit and loss, ending at ${last.toFixed(2)}`} className="h-auto w-full">

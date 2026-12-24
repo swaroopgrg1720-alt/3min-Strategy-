@@ -13,14 +13,14 @@ button, .btn { -webkit-user-select: none; user-select: none; }
 nav, [id="mobile-menu"], [id="app-menu"] { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 body {
-  background: #040a10;
-  background-image: radial-gradient(90% 40% at 50% -5%, rgba(61,165,255,0.08), transparent 70%), radial-gradient(60% 30% at 100% 20%, rgba(0,229,155,0.045), transparent 70%);
+  background: #050b1a;
+  background-image: radial-gradient(90% 40% at 50% -5%, rgba(115,210,255,0.08), transparent 70%), radial-gradient(60% 30% at 100% 20%, rgba(61,135,255,0.045), transparent 70%);
   background-repeat: no-repeat;
   color: #f1f6fa;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgba(0, 229, 155, 0.18);
+  -webkit-tap-highlight-color: rgba(61, 135, 255, 0.18);
 }
 
 h1, h2, h3, h4 {
@@ -38,7 +38,7 @@ p { text-wrap: pretty; }
 }
 
 :focus-visible {
-  outline: 2px solid #00e59b;
+  outline: 2px solid #3d87ff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -46,28 +46,28 @@ p { text-wrap: pretty; }
 /* Hairline dividers and calmer text rhythm for a more controlled, productive feel. */
 h1 { letter-spacing: -0.03em; }
 p, li { font-feature-settings: "kern" 1, "liga" 1; }
-::selection { background: rgba(0, 229, 155, 0.25); color: #f1f6fa; }
+::selection { background: rgba(61, 135, 255, 0.25); color: #f1f6fa; }
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section { @apply py-10 sm:py-20; }
   .card {
     @apply rounded-3xl border border-line bg-bg2 p-5 transition-colors duration-150 sm:p-7;
-    background-image: linear-gradient(180deg, rgba(61,165,255,0.045), transparent 50%);
+    background-image: linear-gradient(180deg, rgba(115,210,255,0.045), transparent 50%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 24px 48px -32px rgba(0,0,0,0.8);
   }
   .card-hover:hover { @apply border-accent/35; }
   .btn {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold tracking-[-0.005em] transition-[transform,background-color,border-color,filter] duration-150 ease-out active:scale-[0.98] active:brightness-95;
   }
-  .btn-primary { @apply bg-accent text-bg shadow-[0_10px_28px_-14px_rgba(0,229,155,0.65)] hover:brightness-105; }
+  .btn-primary { @apply bg-accent text-bg shadow-[0_10px_28px_-14px_rgba(61,135,255,0.65)] hover:brightness-105; }
   .btn-ghost { @apply border border-line bg-bg2/40 text-ink hover:border-accent/40 hover:bg-forest/25; }
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-forest/50 px-3 py-1 text-[13px] font-medium text-accent; }
   .prose-legal h2 { @apply mt-10 text-2xl font-semibold text-ink; }
   .prose-legal p, .prose-legal li { @apply mt-3 text-[17px] leading-[1.75] text-muted; }
   .prose-legal ul { @apply list-disc pl-6; }
   .gradient-text {
-    background: linear-gradient(90deg, #eef5fa, #00e59b, #3da5ff);
+    background: linear-gradient(90deg, #eef5fa, #3d87ff, #73d2ff);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -84,7 +84,7 @@ p, li { font-feature-settings: "kern" 1, "liga" 1; }
 
 /* Cards lift slightly on hover with a pointer. */
 @media (hover: hover) and (pointer: fine) {
-  .card-hover:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 28px 56px -30px rgba(0,229,155,0.22); }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 28px 56px -30px rgba(61,135,255,0.22); }
 }
 
 /* License preview: the sheen plays when the card scrolls into view, and the card tilts toward the pointer. */
@@ -92,11 +92,11 @@ p, li { font-feature-settings: "kern" 1, "liga" 1; }
 .license-tilt { perspective: 900px; }
 @media (hover: hover) and (pointer: fine) {
   .license-preview { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease; transform-style: preserve-3d; }
-  .license-tilt:hover .license-preview { transform: rotateX(6deg) rotateY(-8deg) translateY(-4px); box-shadow: 0 34px 60px -22px rgba(0,229,155,0.35), inset 0 1px 0 rgba(255,255,255,0.14); }
+  .license-tilt:hover .license-preview { transform: rotateX(6deg) rotateY(-8deg) translateY(-4px); box-shadow: 0 34px 60px -22px rgba(61,135,255,0.35), inset 0 1px 0 rgba(255,255,255,0.14); }
 }
 /* Live status dot: a soft ping that says the system is running. */
-.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #00e59b; }
-.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #00e59b; animation: live-ping 2.2s ease-out infinite; }
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #3d87ff; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #3d87ff; animation: live-ping 2.2s ease-out infinite; }
 @keyframes live-ping { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; opacity: 0; } }
 
@@ -125,7 +125,7 @@ p, li { font-feature-settings: "kern" 1, "liga" 1; }
 @media (min-width: 640px) { .chat-panel { animation: chat-pop 240ms cubic-bezier(.2,.8,.2,1); } }
 .chat-msg { animation: chat-in 220ms ease-out both; }
 .chat-dot { animation: chat-dot 1.2s infinite ease-in-out; }
-.chat-scroll { scrollbar-width: thin; scrollbar-color: #1A2B3B transparent; overscroll-behavior: contain; }
+.chat-scroll { scrollbar-width: thin; scrollbar-color: #1D2B4E transparent; overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) { .chat-panel, .chat-msg, .chat-dot { animation: none; } }
 
 /* Chat: a visitor's message pops in as it is sent, and the "Sent" tick draws itself. */
@@ -157,3 +157,8 @@ p, li { font-feature-settings: "kern" 1, "liga" 1; }
 .admin-enter { animation: admin-enter 240ms ease-out both; }
 @keyframes admin-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .admin-enter { animation: none; } }
+
+/* Hero account gauges fill once. */
+@keyframes gauge-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.gauge-fill { transform-origin: left; animation: gauge-fill 1.1s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .gauge-fill { animation: none; } }

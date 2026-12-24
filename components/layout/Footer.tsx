@@ -18,7 +18,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              A MetaTrader 5 Expert Advisor for automated trading across EURUSD, GBPUSD and XAUUSD.
+              {site.tagline} Simulated forex trading challenges.
             </p>
             <ul className="mt-5 flex gap-3" aria-label="Social links">
               {site.social.map((s) => (
@@ -37,16 +37,14 @@ export function Footer() {
             </ul>
           </div>
           <nav aria-label="Site">
-            <p className="eyebrow">Product</p>
+            <p className="eyebrow">Company</p>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {site.nav.slice(1).map((n) => (
                 <li key={n.href}><Link className="hover:text-ink" href={n.href}>{n.label}</Link></li>
               ))}
-              <li><Link className="hover:text-ink" href="/indicator">TradingView Indicator</Link></li>
-              <li><Link className="hover:text-ink" href="/contact">Contact</Link></li>
-              <li><Link className="hover:text-ink" href="/blog">Learn (blog)</Link></li>
+              <li><Link className="hover:text-ink" href="/login">Login</Link></li>
+              <li><Link className="hover:text-ink" href="/register">Register</Link></li>
               <li><Link className="hover:text-ink" href="/chat">Messages</Link></li>
-              <li><Link className="hover:text-ink" href="/changelog">Changelog</Link></li>
             </ul>
           </nav>
           <nav aria-label="Legal">
@@ -59,9 +57,8 @@ export function Footer() {
           </nav>
         </div>
         <p className="mt-10 border-t border-line pt-6 text-xs leading-relaxed text-muted">
-          Risk warning: Forex and CFD trading involves substantial risk and may not be suitable for everyone. Automated trading does not
-          eliminate market risk, and past performance does not guarantee future results. 3MIN SCALP does not guarantee profits or
-          protection from losses. Only trade with money you can afford to lose. Payments are accepted in cryptocurrency only.
+          VEYRA FUNDING offers simulated trading evaluations. Challenge and funded-stage accounts are not live brokerage accounts. Meeting
+          the rules is not certain, a challenge fee can be lost, and no profit or payout is guaranteed. Nothing on this site is financial advice.
         </p>
         <p className="mt-3 text-xs text-muted">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
       </div>

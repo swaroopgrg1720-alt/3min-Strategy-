@@ -7,7 +7,7 @@ export default function Page() {
   const icon = "flex h-12 w-12 items-center justify-center rounded-xl bg-forest/60 text-accent";
   return (
     <>
-      <PageHeader title="Support" text="Get help with licenses, payments or setup." />
+      <PageHeader title="Support" text="Get help with your account, rules or payments." />
       <div className="grid gap-4 md:grid-cols-3">
         <section className={card}>
           <span className={icon}><Ico name="help" size={24} /></span>
@@ -24,8 +24,8 @@ export default function Page() {
         <section className={card}>
           <span className={icon}><Ico name="book" size={24} /></span>
           <h2 className="mt-4 font-display text-lg font-semibold">Guides</h2>
-          <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">Step by step help for installing and running the EA.</p>
-          <Link href="/dashboard/documentation" className="mt-4 inline-flex min-h-[46px] items-center justify-center rounded-full border border-line px-5 text-sm font-semibold active:bg-forest/40">Open documentation</Link>
+          <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">Answers about challenges, rules and accounts.</p>
+          <Link href="/faq" className="mt-4 inline-flex min-h-[46px] items-center justify-center rounded-full border border-line px-5 text-sm font-semibold active:bg-forest/40">Open the FAQ</Link>
         </section>
       </div>
       <p className="mt-5 text-xs text-muted">When you write to us about a payment, include your order email and the transaction ID. Never share your password or seed phrase.</p>

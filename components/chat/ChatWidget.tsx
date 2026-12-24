@@ -69,7 +69,7 @@ export function ChatWidget() {
             <div className="chat-scroll min-h-0 flex-1 overflow-y-auto bg-bg">
               <header className="border-b border-line bg-bg2 px-5 pb-6 pt-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3"><Avatar size={40} /><span className="text-[14px] font-bold tracking-[0.14em] text-ink">3MIN <span className="text-accent">SCALP</span></span></div>
+                  <div className="flex items-center gap-3"><Avatar size={40} /><span className="text-[14px] font-bold tracking-[0.14em] text-ink">VEYRA <span className="text-accent">FUNDING</span></span></div>
                   <button type="button" aria-label="Close chat" onClick={close} className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-ink/80 active:bg-forest/50"><Svg d={I.close} size={20} /></button>
                 </div>
                 <h2 className="mt-6 font-display text-[24px] font-semibold leading-tight tracking-tight text-ink">Hi there</h2>
@@ -86,7 +86,7 @@ export function ChatWidget() {
                 <button type="button" onClick={() => setTab("help")} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-bg2 px-5 py-4 text-left active:bg-forest/40 lg:hover:border-accent/40">
                   <span>
                     <span className="block text-[15px] font-semibold text-ink">Browse help</span>
-                    <span className="mt-0.5 block text-[13px] text-muted">Setup guides, payments and account</span>
+                    <span className="mt-0.5 block text-[13px] text-muted">Challenges, rules and account</span>
                   </span>
                   <span className="text-muted"><Svg d={I.arrow} size={18} /></span>
                 </button>
