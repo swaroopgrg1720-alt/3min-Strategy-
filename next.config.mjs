@@ -14,7 +14,7 @@ const nextConfig = {
   async redirects() {
     const to = (source, destination) => ({ source, destination, permanent: false });
     return [
-      to("/pricing", "/challenges"), to("/checkout", "/challenges"), to("/compare", "/challenges"),
+      to("/pricing", "/challenges"), to("/compare", "/challenges"),
       to("/help", "/faq"), to("/documentation", "/faq"),
       to("/ea/:path*", "/"), to("/ea", "/"), to("/indicator/:path*", "/"), to("/indicator", "/"),
       to("/performance", "/"), to("/preview/:path*", "/"), to("/features", "/how-it-works"), to("/markets", "/trading-rules"),

@@ -13,8 +13,11 @@ export const ASSISTANTS: Record<AssistantKey, { name: string; role: string; fact
   sales: {
     name: "Challenge assistant",
     role: "You explain the simulated trading challenges.",
-    facts: `Programmes being prepared: 1-Step Challenge and 2-Step Challenge. Instant Funding may come later. Page: /challenges.
-Prices, account sizes and rule figures are not published. Purchases are not open. Do not state or estimate any figure.`,
+    facts: `Products: 2-Step Challenge, 1-Step Challenge, Direct Funding (immediate simulated funded account, no evaluation). Page: /challenges.
+Account sizes: $2,500 to $200,000. Current prices are on /challenges: send people there and do not quote a price.
+2-Step: targets 8% then 5%, daily drawdown 5%, maximum 10%, 5 trading days per phase, unlimited period. 1-Step: target 9%, daily 3%, maximum 6%, 5 days, unlimited period.
+Direct Funding: daily 4%, maximum 7% trailing, 20% consistency rule, 5 valid trading days before first payout. Profit split 80% on all.
+Payments are not open yet.`,
   },
   setup: {
     name: "Rules assistant",

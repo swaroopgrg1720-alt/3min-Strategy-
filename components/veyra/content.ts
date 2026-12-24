@@ -1,9 +1,9 @@
 /** Public copy. Nothing here states a rule, price, payout or result that has not been approved. */
 export const steps = [
   { title: "Create your account", text: "Sign up with your email and confirm it with the code we send." },
-  { title: "Choose a challenge", text: "Pick the 1-Step or 2-Step programme once purchases open." },
-  { title: "Trade the evaluation", text: "Trade forex pairs on a simulated account while the rules are checked on our server." },
-  { title: "Qualify and request a payout", text: "Meet the published rules to reach the funded-stage simulation, where payout requests are reviewed." },
+  { title: "Choose a challenge", text: "Pick 2-Step, 1-Step or Direct Funding and your account size." },
+  { title: "Trade the evaluation", text: "Trade forex pairs on a simulated account under the rules for your product." },
+  { title: "Qualify and request a payout", text: "Meet the published rules on a funded simulated account, where payout requests are reviewed." },
 ];
 
 export const reasons = [
@@ -23,11 +23,13 @@ export const ruleTopics = [
 ];
 
 export const faqs = [
-  { q: "What is VEYRA FUNDING?", a: "A proprietary trading firm built around simulated forex evaluations. You trade a simulated account under published rules." },
-  { q: "Is this real money trading?", a: "No. Challenge accounts and funded-stage accounts are simulated. Prices in the terminal are labelled as simulated." },
-  { q: "Can I buy a challenge now?", a: "Not yet. Purchases open after the prices and rules are published. You can create an account and contact us." },
-  { q: "What are the rules and prices?", a: "They have not been finalised. The Trading Rules page explains what each rule means, and the figures will be published before anything is sold." },
+  { q: "What is VEYRA FUNDING?", a: "A proprietary trading firm built around simulated forex accounts. You trade under published rules." },
+  { q: "Is this real money trading?", a: "No. Challenge accounts and funded accounts are simulated." },
+  { q: "Which products do you offer?", a: "Three: the 2-Step Challenge, the 1-Step Challenge and Direct Funding. Direct Funding gives immediate access to a simulated funded account with no evaluation phase." },
+  { q: "What does it cost?", a: "Every account size from $2,500 to $200,000 has a fixed price for each product. See the Challenges and Pricing page for the current list." },
+  { q: "Can I pay now?", a: "Not yet. Payments are not connected. You can create an account and save a selection, and no money is taken." },
+  { q: "What are the rules?", a: "Each product has its own profit targets and drawdown limits. They are listed on each pricing card and on the Trading Rules page." },
   { q: "Which instruments will be available?", a: "The first terminal is planned with EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF and NZDUSD." },
-  { q: "Are payouts guaranteed?", a: "No. A payout can only be requested when an account meets the published rules, and each request is reviewed. Most trading carries a real chance of losing the challenge fee." },
+  { q: "Are payouts guaranteed?", a: "No. A payout can only be requested when an account meets the rules, and each request is reviewed. You can lose the fee you paid." },
   { q: "How do I get help?", a: "Use the chat on any page or the contact form. Never send your password, seed phrase or private keys." },
 ];
