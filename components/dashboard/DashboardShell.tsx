@@ -30,23 +30,17 @@ function Icon({ name }: { name: string }) {
 }
 
 export const dashNav = [
-  { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
-  { href: "/dashboard/license", label: "My License", icon: "license" },
-  { href: "/dashboard/bot", label: "Live Bot", icon: "bot" },
-  { href: "/dashboard/renew", label: "Renew / Buy", icon: "renew" },
-  { href: "/dashboard/downloads", label: "Download", icon: "download" },
-  { href: "/dashboard/indicator", label: "Indicator", icon: "indicator" },
+  { href: "/dashboard", label: "Overview", icon: "dashboard" },
   { href: "/dashboard/journal", label: "Trading Journal", icon: "journal" },
   { href: "/dashboard/tools", label: "Trading Tools", icon: "tools" },
-  { href: "/dashboard/documentation", label: "Documentation", icon: "docs" },
   { href: "/dashboard/support", label: "Support", icon: "support" },
-  { href: "/dashboard/settings", label: "Settings", icon: "account" },
+  { href: "/dashboard/settings", label: "Profile", icon: "account" },
 ];
 
 const GROUPS: { title: string; items: { href: string; label: string; icon: string }[] }[] = [
-  { title: "Overview", items: dashNav.slice(0, 4) },
-  { title: "Tools", items: dashNav.slice(4, 9) },
-  { title: "Help", items: dashNav.slice(9) },
+  { title: "Account", items: dashNav.slice(0, 1) },
+  { title: "Tools", items: dashNav.slice(1, 3) },
+  { title: "Help", items: dashNav.slice(3) },
 ];
 
 export function DashboardShell({ children, email, isAdmin = false }: { children: React.ReactNode; email?: string; isAdmin?: boolean }) {
@@ -105,7 +99,7 @@ export function DashboardShell({ children, email, isAdmin = false }: { children:
               className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 text-accent active:bg-forest/40 lg:hidden">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 8h14M5 12h9M5 16h14" /></svg>
             </button>
-            <Link href="/dashboard" aria-label="3MIN SCALP dashboard"><Logo /></Link>
+            <Link href="/dashboard" aria-label="VEYRA FUNDING dashboard"><Logo /></Link>
           </div>
           <AccountMenu email={email ?? ""} initial={initial} name={name} />
         </div>

@@ -71,7 +71,7 @@ export async function notifyAdmin(t: ThreadRow, body: string) {
   const ok = await sendEmail({
     to, subject: `New chat message from ${label(t)}`,
     text: `${label(t)}${t.email && t.name ? ` <${t.email}>` : ""} wrote:\n\n${body}\n\nReply here: ${link}`,
-    html: `<p><strong>${escapeHtml(label(t))}</strong>${t.email ? ` (${escapeHtml(t.email)})` : ""} wrote:</p><blockquote style="border-left:3px solid #00E59B;margin:0;padding:4px 12px">${escapeHtml(body).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">Reply in the admin chat</a></p>`,
+    html: `<p><strong>${escapeHtml(label(t))}</strong>${t.email ? ` (${escapeHtml(t.email)})` : ""} wrote:</p><blockquote style="border-left:3px solid #3D87FF;margin:0;padding:4px 12px">${escapeHtml(body).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">Reply in the admin chat</a></p>`,
   });
   if (ok) await supabaseAdmin().from("chat_threads").update({ last_admin_notified_at: new Date().toISOString() }).eq("id", t.id);
 }
@@ -84,7 +84,7 @@ export async function notifyVisitor(t: ThreadRow, body: string) {
   const ok = await sendEmail({
     to: t.email, subject: `${site.name} support replied to you`,
     text: `${body}\n\nTo continue the conversation, open the chat on ${site.url}`,
-    html: `<p>Our team replied to your message:</p><blockquote style="border-left:3px solid #00E59B;margin:0;padding:4px 12px">${escapeHtml(body).replace(/\n/g, "<br>")}</blockquote><p><a href="${site.url}">Open the chat on ${escapeHtml(site.name)}</a> to continue the conversation.</p>`,
+    html: `<p>Our team replied to your message:</p><blockquote style="border-left:3px solid #3D87FF;margin:0;padding:4px 12px">${escapeHtml(body).replace(/\n/g, "<br>")}</blockquote><p><a href="${site.url}">Open the chat on ${escapeHtml(site.name)}</a> to continue the conversation.</p>`,
   });
   if (ok) await supabaseAdmin().from("chat_threads").update({ last_visitor_notified_at: new Date().toISOString() }).eq("id", t.id);
 }

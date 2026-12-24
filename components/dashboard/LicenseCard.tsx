@@ -6,12 +6,12 @@ type Tone = "green" | "gold" | "grey";
 /** Palette follows meaning: green = monthly, gold = lifetime, grey = not usable right now. */
 const TONES: Record<Tone, { bg: string; edge: string; accent: string; dot: string }> = {
   green: {
-    bg: "radial-gradient(120% 90% at 0% 0%, rgba(0,229,155,.22) 0%, transparent 55%), linear-gradient(135deg, #1F5A41 0%, #123024 48%, #0B1913 100%)",
-    edge: "rgba(0,229,155,.28)", accent: "#00E59B", dot: "#00E59B",
+    bg: "radial-gradient(120% 90% at 0% 0%, rgba(61,135,255,.22) 0%, transparent 55%), linear-gradient(135deg, #1F5A41 0%, #123024 48%, #0B1913 100%)",
+    edge: "rgba(61,135,255,.28)", accent: "#3D87FF", dot: "#3D87FF",
   },
   gold: {
-    bg: "radial-gradient(120% 90% at 0% 0%, rgba(61,165,255,.26) 0%, transparent 55%), linear-gradient(135deg, #0E2F52 0%, #0A1F38 48%, #050F1E 100%)",
-    edge: "rgba(61,165,255,.35)", accent: "#3DA5FF", dot: "#3DA5FF",
+    bg: "radial-gradient(120% 90% at 0% 0%, rgba(115,210,255,.26) 0%, transparent 55%), linear-gradient(135deg, #0E2F52 0%, #0A1F38 48%, #050F1E 100%)",
+    edge: "rgba(115,210,255,.35)", accent: "#73D2FF", dot: "#73D2FF",
   },
   grey: {
     bg: "radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.08) 0%, transparent 55%), linear-gradient(135deg, #2B312E 0%, #1A1F1D 48%, #0F1311 100%)",

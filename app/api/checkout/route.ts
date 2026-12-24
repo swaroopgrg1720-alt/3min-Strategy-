@@ -9,6 +9,8 @@ import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
 
 /** Creates an order and a CryptoPayr payment. The AMOUNT is always derived server-side from the product and plan. */
 export async function POST(req: Request) {
+  // The EA and indicator are no longer sold, and challenge purchases are not built yet.
+  if (process.env.LEGACY_SALES_OPEN !== "1") return NextResponse.json({ error: "Purchases are not open." }, { status: 503 });
   if (!rateLimit(`checkout:${clientKey(req)}`, 10, 60_000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   if (!isSupabaseConfigured() || !process.env.CRYPTO_PAYMENT_API_KEY) return NextResponse.json({ error: "Checkout is not available yet." }, { status: 503 });
   if (/localhost|127\.0\.0\.1/.test(site.url)) return NextResponse.json({ error: "Site URL is not configured (set NEXT_PUBLIC_SITE_URL to your real https domain)." }, { status: 503 });

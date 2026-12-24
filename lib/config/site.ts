@@ -14,24 +14,14 @@ function normalizeUrl(v: string | undefined, fallback: string): string {
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 export const site = {
-  name: "3MIN SCALP",
+  name: "VEYRA FUNDING",
+  tagline: "Trade with purpose. Earn your potential.",
   version: "1.0.0",
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3000"),
-  title: "3MIN SCALP | MT5 Multi-Pair Expert Advisor",
+  title: "VEYRA FUNDING | Simulated forex trading challenges",
   description:
-    "3MIN SCALP is a MetaTrader 5 Expert Advisor designed for automated trading across EURUSD, GBPUSD and XAUUSD. Explore features, pricing and documentation.",
-  keywords: [
-    "MT5 Expert Advisor",
-    "MetaTrader 5 EA",
-    "Forex EA",
-    "MT5 EA",
-    "automated trading EA",
-    "multi-pair EA",
-    "Forex Expert Advisor",
-    "EURUSD EA",
-    "GBPUSD EA",
-    "XAUUSD EA",
-  ],
+    "VEYRA FUNDING is a proprietary trading firm built around simulated forex evaluations. Learn how the challenges and trading rules work.",
+  keywords: ["prop firm", "forex prop firm", "trading challenge", "simulated trading evaluation", "VEYRA FUNDING"],
   email: env(process.env.NEXT_PUBLIC_BUSINESS_EMAIL, "[BUSINESS EMAIL]"),
   legal: {
     businessName: "[BUSINESS LEGAL NAME]",
@@ -39,17 +29,19 @@ export const site = {
     effectiveDate: "[EFFECTIVE DATE]",
   },
   social: [
-    { id: "instagram", label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/3minscalp", placeholder: "[INSTAGRAM URL]" },
+    { id: "instagram", label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL, placeholder: "[INSTAGRAM URL]" },
     { id: "facebook", label: "Facebook", href: process.env.NEXT_PUBLIC_FACEBOOK_URL, placeholder: "[FACEBOOK URL]" },
   ],
   nav: [
     { href: "/", label: "Home" },
-    { href: "/compare", label: "Compare" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/blog", label: "Learn" },
-    { href: "/help", label: "Help" },
+    { href: "/challenges", label: "Challenges" },
+    { href: "/how-it-works", label: "How It Works" },
+    { href: "/trading-rules", label: "Trading Rules" },
+    { href: "/faq", label: "FAQ" },
+    { href: "/about", label: "About Us" },
+    { href: "/contact", label: "Contact" },
   ],
-  instruments: ["EURUSD", "GBPUSD", "XAUUSD"] as const,
+  instruments: ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD"] as const,
 };
 
 export const DEMO_LABEL = "DEMO DATA — FOR PREVIEW ONLY";

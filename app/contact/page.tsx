@@ -4,12 +4,12 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { InlineChat } from "@/components/chat/InlineChat";
 import { site } from "@/lib/config/site";
 
-export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" }, description: "Contact 3MIN SCALP support." };
+export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" }, description: "Contact VEYRA FUNDING support." };
 
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="Support" title="Contact 3MIN SCALP" text="Questions about licensing, installation or your order? Send us a message." />
+      <PageHeader eyebrow="Support" title="Contact VEYRA FUNDING" text="Questions about your account, a rule or a payment? Send us a message." />
       <section className="section">
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-8">

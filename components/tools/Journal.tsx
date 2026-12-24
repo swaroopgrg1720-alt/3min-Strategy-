@@ -71,7 +71,7 @@ export function Journal() {
   function exportCsv() {
     const url = URL.createObjectURL(new Blob([toCsv(shown)], { type: "text/csv" }));
     const a = document.createElement("a");
-    a.href = url; a.download = "3min-scalp-journal.csv"; a.click();
+    a.href = url; a.download = "veyra-journal.csv"; a.click();
     URL.revokeObjectURL(url);
   }
 
