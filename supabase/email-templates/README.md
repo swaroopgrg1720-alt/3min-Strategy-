@@ -4,7 +4,7 @@ The site signs customers in with a **code**, so each template must show `{{ .Tok
 Paste these into the three templates below. Keep the subject short.
 
 ## Confirm signup
-Subject: `Your 3MIN SCALP confirmation code`
+Subject: `Your VEYRA FUNDING confirmation code`
 ```html
 <h2>Confirm your email</h2>
 <p>Your code is:</p>
@@ -13,7 +13,7 @@ Subject: `Your 3MIN SCALP confirmation code`
 ```
 
 ## Reset password
-Subject: `Your 3MIN SCALP password reset code`
+Subject: `Your VEYRA FUNDING password reset code`
 ```html
 <h2>Reset your password</h2>
 <p>Your code is:</p>
