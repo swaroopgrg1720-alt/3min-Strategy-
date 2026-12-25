@@ -7,8 +7,8 @@ export const steps = [
 ];
 
 export const reasons = [
-  { title: "Rules you can read first", text: "Each challenge lists its target, drawdown limits and restrictions before you buy." },
-  { title: "Checks on the server", text: "Balances, equity and pass or fail results are worked out on our side, not in your browser." },
+  { title: "Rules you can read first", text: "Each product lists its targets and drawdown limits before you buy." },
+  { title: "Checks on the server", text: "Trading accounts are being built so that balances and pass or fail results are worked out on our side, not in your browser." },
   { title: "Simulated trading, said plainly", text: "Evaluation and funded accounts are simulations. We say so on every screen where it matters." },
   { title: "A person to talk to", text: "Ask about your account or a rule through chat or the contact form." },
 ];
