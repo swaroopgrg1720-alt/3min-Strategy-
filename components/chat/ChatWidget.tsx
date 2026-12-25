@@ -132,7 +132,7 @@ export function ChatWidget() {
       )}
 
       <button type="button" aria-label={open ? "Close chat" : "Open chat"} aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className={`fixed bottom-4 right-4 z-50 h-14 w-14 items-center justify-center rounded-full bg-accent text-bg shadow-[0_10px_30px_-6px_rgba(0,0,0,.6)] transition-transform duration-200 active:scale-95 sm:bottom-5 sm:right-5 ${open ? "hidden sm:flex" : "flex"}`}>
+        className={`fixed bottom-4 right-4 z-50 h-12 w-12 items-center justify-center rounded-full bg-accent text-bg shadow-[0_10px_30px_-6px_rgba(0,0,0,.6)] transition-transform duration-200 active:scale-95 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 ${open ? "hidden sm:flex" : "flex"}`}>
         <Svg d={open ? I.down : I.chat} size={26} />
         {!open && chat.unread > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-bg bg-red-500 px-1 text-[11px] font-bold text-white">{chat.unread > 9 ? "9+" : chat.unread}</span>}
       </button>

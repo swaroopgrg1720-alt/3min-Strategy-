@@ -21,17 +21,11 @@ export function Footer() {
               {site.tagline} Simulated forex trading challenges.
             </p>
             <ul className="mt-5 flex gap-3" aria-label="Social links">
-              {site.social.map((s) => (
+              {site.social.filter((s) => s.href).map((s) => (
                 <li key={s.id}>
-                  {s.href ? (
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition hover:border-accent/50 hover:text-accent">
-                      <SocialIcon id={s.id} />
-                    </a>
-                  ) : (
-                    <span title={s.placeholder} aria-label={`${s.label} ${s.placeholder}`} className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted/60">
-                      <SocialIcon id={s.id} />
-                    </span>
-                  )}
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition hover:border-accent/50 hover:text-accent">
+                    <SocialIcon id={s.id} />
+                  </a>
                 </li>
               ))}
             </ul>

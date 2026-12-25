@@ -3,11 +3,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { PRODUCT_TYPES, ruleRows, usd, type ChallengeProduct, type ProductType } from "@/lib/challenges/shared";
 
+const short = (n: number) => `$${n / 1000}K`;
+
 function Card({ type, name, line, items }: { type: ProductType; name: string; line: string; items: ChallengeProduct[] }) {
   const [id, setId] = useState(items[0].id);
   const p = items.find((x) => x.id === id) ?? items[0];
   const direct = type === "direct";
-  const selectId = `size-${type}`;
   return (
     <article id={type} data-reveal
       className={`card card-hover flex scroll-mt-24 flex-col ${direct ? "!border-accent/70 !bg-forest/40 shadow-glow" : ""}`}>
@@ -24,11 +25,18 @@ function Card({ type, name, line, items }: { type: ProductType; name: string; li
       </p>
       <p className="mt-1 text-xs text-muted">Starting from {usd(Math.min(...items.map((x) => x.priceUsd)))}</p>
 
-      <label htmlFor={selectId} className="mt-5 text-sm font-medium">Account size</label>
-      <select id={selectId} value={p.id} onChange={(e) => setId(e.target.value)}
-        className="mt-2 min-h-[50px] w-full rounded-xl border border-line bg-bg px-4 text-base text-ink">
-        {items.map((x) => <option key={x.id} value={x.id}>{usd(x.accountSize)}</option>)}
-      </select>
+      <fieldset className="mt-5">
+        <legend className="text-sm font-medium">Account size</legend>
+        <div className="mt-2 grid grid-cols-4 gap-2">
+          {items.map((x) => (
+            <label key={x.id} htmlFor={`size-${x.id}`} className="cursor-pointer">
+              <input id={`size-${x.id}`} type="radio" name={`size-${type}`} value={x.id} checked={x.id === p.id} onChange={() => setId(x.id)} className="peer sr-only" />
+              <span aria-hidden="true" className="flex min-h-[44px] items-center justify-center rounded-xl border border-line bg-bg text-sm font-semibold text-muted transition peer-checked:border-accent peer-checked:bg-accent peer-checked:text-bg peer-focus-visible:ring-2 peer-focus-visible:ring-sun">{short(x.accountSize)}</span>
+              <span className="sr-only">{usd(x.accountSize)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <dl className="mt-5 divide-y divide-line text-sm">
         {ruleRows(p).map(([k, v]) => (
@@ -50,8 +58,13 @@ function Card({ type, name, line, items }: { type: ProductType; name: string; li
 export function PricingCards({ products }: { products: ChallengeProduct[] }) {
   const groups = PRODUCT_TYPES.map((t) => ({ ...t, items: products.filter((p) => p.type === t.type) })).filter((g) => g.items.length);
   return (
-    <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-3">
-      {groups.map((g) => <Card key={g.type} type={g.type} name={g.name} line={g.line} items={g.items} />)}
-    </div>
+    <>
+      <nav aria-label="Jump to a product" className="mt-8 grid grid-flow-col auto-cols-fr gap-1 rounded-2xl border border-line bg-bg2 p-1 lg:hidden">
+        {groups.map((g) => <a key={g.type} href={`#${g.type}`} className="flex min-h-[44px] items-center justify-center rounded-xl px-2 text-center text-sm font-semibold active:bg-forest">{g.name.replace(" Challenge", "")}</a>)}
+      </nav>
+      <div className="mt-5 grid items-stretch gap-5 lg:mt-8 lg:grid-cols-3">
+        {groups.map((g) => <Card key={g.type} type={g.type} name={g.name} line={g.line} items={g.items} />)}
+      </div>
+    </>
   );
 }

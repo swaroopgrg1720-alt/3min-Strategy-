@@ -12,7 +12,7 @@ export default async function Page() {
   return (
     <>
       <PageHeader title="Challenges and Pricing" text="Choose a product and an account size. All accounts are simulated." />
-      <section className="section"><div className="container-x"><Programs products={products} /></div></section>
+      <section className="section !pt-2 sm:!pt-6"><div className="container-x"><Programs products={products} /></div></section>
       {products.length > 0 && (
         <section className="section pt-0">
           <div className="container-x">
