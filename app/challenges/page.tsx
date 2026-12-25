@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
-import { Programs } from "@/components/veyra/Programs";
-import { PageHeader } from "@/components/ui/SectionHeading";
+import { PriceTable, Programs } from "@/components/veyra/Programs";
+import { PageHeader, SectionHeading } from "@/components/ui/SectionHeading";
+import { listProducts } from "@/lib/challenges/db";
 
-export const metadata: Metadata = { title: "Challenges", alternates: { canonical: "/challenges" }, description: "The VEYRA FUNDING 1-Step and 2-Step simulated trading challenges." };
+export const metadata: Metadata = { title: "Challenges and Pricing", alternates: { canonical: "/challenges" }, description: "VEYRA FUNDING 2-Step, 1-Step and Direct Funding prices for every account size." };
+export const dynamic = "force-dynamic";
+export const preferredRegion = "syd1";
 
-export default function Page() {
+export default async function Page() {
+  const products = await listProducts();
   return (
     <>
-      <PageHeader title="Challenges" text="Simulated trading evaluations. Pass under the published rules to reach the funded stage." />
-      <section className="section"><div className="container-x"><Programs full /></div></section>
+      <PageHeader title="Challenges and Pricing" text="Choose a product and an account size. All accounts are simulated." />
+      <section className="section"><div className="container-x"><Programs products={products} /></div></section>
+      {products.length > 0 && (
+        <section className="section pt-0">
+          <div className="container-x">
+            <SectionHeading title="Compare all prices" />
+            <PriceTable products={products} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

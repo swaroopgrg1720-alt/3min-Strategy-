@@ -11,7 +11,7 @@ export default function Page() {
       <PageHeader title="About VEYRA FUNDING" text="A proprietary trading firm built around simulated forex evaluations." />
       <section className="section">
         <div className="container-x">
-          <p className="max-w-2xl text-lg text-muted">We set clear rules, run the checks on our server and keep the simulated nature of the accounts in plain view. To ask about the company, <Link href="/contact" className="text-accent underline">contact us</Link>.</p>
+          <p className="max-w-2xl text-lg text-muted">We set clear rules, keep prices and rules in one place and keep the simulated nature of the accounts in plain view. To ask about the company, <Link href="/contact" className="text-accent underline">contact us</Link>.</p>
           <Reasons />
         </div>
       </section>
