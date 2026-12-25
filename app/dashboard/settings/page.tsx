@@ -3,28 +3,14 @@ import { requireUser, isAdminEmail } from "@/lib/auth";
 import { Ico, dmy, type IconName } from "@/components/dashboard/ui";
 import { ChangePassword } from "@/components/dashboard/ChangePassword";
 import { saveProfile } from "./actions";
-import { myPayments } from "@/lib/db/customer";
 
 export const dynamic = "force-dynamic";
 
 const TABS = [
   { id: "account", label: "Account", icon: "user" },
-  { id: "payments", label: "Payments", icon: "tools" },
   { id: "security", label: "Security", icon: "key" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
-
-const STATUS: Record<string, [string, string, string]> = {
-  confirmed: ["Paid", "border-emerald-400/40 bg-emerald-400/10 text-emerald-300", "bg-emerald-400"],
-  payment_detected: ["Payment detected", "border-sky-400/40 bg-sky-400/10 text-sky-300", "bg-sky-400"],
-  pending: ["Waiting for payment", "border-orange-400/40 bg-orange-400/10 text-orange-300", "bg-orange-400"],
-  refunded: ["Refunded", "border-line bg-bg2 text-muted", "bg-muted"],
-  failed: ["Failed", "border-red-400/40 bg-red-400/10 text-red-300", "bg-red-400"],
-  expired: ["Expired", "border-line bg-bg2 text-muted", "bg-muted"],
-};
-const PRODUCT = (p: string) => (p === "TV_INDICATOR" ? "TradingView Indicator" : "Earlier product");
-const money = (v: number | string) => `$${Number(v).toFixed(2)}`;
-const when = (iso: string | null) => (iso ? `${dmy(iso)} · ${iso.slice(11, 16)}` : "—");
 
 function Panel({ label, icon, title, text, children }: { label: string; icon: IconName; title: string; text?: string; children: React.ReactNode }) {
   return (
@@ -47,8 +33,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const user = await requireUser();
   const email = user.email ?? "";
   const initial = (email.charAt(0) || "A").toUpperCase();
-  // Load only what the open tab shows, so switching tabs stays fast.
-  const payments = active === "payments" ? await myPayments(email) : [];
   const meta = (user.user_metadata ?? {}) as { full_name?: string; phone?: string; country?: string };
 
   return (
@@ -107,44 +91,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             </dl>
           </Panel>
         </div>
-      )}
-
-      {active === "payments" && (
-        <Panel label="Payments" icon="tools" title="Payment history" text="Every payment on your email, newest first. Payments are in crypto only.">
-          {payments.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-line p-8 text-center">
-              <p className="font-display text-base font-semibold">No payments yet</p>
-              <p className="mt-1 text-sm text-muted">Purchases appear here after checkout.</p>
-            </div>
-          ) : (
-            <ul className="space-y-4">
-              {payments.map((p) => {
-                const [label, cls, dot] = STATUS[p.order_status] ?? [p.order_status, "border-line bg-bg2 text-muted", "bg-muted"];
-                return (
-                  <li key={p.order_id} className="rounded-2xl border border-line bg-bg p-5 transition hover:border-accent/30">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-display font-semibold">{PRODUCT(p.product)}</p>
-                        <p className="text-sm text-muted">{p.plan === "lifetime" ? "Lifetime" : `Monthly${p.months ? ` · ${p.months} month${p.months === 1 ? "" : "s"}` : ""}`}</p>
-                        <p className="mt-1 break-all font-mono text-xs text-muted">{p.order_id}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-display text-xl font-bold">{money(p.amount_usd)}</p>
-                        <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cls}`}><span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />{label}</span>
-                      </div>
-                    </div>
-                    <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-                      <li className="rounded-xl bg-bg2 p-3 text-sm"><p className="text-xs text-muted">Created</p><p className="mt-0.5 font-medium">{when(p.created_at)}</p></li>
-                      <li className="rounded-xl bg-bg2 p-3 text-sm"><p className="text-xs text-muted">Confirmed</p><p className="mt-0.5 font-medium">{p.confirmed_at ? when(p.confirmed_at) : "Not yet"}</p></li>
-                      {p.coin && <li className="rounded-xl bg-bg2 p-3 text-sm"><p className="text-xs text-muted">Paid with</p><p className="mt-0.5 font-medium">{p.coin}{p.network ? ` · ${p.network}` : ""}</p></li>}
-                      {p.tv_username && <li className="rounded-xl bg-bg2 p-3 text-sm"><p className="text-xs text-muted">TradingView username</p><p className="mt-0.5 font-mono font-medium">@{p.tv_username}</p></li>}
-                    </ol>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Panel>
       )}
 
       {active === "security" && (

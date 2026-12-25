@@ -29,11 +29,7 @@ function Icon({ name }: { name: string }) {
 export const ADMIN_NAV = [
   { href: "/admin", label: "Overview", icon: "home" },
   { href: "/admin/challenges", label: "Challenges", icon: "indicator" },
-  { href: "/admin/orders", label: "Orders", icon: "orders" },
-  { href: "/admin/licenses", label: "Licenses", icon: "licenses" },
   { href: "/admin/customers", label: "Customers", icon: "customers" },
-  { href: "/admin/downloads", label: "EA downloads", icon: "download" },
-  { href: "/admin/indicator", label: "Indicator", icon: "indicator" },
   { href: "/admin/chat", label: "Live chat", icon: "chat" },
   { href: "/admin/support", label: "Support", icon: "support" },
   { href: "/admin/settings", label: "Settings", icon: "site" },
@@ -41,7 +37,7 @@ export const ADMIN_NAV = [
 
 /** Menu sections. Each item keeps the same link and icon as before, only the grouping is new. */
 const GROUPS: { title: string; hrefs: string[] }[] = [
-  { title: "Business", hrefs: ["/admin", "/admin/challenges", "/admin/orders", "/admin/licenses", "/admin/customers", "/admin/downloads", "/admin/indicator"] },
+  { title: "Business", hrefs: ["/admin", "/admin/challenges", "/admin/customers"] },
   { title: "Support", hrefs: ["/admin/chat", "/admin/support"] },
   { title: "Site", hrefs: ["/admin/settings"] },
 ];

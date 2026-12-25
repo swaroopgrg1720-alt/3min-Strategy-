@@ -23,7 +23,7 @@ export default async function Page() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
             </span>
             <h1 className="mt-5 text-2xl font-bold tracking-tight">Admin sign in</h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Owner access to licenses, orders, customers and downloads.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Owner access to challenges, customers and support.</p>
           </div>
           {configured ? <AdminLoginForms /> : (
             <p role="status" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-xs leading-relaxed text-amber-300">

@@ -9,7 +9,7 @@ export const STARTER_MACROS: Omit<Macro, "id">[] = [
   { category: "Greetings", title: "Happy to help", body: "Hi {{first_name}}, thanks for getting in touch. Happy to help. What are you trying to do?" },
   { category: "Setup", title: "Install the EA", body: "Hi {{first_name}}, here is the setup in short: copy the EA into your MetaTrader 5 Experts folder, restart MT5, then attach it to a chart. Tell us which step you are stuck on." },
   { category: "Setup", title: "Log in to MT5", body: "Hi {{first_name}}, open MetaTrader 5 and choose Login to an existing account. Search for the exact server name from your credentials email, then enter your account ID and password. Trading accounts are used in MT5, not on the MetaQuotes website." },
-  { category: "Payments", title: "Payment received", body: "Hi {{first_name}}, we can see your payment. Your licence is sent to the email you used at checkout. If you do not see it, check your spam folder." },
+  { category: "Payments", title: "Payment received", body: "Hi {{first_name}}, we can see your payment. Our team will check it and reply here." },
   { category: "Payments", title: "Order email", body: "Hi {{first_name}}, could you send the email you used at checkout, so we can find your order?" },
   { category: "Closing", title: "Anything else?", body: "Hi {{first_name}}, is there anything else we can help with? If not, we will close this chat, and you can message us again any time." },
 ];
